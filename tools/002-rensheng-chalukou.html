@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>莫声·张｜人生岔路口：动与不动三表推演器（工具002）</title>
+  <style>
+    :root {
+      --ink: #131917;
+      --ink-2: #1c2622;
+      --paper: #f5f2ea;
+      --paper-2: #ece7db;
+      --white: #ffffff;
+      --gold: #c8a45d;
+      --gold-dim: rgba(200, 164, 93, 0.16);
+      --bamboo: #2a5748;
+      --bamboo-soft: rgba(42, 87, 72, 0.10);
+      --alert: #a84a3b;
+      --alert-soft: rgba(168, 74, 59, 0.10);
+      --text: #1c2420;
+      --muted: #5d6761;
+      --line: rgba(42, 87, 72, 0.16);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #101513;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 12px 10px 44px;
+    }
+
+    .portal-nav {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(28, 38, 34, 0.92);
+      border: 1px solid rgba(200, 164, 93, 0.35);
+      border-radius: 12px;
+    }
+
+    .portal-nav a {
+      color: #f5f2ea;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .portal-nav a.back-link {
+      color: #c8a45d;
+    }
+
+    .portal-nav a.sibling-link {
+      background: rgba(200, 164, 93, 0.14);
+      border: 1px solid rgba(200, 164, 93, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 164, 93, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    .app-header {
+      background: linear-gradient(155deg, #131917 0%, #1d2a25 100%);
+      color: var(--paper);
+      padding: 20px 18px 18px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .brand-pill {
+      border: 1px solid rgba(200, 164, 93, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .app-title {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .app-subtitle {
+      font-size: 13px;
+      color: #cfd7d2;
+    }
+
+    .progress-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .p-step {
+      background: rgba(255, 255, 255, 0.08);
+      color: #aeb9b3;
+      border-radius: 8px;
+      padding: 7px 2px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      min-width: 0;
+    }
+
+    .p-step.active {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .p-step.done {
+      background: rgba(200, 164, 93, 0.16);
+      color: var(--gold);
+      border-color: rgba(200, 164, 93, 0.35);
+    }
+
+    .panel {
+      padding: 18px 16px 22px;
+    }
+
+    .hint-banner {
+      background: var(--bamboo-soft);
+      border-left: 3px solid var(--bamboo);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bamboo);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .scene-card {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .scene-card.selected {
+      border-color: var(--bamboo);
+      box-shadow: 0 4px 14px rgba(42, 87, 72, 0.14);
+      background: #fcfbf7;
+    }
+
+    .scene-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bamboo);
+      background: var(--bamboo-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .scene-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .scene-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .q-block {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .opt-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid rgba(42, 87, 72, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn.selected {
+      background: #ebf3ef;
+      border-color: var(--bamboo);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .q-note {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .q-note.show {
+      display: block;
+    }
+
+    .q-note.warn {
+      background: var(--alert-soft);
+      color: var(--alert);
+    }
+
+    .q-note.ok {
+      background: var(--bamboo-soft);
+      color: var(--bamboo);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--bamboo);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-secondary {
+      background: var(--paper-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .verdict-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .verdict-stop {
+      background: var(--alert-soft);
+      color: var(--alert);
+      border: 1px solid rgba(168, 74, 59, 0.35);
+    }
+
+    .verdict-slow {
+      background: var(--gold-dim);
+      color: #6b4e13;
+      border: 1px solid rgba(200, 164, 93, 0.5);
+    }
+
+    .verdict-go {
+      background: var(--bamboo-soft);
+      color: var(--bamboo);
+      border: 1px solid rgba(42, 87, 72, 0.3);
+    }
+
+    .result-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+    }
+
+    .result-title {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .result-summary {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .meters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meter-box {
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .meter-box small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meter-box strong {
+      font-size: 15px;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      height: 7px;
+      background: rgba(19, 25, 23, 0.10);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--bamboo);
+    }
+
+    .bar-fill.risk {
+      background: var(--alert);
+    }
+
+    .action-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .action-ul li {
+      background: var(--paper);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .talk-box {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(200, 164, 93, 0.4);
+    }
+
+    .talk-box small {
+      color: var(--gold);
+      display: block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .talk-box p {
+      font-size: 13px;
+      color: #ece7db;
+    }
+
+    .app-footer {
+      background: var(--paper-2);
+      padding: 12px 16px 15px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .app-footer .sign {
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--bamboo);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: rgba(19, 25, 23, 0.94);
+      color: #f5f2ea;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      border: 1px solid var(--gold);
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <nav class="portal-nav" aria-label="站点导航">
+    <a class="back-link" href="../index.html">← 返回总站</a>
+    <a class="sibling-link" href="001-panduan-biewaibao.html">001 真链接核查 →</a>
+  </nav>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-bar">
+        <span>莫声·张｜工作与人生选择尺</span>
+        <span class="brand-pill">工具 002</span>
+      </div>
+      <h1 class="app-title">人生岔路口：动与不动推演器</h1>
+      <p class="app-subtitle">无需打字，点选 7 步用三表法量一量你眼前的关键决定</p>
+      <div class="progress-steps" id="progress-steps">
+        <div class="p-step active" data-step="0">0.选场景</div>
+        <div class="p-step" data-step="1">1.看「本」</div>
+        <div class="p-step" data-step="2">2.看「原」</div>
+        <div class="p-step" data-step="3">3.看「用」</div>
+      </div>
+    </header>
+
+    <main class="panel" id="stage"></main>
+
+    <footer class="app-footer">
+      <div>边界说明：本推演器来自《莫声·张》对《墨子·法仪》的现代决策整理，仅帮你梳理事实依据与试错代价，<strong>不替代法律、财务、投资或医疗专业意见</strong>。</div>
+      <div class="sign">
+        <span>莫声·张｜看清依据，再做行动</span>
+        <span>《读古人》EP.002 配套工具</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SCENARIOS = [
+      {
+        id: 'quit',
+        tag: '高频场景 01',
+        title: '离职 / 跳槽换一份新工作',
+        desc: '纠结现在递辞呈、换赛道，还是再苟半年攒筹码。',
+        talk: '“这个机会方向我很感兴趣，但因为涉及我未来两三年的职业切换，我想把具体岗位职责、考核口径和核心团队情况再对齐一轮，下周二前给您确切答复。”',
+        checklists: [
+          '向 1–2 位已在该公司或同类岗位干满 1 年以上的人核对真实工作节奏，别只听招聘方画饼。',
+          '把新旧两边的「净现金流变化、通勤/陪伴时间、空窗兜底月数」算成一张对照账。',
+          '如果暂时只有情绪烦躁、没有明确下家或过渡方案，优先低成本骑驴找马或内部调整，不裸辞赌气。',
+        ],
+      },
+      {
+        id: 'side',
+        tag: '高频场景 02',
+        title: '副业 / 合伙真金白银投入',
+        desc: '别人拉你出钱出资源一起干，看起来回报率很诱人。',
+        talk: '“合作方向听着很实在，但因为要动一笔真金白银，我按习惯先把成本结构、退出机制和历史交付样本对照确认一遍，条款清清楚楚了咱们再签字动钱。”',
+        checklists: [
+          '不听对方口头预测利润，只看过去 3 个月真实回款流水、获客单价和完整交付闭环证据。',
+          '把「最坏亏光这笔钱 + 干半年散伙」怎么分摊、怎么体面退出的条款先白纸黑字写死。',
+          '先用 ≤ 10% 预算或 14 天小步试跑验证第一批陌生人付费，绝不一上来重仓押身家。',
+        ],
+      },
+      {
+        id: 'project',
+        tag: '高频场景 03',
+        title: '内部转岗 / 接手高风险新项目',
+        desc: '领导或大客户推过来一个“高曝光但也高风险”的烫手山芋。',
+        talk: '“我很重视这个新方向，为了确保接手后能交付到位，我想先对齐清楚三件事：验收成功标准、可调用的实际人手预算、以及试错期的容错边界。”',
+        checklists: [
+          '核实这个项目的真实资源授权（人手、预算、审批权），分清“真给舞台”还是“找人背锅”。',
+          '问清前任负责人为什么离开或为什么做不下去，把隐形死结摆到明面上谈。',
+          '对外只按目前手头已验证的证据做阶段性承诺，不替未知部分立军令状。',
+        ],
+      },
+    ];
+
+    const BEN_QUESTIONS = [
+      {
+        id: 'b1',
+        title: '1. 你想“动”的核心推力是什么？',
+        options: [
+          { score: 2, text: '已有可验证的新机会/实测反馈拉动，不是一时赌气', warn: false, note: '由清晰证据拉动，动力更稳。' },
+          { score: 1, text: '一半想离开现状憋屈，一半觉得新方向有机会', warn: true, note: '提示：情绪逃避容易美化未验证的新选择，需加倍查新路依据。' },
+          { score: 0, text: '主要是受不了眼前的人和事，先换掉再说', warn: true, note: '红灯提示：纯粹因厌恶当前而仓促行动，极易从旧坑跳进新坑。' },
+        ],
+      },
+      {
+        id: 'b2',
+        title: '2. 你核对过至少 2 位“利益不相关当事人”的真实反馈吗？',
+        options: [
+          { score: 2, text: '问过一线干过的人，正反案例与踩坑点都摸清了', warn: false, note: '反面证据能帮你提前看见代价。' },
+          { score: 1, text: '只听过推荐人、卖课人或想拉我入局的人介绍', warn: true, note: '提示：只听利益相关方一面之词，口径通常已被美化。' },
+          { score: 0, text: '还没问过真实局内人，主要靠自己网上看或凭直觉', warn: true, note: '红灯提示：缺一手经验校验，属于“凭感觉拍板”。' },
+        ],
+      },
+      {
+        id: 'b3',
+        title: '3. 核心承诺、回报条件或职责边界落到书面了吗？',
+        options: [
+          { score: 2, text: '关键条款、预算/薪资与退出边界都有白纸黑字', warn: false, note: '书面边界是最基本的风控。' },
+          { score: 1, text: '口头答应得很好听，还没写进合同或正式邮件', warn: true, note: '提示：未落书面的口头承诺，在出事时几乎零约束力。' },
+          { score: 0, text: '全是大概意思，靠“大家熟、讲义气”', warn: true, note: '红灯提示：只靠信任不靠规则，一旦利益冲突必伤感情又赔钱。' },
+        ],
+      },
+      {
+        id: 'b4',
+        title: '4. 支撑这件事跑通的核心能力或客户资源，是否已有实证？',
+        options: [
+          { score: 2, text: '自己已低成本小步跑通过闭环，不是第一次盲猜', warn: false, note: '有过小闭环，成功概率显著更扎实。' },
+          { score: 1, text: '别人做成了，我觉得我花时间学一下也能行', warn: true, note: '提示：别人的结果受前提条件限制，直接套用容易失真。' },
+          { score: 0, text: '全靠想象未来行情大涨或朋友带飞', warn: true, note: '红灯提示：核心前提完全建立在未知假设上。' },
+        ],
+      },
+    ];
+
+    const YUAN_QUESTIONS = [
+      {
+        id: 'y1',
+        title: '1. 家里目前的纯流动性现金流安全垫有多久？',
+        options: [
+          { risk: 0, text: '足够覆盖 ≥ 12 个月全家刚性开支（房贷/家庭/医疗）', warn: false, note: '安全垫充足，容错空间较大。' },
+          { risk: 1, text: '大约够 6–12 个月正常开支', warn: true, note: '提示：容错时间有限，需要把试错周期严控在 3 个月内。' },
+          { risk: 2, text: '不足 6 个月，或正背负刚性月供压力', warn: true, note: '高风险提示：现金流吃紧时切忌高风险盲动，先保现金流底线。' },
+        ],
+      },
+      {
+        id: 'y2',
+        title: '2. 万一半年后证明走错了，这次决定的退出代价多大？',
+        options: [
+          { risk: 0, text: '低代价可逆：损失少数业余时间/几千块，随时可退回原轨', warn: false, note: '可逆小步试错，符合「低代价可速决」原则。' },
+          { risk: 1, text: '伤筋动骨：会丢掉原有稳定收入或亏掉半年以上积蓄', warn: true, note: '提示：不可轻率，必须补足第一表「本」的全部书面证据。' },
+          { risk: 2, text: '几乎不可逆：动大额本金/借贷/辞去极难复制的稀缺席位', warn: true, note: '高代价警告：后果越不可逆，核对就要越慢！' },
+        ],
+      },
+      {
+        id: 'y3',
+        title: '3. 是否牵连家人生活稳定、或抵押了多年积累的个人专业信誉？',
+        options: [
+          { risk: 0, text: '影响可控，家人知情且不影响核心生活与信誉', warn: false, note: '责任边界干净清晰。' },
+          { risk: 1, text: '有明显连锁波动（如背上对亲友/大客户的长期承诺）', warn: true, note: '提示：涉他人与长期承诺，必先过原始记录与最坏预案。' },
+          { risk: 2, text: '家人完全蒙在鼓里，或拿老本与核心口碑做单边押注', warn: true, note: '高风险警告：一旦出错代价会严重外溢给身边人。' },
+        ],
+      },
+    ];
+
+    const state = {
+      step: 0,
+      scenarioId: 'quit',
+      ben: {},
+      yuan: {},
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg), () => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(okMsg); } catch { showToast('请长按手动复制'); }
+      document.body.removeChild(ta);
+    }
+
+    function updateStepsUI() {
+      document.querySelectorAll('#progress-steps .p-step').forEach((el) => {
+        const s = Number(el.dataset.step);
+        el.classList.remove('active', 'done');
+        if (s === state.step) el.classList.add('active');
+        else if (s < state.step) el.classList.add('done');
+      });
+    }
+
+    function renderStep0() {
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="hint-banner">
+          面对重要切换时，最怕把“烦躁想逃”误当成“看清了路”。选一个你正在纠结的真实岔路口：
+        </div>
+        <div class="section-label"><span>请选择当前场景</span><span>第 1/4 步</span></div>
+        <div class="scene-list">
+          ${SCENARIOS.map((sc) => `
+            <button type="button" class="scene-card ${state.scenarioId === sc.id ? 'selected' : ''}" data-sc="${sc.id}">
+              <span class="scene-tag">${sc.tag}</span>
+              <div class="scene-title">${sc.title}</div>
+              <div class="scene-desc">${sc.desc}</div>
+            </button>
+          `).join('')}
+        </div>
+        <button type="button" class="btn btn-primary" id="to-step-1">下一步：量一量第一表「本」（依据）→</button>
+      `;
+
+      stage.querySelectorAll('.scene-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.scenarioId = btn.dataset.sc;
+          renderStep0();
+        });
+      });
+      document.getElementById('to-step-1').addEventListener('click', () => {
+        state.step = 1;
+        render();
+      });
+    }
+
+    function renderQuestions(questions, bucket, stepTitle, stepCounter, nextLabel, onBack, onNext) {
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="section-label"><span>${stepTitle}</span><span>${stepCounter}</span></div>
+        ${questions.map((q) => {
+          const pickedIdx = state[bucket][q.id];
+          const pickedOpt = typeof pickedIdx === 'number' ? q.options[pickedIdx] : null;
+          return `
+            <div class="q-block">
+              <div class="q-title">${q.title}</div>
+              <div class="opt-group">
+                ${q.options.map((opt, idx) => `
+                  <button type="button" class="opt-btn ${pickedIdx === idx ? 'selected' : ''}" data-qid="${q.id}" data-idx="${idx}">
+                    ${opt.text}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="q-note ${pickedOpt ? 'show ' + (pickedOpt.warn ? 'warn' : 'ok') : ''}">
+                ${pickedOpt ? pickedOpt.note : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-back">← 上一步</button>
+          <button type="button" class="btn btn-primary" id="btn-next">${nextLabel}</button>
+        </div>
+      `;
+
+      stage.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.qid;
+          const idx = Number(btn.dataset.idx);
+          state[bucket][qid] = idx;
+          render();
+        });
+      });
+
+      document.getElementById('btn-back').addEventListener('click', onBack);
+      document.getElementById('btn-next').addEventListener('click', () => {
+        const missing = questions.some((q) => typeof state[bucket][q.id] !== 'number');
+        if (missing) {
+          showToast('请先把本页几题全部点选完再继续');
+          return;
+        }
+        onNext();
+      });
+    }
+
+    function computeResult() {
+      let benScore = 0;
+      BEN_QUESTIONS.forEach((q) => {
+        const idx = state.ben[q.id] ?? 1;
+        benScore += q.options[idx].score;
+      }); // max 8
+
+      let riskScore = 0;
+      YUAN_QUESTIONS.forEach((q) => {
+        const idx = state.yuan[q.id] ?? 1;
+        riskScore += q.options[idx].risk;
+      }); // max 6
+
+      const sc = SCENARIOS.find((s) => s.id === state.scenarioId) || SCENARIOS[0];
+      let verdictClass = 'verdict-slow';
+      let verdictBadge = '黄灯 · 信息未闭环，先补核查再拍板';
+      let verdictTitle = '先慢半拍：把未知边界补齐再定';
+      let verdictDesc = '当前既存在值得推进的动机，也存在还没核实透的空白或中等代价风险。按「第三表·用」红线：先把下面这 3 件事补查完，再做决定不迟。';
+
+      if (riskScore >= 4 && benScore <= 5) {
+        verdictClass = 'verdict-stop';
+        verdictBadge = '红灯 · 后果难逆且依据不足，强制暂停';
+        verdictTitle = '当下不宜直接重仓硬冲，先踩刹车';
+        verdictDesc = '这笔决定一旦走偏，代价会明显外溢到现金流、家庭稳定或长期信誉，而你手头的客观实证与书面边界还撑不起这个风险。建议启动 7–14 天冷静期，先把退出兜底与最小试错做出来。';
+      } else if (benScore >= 6 && riskScore <= 2) {
+        verdictClass = 'verdict-go';
+        verdictBadge = '绿灯 · 依据较扎实、代价在可控范围';
+        verdictTitle = '可进入小步验证 / 稳步推进阶段';
+        verdictDesc = '你已经做了较充分的当事人核实与书面边界准备，同时失败代价在家庭现金流承受范围内。按“小步开局 + 设好撤退止损线”执行即可。';
+      } else if (riskScore >= 4 && benScore >= 6) {
+        verdictClass = 'verdict-slow';
+        verdictBadge = '黄灯 · 高代价决策，务必放慢节奏逐条过';
+        verdictTitle = '依据不错，但代价极重：拆分步子降风险';
+        verdictDesc = '即便前端依据看起来充足，记住铁律「后果越不可逆，核对就要越慢」。建议看能不能先切出一个 10% 预算或阶段性兼顾的过渡动作，别一把梭哈。';
+      }
+
+      return { sc, benScore, riskScore, verdictClass, verdictBadge, verdictTitle, verdictDesc };
+    }
+
+    function renderStep3() {
+      const r = computeResult();
+      const benPct = Math.round((r.benScore / 8) * 100);
+      const riskPct = Math.round((r.riskScore / 6) * 100);
+      const riskLabel = r.riskScore >= 4 ? '高代价 / 难挽回' : r.riskScore >= 2 ? '中代价 / 需缓冲' : '低代价 / 可逆';
+
+      const exportSummary = [
+        `【莫声·张｜002号 人生岔路口三表分析单】`,
+        `场景：${r.sc.title}`,
+        `结论：${r.verdictBadge}（${r.verdictTitle}）`,
+        `看「本」依据扎实度：${r.benScore}/8 分`,
+        `看「原」试错代价度：${r.riskScore}/6 分（${riskLabel}）`,
+        `建议动作：`,
+        ...r.sc.checklists.map((c, i) => `${i + 1}. ${c}`),
+        `备用核实话术：${r.sc.talk}`,
+        `提醒：工具仅梳理依据与风险，不替代专业人士或本人独立决定。`,
+      ].join('\n');
+
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="section-label"><span>第三表 · 看「用」：你的核查结论与动作清单</span><span>第 4/4 步</span></div>
+        <div class="result-card">
+          <span class="verdict-pill ${r.verdictClass}">${r.verdictBadge}</span>
+          <h2 class="result-title">${r.verdictTitle}</h2>
+          <p class="result-summary">${r.verdictDesc}</p>
+
+          <div class="meters">
+            <div class="meter-box">
+              <small>第一表·本（依据扎实度）</small>
+              <strong>${r.benScore} / 8 分</strong>
+              <div class="bar-track"><div class="bar-fill" style="width:${benPct}%"></div></div>
+            </div>
+            <div class="meter-box">
+              <small>第二表·原（失手代价度）</small>
+              <strong>${riskLabel}</strong>
+              <div class="bar-track"><div class="bar-fill risk" style="width:${Math.max(12, riskPct)}%"></div></div>
+            </div>
+          </div>
+
+          <div class="section-label" style="margin-bottom:8px;"><span>针对「${r.sc.title}」必查 3 件事</span></div>
+          <ul class="action-ul">
+            ${r.sc.checklists.map((item, i) => `<li><strong>${i + 1}.</strong> ${item}</li>`).join('')}
+          </ul>
+
+          <div class="talk-box">
+            <small>可直接复制的清醒缓兵 / 核实话术</small>
+            <p>${r.sc.talk}</p>
+          </div>
+
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="btn btn-gold" id="copy-talk">复制核实话术</button>
+            <button type="button" class="btn btn-primary" id="copy-report">复制完整分析单</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="btn-revise">← 回去调答案</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset">重测另一个岔路口</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copy-talk').addEventListener('click', () => copyText(r.sc.talk, '已复制核实话术'));
+      document.getElementById('copy-report').addEventListener('click', () => copyText(exportSummary, '已复制完整分析单，可粘贴进备忘录保存'));
+      document.getElementById('btn-revise').addEventListener('click', () => { state.step = 2; render(); });
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state.step = 0;
+        state.ben = {};
+        state.yuan = {};
+        render();
+      });
+    }
+
+    function render() {
+      updateStepsUI();
+      if (state.step === 0) renderStep0();
+      else if (state.step === 1) {
+        renderQuestions(
+          BEN_QUESTIONS,
+          'ben',
+          '第一表 · 看「本」：依据到底站不站得住？',
+          '第 2/4 步',
+          '下一步：算第二表「原」（代价）→',
+          () => { state.step = 0; render(); },
+          () => { state.step = 2; render(); }
+        );
+      } else if (state.step === 2) {
+        renderQuestions(
+          YUAN_QUESTIONS,
+          'yuan',
+          '第二表 · 看「原」：万一错了，代价谁扛？',
+          '第 3/4 步',
+          '生成第三表「用」推演结论 →',
+          () => { state.step = 1; render(); },
+          () => { state.step = 3; render(); }
+        );
+      } else {
+        renderStep3();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>莫声·张｜判断，别外包：3分钟三表决策推演器</title>
+  <style>
+    :root {
+      --ink: #131917;
+      --ink-2: #1c2622;
+      --paper: #f5f2ea;
+      --paper-2: #ece7db;
+      --white: #ffffff;
+      --gold: #c8a45d;
+      --gold-dim: rgba(200, 164, 93, 0.16);
+      --bamboo: #2a5748;
+      --bamboo-soft: rgba(42, 87, 72, 0.1);
+      --alert: #a84a3b;
+      --alert-soft: rgba(168, 74, 59, 0.1);
+      --text: #1c2420;
+      --muted: #5d6761;
+      --line: rgba(42, 87, 72, 0.16);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #101513;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 12px 10px 44px;
+    }
+
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 164, 93, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    .app-header {
+      background: linear-gradient(155deg, #131917 0%, #1d2a25 100%);
+      color: var(--paper);
+      padding: 20px 18px 16px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .brand-pill {
+      border: 1px solid rgba(200, 164, 93, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .app-title {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .app-subtitle {
+      font-size: 13px;
+      color: #cfd7d2;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #c2cbc6;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .panel {
+      padding: 18px 16px 22px;
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .hint-banner {
+      background: var(--bamboo-soft);
+      border-left: 3px solid var(--bamboo);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .scene-card {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .scene-card:active {
+      transform: scale(0.99);
+    }
+
+    .scene-card.selected {
+      border-color: var(--bamboo);
+      box-shadow: 0 4px 14px rgba(42, 87, 72, 0.12);
+    }
+
+    .scene-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bamboo);
+      background: var(--bamboo-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .scene-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .scene-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .story-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+    }
+
+    .round-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--bamboo);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .story-quote {
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 12px;
+      border: 1px solid rgba(42, 87, 72, 0.12);
+    }
+
+    .story-quote strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid rgba(42, 87, 72, 0.25);
+      border-radius: 11px;
+      padding: 12px 13px;
+      font-size: 13.5px;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.5;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .choice-btn:hover,
+    .choice-btn.picked {
+      border-color: var(--bamboo);
+      background: #f2f7f5;
+    }
+
+    .choice-btn strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .feedback-card {
+      margin-top: 12px;
+      background: #faf8f3;
+      border: 1px solid rgba(200, 164, 93, 0.55);
+      border-radius: 11px;
+      padding: 12px 13px;
+      font-size: 13px;
+    }
+
+    .feedback-card .fb-head {
+      font-weight: 700;
+      color: #6c4f17;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    .feedback-card .fb-cost {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .reveal-box {
+      margin-top: 14px;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 12px;
+      padding: 15px 14px;
+      border: 1px solid rgba(200, 164, 93, 0.45);
+    }
+
+    .reveal-box h4 {
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .reveal-item {
+      font-size: 13px;
+      margin-bottom: 7px;
+      color: #e4e0d5;
+    }
+
+    .reveal-item b {
+      color: var(--gold);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 9px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(42, 87, 72, 0.3);
+      background: var(--white);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--bamboo);
+      border-color: var(--bamboo);
+      color: var(--paper);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    /* Mode 2 styles */
+    .form-block {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .block-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .mini-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bamboo);
+      color: var(--paper);
+      font-family: "Songti SC", "STSong", "SimSun", serif;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      border: 1.5px solid rgba(42, 87, 72, 0.22);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fdfcf9;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--bamboo);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid rgba(42, 87, 72, 0.22);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .opt-pill {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #fcfbf8;
+      border: 1.5px solid rgba(42, 87, 72, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .opt-pill.active {
+      border-color: var(--bamboo);
+      background: #edf5f2;
+      font-weight: 600;
+    }
+
+    .opt-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid var(--bamboo);
+      flex-shrink: 0;
+      margin-top: 3px;
+      position: relative;
+    }
+
+    .opt-pill.active .opt-dot::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: var(--bamboo);
+    }
+
+    .sub-q-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .result-card {
+      margin-top: 14px;
+      background: var(--white);
+      border: 2px solid var(--bamboo);
+      border-radius: 16px;
+      padding: 16px 14px;
+      display: none;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .verdict-stop {
+      background: var(--alert-soft);
+      color: var(--alert);
+      border: 1px solid rgba(168, 74, 59, 0.35);
+    }
+
+    .verdict-slow {
+      background: var(--gold-dim);
+      color: #6b4e13;
+      border: 1px solid rgba(200, 164, 93, 0.5);
+    }
+
+    .verdict-go {
+      background: var(--bamboo-soft);
+      color: var(--bamboo);
+      border: 1px solid rgba(42, 87, 72, 0.3);
+    }
+
+    .result-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .result-summary {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .action-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .action-ul li {
+      background: var(--paper);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+
+    .talk-box {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(200, 164, 93, 0.4);
+    }
+
+    .talk-box small {
+      color: var(--gold);
+      display: block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .talk-box p {
+      font-size: 13px;
+      color: #ece7db;
+    }
+
+    .canvas-preview {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .canvas-preview.show {
+      display: block;
+    }
+
+    .canvas-preview p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .canvas-preview img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: rgba(19, 25, 23, 0.92);
+      color: #f5f2ea;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      border: 1px solid var(--gold);
+      display: none;
+      z-index: 99;
+    }
+
+    .app-footer {
+      background: var(--paper-2);
+      padding: 12px 16px 15px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .app-footer .sign {
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--bamboo);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .portal-nav {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(28, 38, 34, 0.92);
+      border: 1px solid rgba(200, 164, 93, 0.35);
+      border-radius: 12px;
+    }
+
+    .portal-nav a {
+      color: #f5f2ea;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .portal-nav a.back-link {
+      color: #c8a45d;
+    }
+
+    .portal-nav a.sibling-link {
+      background: rgba(200, 164, 93, 0.14);
+      border: 1px solid rgba(200, 164, 93, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="portal-nav" aria-label="站点导航">
+    <a class="back-link" href="../index.html">← 返回总站</a>
+    <a class="sibling-link" href="002-rensheng-chalukou.html">002 岔路口推演 →</a>
+  </nav>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-bar">
+        <span>莫声·张｜工作与人生选择尺</span>
+        <span class="brand-pill">推演工具 001</span>
+      </div>
+      <h1 class="app-title">判断，别外包</h1>
+      <p class="app-subtitle">3 分钟亲测“真链接陷阱”，再用三表法过一遍你眼前的决定</p>
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" type="button" data-tab="sim">1. 情景演练（3分钟）</button>
+        <button class="mode-tab" type="button" data-tab="check">2. 测我自己的决定</button>
+      </div>
+    </header>
+
+    <!-- Mode 1: Scenario Simulator -->
+    <section class="panel active" id="panel-sim">
+      <div class="hint-banner">
+        选一个你最常碰到的处境，体验两步选择后的真实后果。没有“一眼看穿的送分题”，谨慎也有它的成本。
+      </div>
+
+      <div class="scene-list" id="sceneList"></div>
+      <div class="story-box" id="storyBox"></div>
+    </section>
+
+    <!-- Mode 2: User's Own Decision Checker -->
+    <section class="panel" id="panel-check">
+      <div class="hint-banner">
+        写下一句你最近拿不准的建议、方案或决定，按「本·原·用」点选一遍，自动生成核查结论与回复话术。
+      </div>
+
+      <div class="form-block">
+        <div class="block-label"><span class="mini-badge">事</span>你眼前拿不准的是哪件事？</div>
+        <textarea id="userTopic" placeholder="例如：AI 写的客户分析能不能直接交？ / 朋友拉我投3万做副业要不要入局？"></textarea>
+        <div class="chip-wrap">
+          <button type="button" class="chip" data-fill="AI 帮我生成的客户行业报告，带着3个权威链接，今天下午就要发给老板。">示例1：AI报告要直接交</button>
+          <button type="button" class="chip" data-fill="朋友带我看了一个本地轻资产副业，给了官方文件截图和单月盈利表，让我投3万合伙。">示例2：熟人拉投3万副业</button>
+          <button type="button" class="chip" data-fill="猎头给的新工作涨幅25%，但口头承诺半年后带团队，我想决定要不要离职。">示例3：口头画饼要不要跳槽</button>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-label"><span class="mini-badge">本</span>一、依据到底在哪？</div>
+        <div class="sub-q-title">1. 最核心的一手原文/原始记录，你点开看过了吗？</div>
+        <div class="option-group" data-key="benSource">
+          <button type="button" class="opt-pill" data-val="verified"><span class="opt-dot"></span><span>已点开一手原文/原始账单，确认直接支持这句话</span></button>
+          <button type="button" class="opt-pill" data-val="partial"><span class="opt-dot"></span><span>有链接或截图，但只看了摘要，原文范围还没核对</span></button>
+          <button type="button" class="opt-pill" data-val="none"><span class="opt-dot"></span><span>没有一手来源，基本是对方口述或 AI 总结的结论</span></button>
+        </div>
+
+        <div class="sub-q-title">2. 结论的适用条件和范围清楚吗？</div>
+        <div class="option-group" data-key="benScope">
+          <button type="button" class="opt-pill" data-val="clear"><span class="opt-dot"></span><span>对象、时间、前提都很明确，和我的情况一致</span></button>
+          <button type="button" class="opt-pill" data-val="vague"><span class="opt-dot"></span><span>只讲了成功结果或平均数，没讲什么情况下会失败</span></button>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-label"><span class="mini-badge">原</span>二、万一判错了，代价谁扛？</div>
+        <div class="option-group" data-key="yuanRisk">
+          <button type="button" class="opt-pill" data-val="low"><span class="opt-dot"></span><span>低代价·可逆：内部参考或日常小事，错了能自己改</span></button>
+          <button type="button" class="opt-pill" data-val="mid"><span class="opt-dot"></span><span>中代价·伤信誉：涉及客户承诺、上司汇报或部门协作</span></button>
+          <button type="button" class="opt-pill" data-val="high"><span class="opt-dot"></span><span>高代价·难挽回：涉及辞职、大额资金投入、签合同或长期合作</span></button>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-label"><span class="mini-badge">用</span>三、拍板前动作完成了吗？</div>
+        <div class="option-group" data-key="yongAction">
+          <button type="button" class="opt-pill" data-val="done"><span class="opt-dot"></span><span>已找相关负责人/独立专业方对过边界，也留了退路</span></button>
+          <button type="button" class="opt-pill" data-val="todo"><span class="opt-dot"></span><span>还没对过原始记录或第三方意见，正准备拍板</span></button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="runCheckBtn" style="width:100%; padding:13px;">生成我的「本·原·用」核查结果</button>
+
+      <div class="result-card" id="resultCard">
+        <div class="verdict-badge" id="verdictBadge"></div>
+        <h3 class="result-title" id="resultTitle"></h3>
+        <p class="result-summary" id="resultSummary"></p>
+        <ul class="action-ul" id="actionList"></ul>
+        <div class="talk-box">
+          <small>可直接复制使用的清醒核实话术</small>
+          <p id="resultTalk"></p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="copyResultBtn">复制文字复盘</button>
+          <button type="button" class="btn btn-gold" id="makeResultPngBtn">保存我的结果卡(PNG)</button>
+        </div>
+        <div class="canvas-preview" id="resultImgBox">
+          <p>已生成专属结果卡（手机端可长按图片保存或转发）：</p>
+          <img id="resultImg" alt="个人三表核查结果卡" />
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>边界说明：本工具基于《墨子·法仪》方法论拆解信息与选择核查步骤，仅帮助识别信息缺口，不构成法律、财务、投资或医疗专业意见。</p>
+      <div class="sign">
+        <span>莫声·张｜看清依据，再做行动</span>
+        <span>本 · 原 · 用</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      var scenarios = [
+        {
+          id: "ai-report",
+          tag: "场景 1 · 职场 AI 汇报",
+          title: "AI 附带 3 个权威链接的方案，周五下班前要交",
+          desc: "你让 AI 写了行业效率提升论证，看着滴水不漏、链接也能打开，你直接交还是再查？",
+          rounds: [
+            {
+              prompt: "离交给总监还有 40 分钟。AI 总结道：‘行业调研显示，引入新流程后交付效率提升 32%’，下方附着一份知名咨询公司 PDF 链接。",
+              choices: [
+                {
+                  label: "A. 链接点开确实是那份权威报告，时间紧，直接贴进汇报稿",
+                  feedback: "你准时交稿了，汇报看起来很专业。但周一例会上，总监随手问了一句：‘这 32% 是按人天算的，还是只针对大企业？’你当场卡壳。",
+                  cost: "代价：省下了 15 分钟核对时间，却在关键会议上赔进了自己的专业信任度。",
+                  trap: "caught"
+                },
+                {
+                  label: "B. 花 10 分钟 Ctrl+F 搜原文里的 ‘32%’，看清前提再决定写不写",
+                  feedback: "你搜到了原文：原来 32% 测的是‘员工主观觉得流程变顺的比例’，并不是实际工时缩短 32%。你把汇报改成了‘受访员工流畅度反馈改善’，保住了准确度。",
+                  cost: "代价：交稿晚了 10 分钟、少了一个炸裂数字，但整份汇报经得起任何追问。",
+                  trap: "safe"
+                },
+                {
+                  label: "C. 先把这一句删掉不写，只交保守的常规结论",
+                  feedback: "你避开了说错话的风险，但报告里少了有分量的支撑，总监觉得‘这篇跟网上通用大白话差不多’。",
+                  cost: "代价：安全却平庸——其实只要多花 5 分钟标清原话边界，原本可以既稳又有说服力。",
+                  trap: "mid"
+                }
+              ]
+            },
+            {
+              prompt: "第二轮：汇报通过后，客户顺着你的报告要求把‘预期效率提升写进下季度合同 SLA’。这时候怎么办？",
+              choices: [
+                {
+                  label: "A. 既然报告都这么写了，顺势答应下来争取早点签约",
+                  feedback: "合同签得很快，但三个月后交付工时没降反升，公司被迫按合同赔付违约工时，原本的利润全部吐了出去。",
+                  cost: "代价：把未核实的演示指标当成对外承诺，风险直接由你和团队扛。",
+                  trap: "caught"
+                },
+                {
+                  label: "B. 当场叫停：区分‘行业主观调查’与‘我方历史交付基线’，先拿历史工单重算",
+                  feedback: "客户起初有点嫌麻烦，觉得你不够爽快；但看到你拉出真实历史基线拆解后，反而认可你靠谱，改成了分阶段试点考核。",
+                  cost: "代价：签约推迟了一周，可能丢掉只想听大话的急单，但守住了交付底线。",
+                  trap: "safe"
+                }
+              ]
+            }
+          ],
+          reveal: {
+            ben: "链接是真的，不代表原文证明了 AI 的那句话。紧盯对象、条件和是否偷换了指标。",
+            yuan: "内部汇报错一句还能补；一旦写进对外客户承诺，代价就是真金白银与信誉。",
+            yong: "涉及对外承诺与金钱时，必须把‘演示材料’和‘原始交付记录’彻底分开。"
+          }
+        },
+        {
+          id: "side-hustle",
+          tag: "场景 2 · 35岁副业防坑",
+          title: "老同事拉你投 3 万做“政策风口”轻资产项目",
+          desc: "对方发来国家政策新闻链接 + 某群友单月收益截图，催你本周定下来占首批名额。",
+          rounds: [
+            {
+              prompt: "老同事说：‘国家刚出扶持文件（附官网链接），我朋友上个月净赚 2 万 8（附收款截图），现在差个合伙人出 3 万铺渠道，名额周五截止。’",
+              choices: [
+                {
+                  label: "A. 官网链接是真的、老同事也熟，先转 5000 定金占住名额再慢慢了解",
+                  feedback: "名额占住了，但三天后你细看才发现：官网文件讲的是‘鼓励某类公益服务’，跟你们要卖的加盟软件压根没关系，退定金时对方开始打太极。",
+                  cost: "代价：怕错过‘窗口期’的焦虑，让你用真金白银替未核实的假设买单。",
+                  trap: "caught"
+                },
+                {
+                  label: "B. 宁可错过这批名额，要求先看：政策原文补贴条件 + 那 2.8 万对应的真实成本与复购流水",
+                  feedback: "老同事有点不高兴，说你‘想太多、赚不到风口钱’。他确实只拿得出截屏，拿不出连续三个月的复购与获客成本账本。风口真假一下显形。",
+                  cost: "代价：可能得罪一次熟人面子，真有好机会也可能被别人抢走；但保住了 3 万元本金。",
+                  trap: "safe"
+                }
+              ]
+            },
+            {
+              prompt: "第二轮：对方改口说‘不用投 3 万了，先交 6800 买一套工具包自己跑着看，我带你’。这时候怎么判断？",
+              choices: [
+                {
+                  label: "A. 6800 试错不算多，万一成了呢，先交钱买工具",
+                  feedback: "买完才发现工具包里只有公开资料拼凑的教程，客户依然要你自己去陌生拜访，三个月一单没出。",
+                  cost: "代价：把大额坑拆成了小额试错，却依然没验证‘谁会付钱买单’这个核心前提。",
+                  trap: "caught"
+                },
+                {
+                  label: "B. 先零投入试跑一单：‘你把第一批客户名单和话术借我约 5 个人，有人预付我再买工具’",
+                  feedback: "你把风险从‘掏钱进场’换成了‘先测市场反应’。如果连 5 个潜在客户都不愿见，工具买回来也是吃灰。",
+                  cost: "代价：需要自己花一周时间跑市场验证，放弃了‘交钱就躺赢’的幻想。",
+                  trap: "safe"
+                }
+              ]
+            }
+          ],
+          reveal: {
+            ben: "‘官网真文件 + 局部收款截图’是最常见的组合错觉——政策支持的是行业大方向，不是你眼前这个具体项目的盈利能力。",
+            yuan: "3 万现金 + 半年时间沉没成本，对 35+ 家庭而言属于高代价选择，绝不能因为‘截止日期’加速拍板。",
+            yong: "真项目不怕先拿样本验证需求；所有催你‘今天不交钱就没机会’的，都在剥夺你的‘用’这一步。"
+          }
+        },
+        {
+          id: "job-offer",
+          tag: "场景 3 · 职场去留抉择",
+          title: "新公司涨薪 25% + 口头承诺半年带团队，换不换？",
+          desc: "现在干得憋屈想离职，新东家画了很大的发展空间，猎头还发来该行业“大爆发”研报。",
+          rounds: [
+            {
+              prompt: "猎头给你发来一份行业高速增长报告，HR 口头说：‘只要过来扛过半年业务，年底大概率给你独立带 5 人小组。’要求你明天给答复。",
+              choices: [
+                {
+                  label: "A. 涨薪 25% 又是上升行业，果断提离职签新 Offer",
+                  feedback: "入职两个月后你发现：所谓‘独立带团队’根本没进部门编制预算，上一任同岗位同事三个月前也是这样被招进来然后走人的。",
+                  cost: "代价：35+ 岁多了一段半年短履历，原本的年终奖和老东家积累全部归零。",
+                  trap: "caught"
+                },
+                {
+                  label: "B. 请 HR 用邮件确认‘半年后转岗/带团队的具体考核标准’，同时自己找前员工/同行打听真实编制",
+                  feedback: "HR 回复含糊，表示‘公司不便写死书面承诺，看表现’；你托朋友打听到该公司正处于业务试水期、半年内已换过两任负责人。你一下看清了真实风险。",
+                  cost: "代价：流程变慢，新公司可能转而录用另一个爽快答应的候选人。",
+                  trap: "safe"
+                }
+              ]
+            },
+            {
+              prompt: "第二轮：既然看到了试水期风险，但你现在公司也确实难熬。接下来最稳妥的‘用’是什么？",
+              choices: [
+                {
+                  label: "A. 只要能离开现在讨厌的环境就行，赌一把试水期",
+                  feedback: "你是逃离了旧环境，但半年后如果新业务被砍，你会陷入更被动的求职处境。",
+                  cost: "代价：用‘逃避眼前不爽’代替了‘比较两边真实退路’。",
+                  trap: "caught"
+                },
+                {
+                  label: "B. 把新机会当作‘有底薪保底、无团队承诺’来重新评估：若只拿这 25% 涨薪，业务做不成我能体面撑多久？",
+                  feedback: "去掉口头画饼后，你冷静算清了家庭现金流和转行退路，要么带着清醒底线谈妥入职条件，要么再骑驴找马看两家，不再抱虚幻期待。",
+                  cost: "代价：多花几周耐心继续筛选，忍受一阵当前工作的憋屈。",
+                  trap: "safe"
+                }
+              ]
+            }
+          ],
+          reveal: {
+            ben: "行业研报增长，不等于这家公司这条具体业务线活得下来；口头承诺没有写入书面标准，就不算依据。",
+            yuan: "30–45 岁跳槽是典型的不可逆成本决策（关系到履历连续性与家庭开支），必须按高风险等级核查。",
+            yong: "去掉所有‘口头大概率’，只按白纸黑字的底线条件来算：最坏情况发生时，我兜得住吗？"
+          }
+        }
+      ];
+
+      var currentSceneIdx = 0;
+      var currentRoundIdx = 0;
+      var roundPicked = null;
+
+      var sceneListEl = document.getElementById("sceneList");
+      var storyBoxEl = document.getElementById("storyBox");
+      var toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.style.display = "block";
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          toastEl.style.display = "none";
+        }, 2200);
+      }
+
+      // Mode switch
+      var tabs = document.querySelectorAll(".mode-tab");
+      function switchTab(target) {
+        tabs.forEach(function (t) {
+          t.classList.toggle("active", t.getAttribute("data-tab") === target);
+        });
+        document.getElementById("panel-sim").classList.toggle("active", target === "sim");
+        document.getElementById("panel-check").classList.toggle("active", target === "check");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          switchTab(t.getAttribute("data-tab"));
+        });
+      });
+
+      function renderSceneList() {
+        sceneListEl.innerHTML = "";
+        scenarios.forEach(function (sc, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scene-card" + (idx === currentSceneIdx ? " selected" : "");
+          btn.innerHTML =
+            '<span class="scene-tag">' + sc.tag + "</span>" +
+            '<div class="scene-title">' + sc.title + "</div>" +
+            '<div class="scene-desc">' + sc.desc + "</div>";
+          btn.addEventListener("click", function () {
+            currentSceneIdx = idx;
+            currentRoundIdx = 0;
+            roundPicked = null;
+            renderSceneList();
+            renderStory();
+          });
+          sceneListEl.appendChild(btn);
+        });
+      }
+
+      function renderStory() {
+        var sc = scenarios[currentSceneIdx];
+        var round = sc.rounds[currentRoundIdx];
+        var isLastRound = currentRoundIdx === sc.rounds.length - 1;
+
+        var html =
+          '<div class="round-badge">' +
+          "<span>" + sc.tag + "</span>" +
+          "<span>第 " + (currentRoundIdx + 1) + " / " + sc.rounds.length + " 步</span>" +
+          "</div>" +
+          '<div class="story-quote"><strong>当下处境</strong>' + round.prompt + "</div>" +
+          '<div class="choice-list">';
+
+        round.choices.forEach(function (c, ci) {
+          var pickedCls = roundPicked === ci ? " picked" : "";
+          html +=
+            '<button type="button" class="choice-btn' + pickedCls + '" data-ci="' + ci + '">' +
+            "<strong>" + c.label + "</strong>" +
+            "</button>";
+        });
+        html += "</div>";
+
+        if (roundPicked !== null) {
+          var ch = round.choices[roundPicked];
+          html +=
+            '<div class="feedback-card">' +
+            '<div class="fb-head">现实推演结果</div>' +
+            "<div>" + ch.feedback + "</div>" +
+            '<div class="fb-cost">' + ch.cost + "</div>" +
+            "</div>";
+
+          if (!isLastRound) {
+            html +=
+              '<div class="btn-row">' +
+              '<button type="button" class="btn btn-primary" id="nextRoundBtn">进入下一步追问 →</button>' +
+              "</div>";
+          } else {
+            html +=
+              '<div class="reveal-box">' +
+              "<h4>三表法复盘：这次坑到底在哪？</h4>" +
+              '<div class="reveal-item"><b>【本 · 依据】</b> ' + sc.reveal.ben + "</div>" +
+              '<div class="reveal-item"><b>【原 · 后果】</b> ' + sc.reveal.yuan + "</div>" +
+              '<div class="reveal-item"><b>【用 · 动作】</b> ' + sc.reveal.yong + "</div>" +
+              "</div>" +
+              '<div class="btn-row">' +
+              '<button type="button" class="btn" id="replaySceneBtn">重玩本场景</button>' +
+              '<button type="button" class="btn btn-gold" id="goCheckerBtn">去测我自己的决定 →</button>' +
+              "</div>";
+          }
+        }
+
+        storyBoxEl.innerHTML = html;
+
+        storyBoxEl.querySelectorAll(".choice-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            roundPicked = parseInt(btn.getAttribute("data-ci"), 10);
+            renderStory();
+          });
+        });
+
+        var nextBtn = document.getElementById("nextRoundBtn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            currentRoundIdx += 1;
+            roundPicked = null;
+            renderStory();
+          });
+        }
+
+        var replayBtn = document.getElementById("replaySceneBtn");
+        if (replayBtn) {
+          replayBtn.addEventListener("click", function () {
+            currentRoundIdx = 0;
+            roundPicked = null;
+            renderStory();
+          });
+        }
+
+        var goBtn = document.getElementById("goCheckerBtn");
+        if (goBtn) {
+          goBtn.addEventListener("click", function () {
+            switchTab("check");
+          });
+        }
+      }
+
+      renderSceneList();
+      renderStory();
+
+      // Mode 2: Decision Checker
+      var state = {
+        benSource: "",
+        benScope: "",
+        yuanRisk: "",
+        yongAction: ""
+      };
+
+      var userTopicEl = document.getElementById("userTopic");
+      document.querySelectorAll(".chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          userTopicEl.value = chip.getAttribute("data-fill");
+          showToast("已填入示例，可继续点选下方三项");
+        });
+      });
+
+      document.querySelectorAll(".option-group").forEach(function (group) {
+        var key = group.getAttribute("data-key");
+        group.querySelectorAll(".opt-pill").forEach(function (pill) {
+          pill.addEventListener("click", function () {
+            state[key] = pill.getAttribute("data-val");
+            group.querySelectorAll(".opt-pill").forEach(function (p) {
+              p.classList.remove("active");
+            });
+            pill.classList.add("active");
+          });
+        });
+      });
+
+      var lastResult = null;
+
+      function evaluateDecision() {
+        var topic = userTopicEl.value.trim() || "当前正在权衡的这个重要决定";
+        if (!state.benSource || !state.benScope || !state.yuanRisk || !state.yongAction) {
+          showToast("请先点完「本·原·用」的 4 个选项");
+          return null;
+        }
+
+        var verdictClass = "verdict-slow";
+        var verdictLabel = "";
+        var title = "";
+        var summary = "";
+        var actions = [];
+        var talk = "";
+
+        var weakSource = state.benSource !== "verified" || state.benScope !== "clear";
+
+        if (state.benSource === "none" && state.yuanRisk === "high") {
+          verdictClass = "verdict-stop";
+          verdictLabel = "红灯 · 立即暂停，禁止拍板";
+          title = "高代价决定却缺少一手依据，现在拍板等于把判断外包";
+          summary = "这件事涉及高额资金、合同或长期职业走向，但你手里还没有看到一手原文或原始账单，而且成立前提模糊。此时最危险的动作是因为对方催促或害怕错过而先行答应。";
+          actions = [
+            "【本】立刻向对方索要一手原文/原始流水/书面标准，找不到一律标成「待核实」。",
+            "【原】设定至少 48 小时强制冷静期，把‘最坏情况下会损失多少钱和时间’写到纸上。",
+            "【用】只用极低成本做一次独立验证（如不掏钱先找潜在买家试谈，或咨询独立专业人士）。"
+          ];
+          talk = "“这件事对我后续影响比较大，我现在手头只有摘要和口头说明，想先把原始资料、前提条件和各自边界核清楚，后天再给你正式回复。”";
+        } else if (weakSource && (state.yuanRisk === "high" || state.yuanRisk === "mid")) {
+          verdictClass = "verdict-stop";
+          verdictLabel = "先暂停 · 补齐一手依据再动";
+          title = "链接或逻辑看着很顺，但关键前提还没核穿";
+          summary = "你正在面对中等以上代价的决策（可能伤及职场信誉、客户承诺或真实财务），而目前的来源还停留在摘要/局部条件阶段，最容易踩中“把原文说大了”的坑。";
+          actions = [
+            "【本】点进一手材料，专门核对 3 件事：调查的是谁、在什么条件下成立、是否把‘相关’写成了‘必然’。",
+            "【原】把材料里‘已被证明的部分’和‘AI或对方推演出来的部分’用两栏彻底分开。",
+            "【用】涉及对外承诺或关键汇报前，找当事负责人或原始记录逐条核对后再发出。"
+          ];
+          talk = "“这个方向很有参考价值，不过为了避免后续落地出现偏差，我先把原文里的适用条件和原始数据再核一遍，有几个边界细节想跟你确认一下。”";
+        } else if (state.yuanRisk === "high" && state.yongAction === "todo") {
+          verdictClass = "verdict-slow";
+          verdictLabel = "高代价 · 强制慢半拍交叉核实";
+          title = "依据初步对齐，但关键人确认和退路还没落纸面";
+          summary = "你已经查过一手来源，这是很好的起点；但面对辞职、大额投入或长期合作这类难挽回的选择，在没有完成关键方书面确认和独立复核前，仍不建议一步到位。";
+          actions = [
+            "【本】再找 1 位没有利益关系的同行或前辈，问一句：‘这套条件里我可能漏掉了什么隐性成本？’",
+            "【原】确认所有核心承诺是否都落在白纸黑字里，去掉所有‘大概率’‘口头保证’。",
+            "【用】先设计可撤退的最小试错步（比如小规模试点或分阶段交付），而不是一次性押上全部筹码。"
+          ];
+          talk = "“大方向我已经核实清楚了，为了后续配合更顺畅，我们把关键交付标准、双方责任和退出机制写成书面确认，确认完我就推进。”";
+        } else if (state.yuanRisk === "low" && weakSource) {
+          verdictClass = "verdict-slow";
+          verdictLabel = "低代价 · 标记待核实，不内耗";
+          title = "影响可逆，不必过度纠结，但别直接拿去当硬结论";
+          summary = "既然这件事错了自己就能改、不伤及他人与大额资金，就不需要用对待重大合同的精力去反复死磕。标清‘待核实’、小步用起来即可。";
+          actions = [
+            "【本】如果只是内部参考或初稿，标注‘来源待二次核实’，不用于对外背书。",
+            "【原】控制好投入时间上限（例如最多花 10 分钟扫一眼），别让小事拖慢正事。",
+            "【用】万一未来要升级成对外方案或正式决定，到时再补走一遍完整核查。"
+          ];
+          talk = "“这版只是初步整理，里面有两条数据我先标了待核实，先供内部参考，如果要对外正式用我再回头补查原始出处。”";
+        } else {
+          verdictClass = "verdict-go";
+          verdictLabel = "边界清晰 · 可按约定推进";
+          title = "依据扎实、前提明确，且已做好关键方确认";
+          summary = "你已经走完了「本·原·用」三步核查：看了一手原文、清楚适用条件，也和关键人对齐了边界。此时不必继续犹豫，按既定边界稳步执行并设好复盘点即可。";
+          actions = [
+            "【本】把本次核实过的原文出处与关键条件存档留痕，方便日后追溯。",
+            "【原】在推进过程里预先留一个 7 天或 30 天检查点，观察实际结果是否和预期一致。",
+            "【用】执行中一旦发现核心前提变化，随时允许自己重新启动三表核查。"
+          ];
+          talk = "“原始依据和双方边界都已经对清楚了，我们按约定范围先推进第一阶段，7 天后一起核对一次实际进展。”";
+        }
+
+        return {
+          topic: topic,
+          verdictClass: verdictClass,
+          verdictLabel: verdictLabel,
+          title: title,
+          summary: summary,
+          actions: actions,
+          talk: talk
+        };
+      }
+
+      document.getElementById("runCheckBtn").addEventListener("click", function () {
+        var res = evaluateDecision();
+        if (!res) return;
+        lastResult = res;
+
+        var badgeEl = document.getElementById("verdictBadge");
+        badgeEl.className = "verdict-badge " + res.verdictClass;
+        badgeEl.textContent = res.verdictLabel;
+
+        document.getElementById("resultTitle").textContent = res.title;
+        document.getElementById("resultSummary").textContent = res.summary;
+
+        var listEl = document.getElementById("actionList");
+        listEl.innerHTML = "";
+        res.actions.forEach(function (a) {
+          var li = document.createElement("li");
+          li.textContent = a;
+          listEl.appendChild(li);
+        });
+
+        document.getElementById("resultTalk").textContent = res.talk;
+        document.getElementById("resultImgBox").classList.remove("show");
+        var rc = document.getElementById("resultCard");
+        rc.classList.add("show");
+        rc.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("copyResultBtn").addEventListener("click", function () {
+        if (!lastResult) return;
+        var text =
+          "【莫声·张｜三表决策复盘】\n" +
+          "事件：" + lastResult.topic + "\n" +
+          "结论：" + lastResult.verdictLabel + " — " + lastResult.title + "\n\n" +
+          "核查动作：\n- " + lastResult.actions.join("\n- ") + "\n\n" +
+          "可用话术：" + lastResult.talk + "\n\n" +
+          "边界提示：仅用于辅助信息核查，不替代法律、财务、投资或医疗专业意见。";
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("完整复盘已复制");
+          }).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast("完整复盘已复制");
+          } catch (e) {
+            showToast("请长按文字手动复制");
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      function wrapLines(ctx, text, maxW) {
+        var lines = [];
+        var line = "";
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          var test = line + ch;
+          if (ctx.measureText(test).width > maxW && line.length > 0) {
+            lines.push(line);
+            line = ch;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      document.getElementById("makeResultPngBtn").addEventListener("click", function () {
+        if (!lastResult) return;
+        var W = 1080;
+        var pad = 64;
+        var innerW = W - pad * 2;
+        var canvas = document.createElement("canvas");
+        var ctx = canvas.getContext("2d");
+        var fontSans = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+        var fontSerif = '"Songti SC", "STSong", "SimSun", serif';
+
+        ctx.font = "400 28px " + fontSans;
+        var topicLines = wrapLines(ctx, "当前纠结：" + lastResult.topic, innerW - 44);
+        ctx.font = "700 38px " + fontSans;
+        var titleLines = wrapLines(ctx, lastResult.title, innerW);
+        ctx.font = "400 27px " + fontSans;
+        var sumLines = wrapLines(ctx, lastResult.summary, innerW);
+
+        var actionBlocks = lastResult.actions.map(function (a) {
+          ctx.font = "400 26px " + fontSans;
+          return wrapLines(ctx, a, innerW - 48);
+        });
+
+        ctx.font = "400 26px " + fontSans;
+        var talkLines = wrapLines(ctx, lastResult.talk, innerW - 48);
+
+        var heroH = 210 + topicLines.length * 40 + 44;
+        var bodyH = 120 + titleLines.length * 52 + sumLines.length * 40 + 40;
+        actionBlocks.forEach(function (ls) {
+          bodyH += ls.length * 38 + 44;
+        });
+        bodyH += 80 + talkLines.length * 38 + 60;
+        var footH = 150;
+        var totalH = heroH + bodyH + footH;
+
+        canvas.width = W;
+        canvas.height = totalH;
+
+        ctx.fillStyle = "#F5F2EA";
+        ctx.fillRect(0, 0, W, totalH);
+
+        // Hero
+        ctx.fillStyle = "#131917";
+        ctx.fillRect(0, 0, W, heroH);
+        ctx.fillStyle = "#C8A45D";
+        ctx.fillRect(0, heroH - 6, W, 6);
+
+        ctx.fillStyle = "#C8A45D";
+        ctx.font = "600 24px " + fontSans;
+        ctx.fillText("莫声·张｜我的三表决策结果卡", pad, 64);
+
+        ctx.fillStyle = "#F5F2EA";
+        ctx.font = "700 48px " + fontSerif;
+        ctx.fillText("判断，别外包", pad, 134);
+
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        roundRect(ctx, pad, 166, innerW, topicLines.length * 40 + 36, 12);
+        ctx.fill();
+        ctx.fillStyle = "#DDE3DF";
+        ctx.font = "400 28px " + fontSans;
+        topicLines.forEach(function (l, i) {
+          ctx.fillText(l, pad + 22, 208 + i * 40);
+        });
+
+        var y = heroH + 46;
+        // Badge
+        var badgeColor = lastResult.verdictClass === "verdict-stop" ? "#A84A3B" : (lastResult.verdictClass === "verdict-go" ? "#2A5748" : "#8A6518");
+        ctx.fillStyle = badgeColor;
+        roundRect(ctx, pad, y, 420, 48, 24);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 24px " + fontSans;
+        ctx.fillText(lastResult.verdictLabel, pad + 24, y + 33);
+        y += 82;
+
+        ctx.fillStyle = "#1C2420";
+        ctx.font = "700 38px " + fontSans;
+        titleLines.forEach(function (l) {
+          ctx.fillText(l, pad, y);
+          y += 52;
+        });
+
+        y += 8;
+        ctx.fillStyle = "#5D6761";
+        ctx.font = "400 27px " + fontSans;
+        sumLines.forEach(function (l) {
+          ctx.fillText(l, pad, y);
+          y += 40;
+        });
+
+        y += 22;
+        actionBlocks.forEach(function (ls) {
+          var bh = ls.length * 38 + 28;
+          ctx.fillStyle = "#FFFFFF";
+          roundRect(ctx, pad, y, innerW, bh, 14);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(42,87,72,0.18)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#1C2420";
+          ctx.font = "400 26px " + fontSans;
+          ls.forEach(function (l, i) {
+            ctx.fillText(l, pad + 24, y + 40 + i * 38);
+          });
+          y += bh + 14;
+        });
+
+        y += 14;
+        var th = talkLines.length * 38 + 84;
+        ctx.fillStyle = "#131917";
+        roundRect(ctx, pad, y, innerW, th, 16);
+        ctx.fill();
+        ctx.fillStyle = "#C8A45D";
+        ctx.font = "700 22px " + fontSans;
+        ctx.fillText("可直接复制使用的核实话术", pad + 24, y + 40);
+        ctx.fillStyle = "#ECE7DB";
+        ctx.font = "400 26px " + fontSans;
+        talkLines.forEach(function (l, i) {
+          ctx.fillText(l, pad + 24, y + 80 + i * 38);
+        });
+
+        var fy = totalH - footH;
+        ctx.fillStyle = "#ECE7DB";
+        ctx.fillRect(0, fy, W, footH);
+        ctx.fillStyle = "#5D6761";
+        ctx.font = "400 22px " + fontSans;
+        ctx.fillText("边界提示：仅用于信息与决策核查，不构成法律/财务/医疗专业意见。", pad, fy + 50);
+        ctx.fillStyle = "#2A5748";
+        ctx.font = "700 26px " + fontSans;
+        ctx.fillText("莫声·张｜看清依据，再做行动", pad, fy + 105);
+
+        var url = canvas.toDataURL("image/png");
+        document.getElementById("resultImg").src = url;
+        document.getElementById("resultImgBox").classList.add("show");
+        showToast("已生成专属结果卡");
+        try {
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "莫声张_我的三表核查结果卡.png";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

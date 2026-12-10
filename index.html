@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>莫声·张｜看清依据，再做行动——成年人的场景决策工具箱</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Nav -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-seal">墨</span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">莫声·张</span>
+          <span class="brand-sub">看清依据 · 再做行动</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#sanbiao">三表法</a>
+        <a href="#toolbox">决策工具箱</a>
+        <a href="#archive">节目与核查卡</a>
+        <a href="#connect">领卡与交流</a>
+        <a class="nav-cta" href="tools/002-rensheng-chalukou.html">开始推演</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">
+        菜单
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#sanbiao">一、墨子三表法（本·原·用）</a>
+      <a href="#toolbox">二、场景互动决策工具箱</a>
+      <a href="#archive">三、往期节目与核查长图</a>
+      <a href="#connect">四、公众号领卡与真实案例</a>
+      <a href="tools/002-rensheng-chalukou.html">▶ 进入 002 岔路口推演器</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker-pill">
+          <span class="kicker-dot"></span>
+          <span>为 30–45 岁成年人准备的关键选择尺子</span>
+        </div>
+        <h1 class="hero-title">
+          不替你拍板，<br />
+          帮你看清依据<span class="accent">再做行动</span>
+        </h1>
+        <p class="hero-lead">
+          不用写提示词、不讲空洞鸡汤。把《墨子·法仪》的「本、原、用」三表法做成手机端点选推演器——无论是面对 AI 权威结论，还是离职、副业、合作岔路口，花 3 分钟先量一量依据与代价。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="tools/002-rensheng-chalukou.html">进入 002｜人生岔路口推演器 →</a>
+          <a class="btn btn-ghost-dark" href="tools/001-panduan-biewaibao.html">打开 001｜判断别外包推演器</a>
+        </div>
+
+        <div class="hero-pillars">
+          <span><strong>看人间</strong> 真实处境拆解</span>
+          <span><strong>看局势</strong> AI 与职场风险边界</span>
+          <span><strong>读古人</strong> 经典智慧现代核查工具</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="三表行动底线">
+        <div class="hero-card-label">MOSHENG ZHANG · 核心原则</div>
+        <h2>工具语气再肯定，也不等于你完成了思考</h2>
+        <p>
+          真正容易把成年人拖进坑里的，不是一眼假的胡编，而是“看着工整、挂着出处、仿佛大家都这么说”的伪确定性。
+        </p>
+        <ul class="mini-rule-list">
+          <li><strong>第一表 · 本</strong>依据到底在哪？分清态度与数据，盯住适用前提。</li>
+          <li><strong>第二表 · 原</strong>错了代价谁扛？后果越不可逆，核对就要越慢。</li>
+          <li><strong>第三表 · 用</strong>我凭什么采用？查不到暂停，不把一半证据当十成。</li>
+        </ul>
+        <a class="btn btn-ghost-dark" style="width: 100%;" href="#toolbox">浏览全部互动工具 ↓</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Sanbiao Principle Explorer -->
+  <section class="section" id="sanbiao">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">METHODOLOGY · 底层检验逻辑</div>
+          <h2 class="section-title">两千多年前《墨子》的三把判断尺</h2>
+        </div>
+        <p class="section-desc">
+          点击切换下方三表，查看每一步到底该问什么问题、守住哪条红线。
+        </p>
+      </div>
+
+      <div class="sanbiao-shell">
+        <div class="sanbiao-tabs" role="tablist">
+          <button class="sanbiao-tab active" type="button" data-pillar="ben" role="tab" aria-selected="true">
+            <span class="tab-num">第一表 · BEN</span>
+            <span class="tab-title">本｜依据到底在哪</span>
+          </button>
+          <button class="sanbiao-tab" type="button" data-pillar="yuan" role="tab" aria-selected="false">
+            <span class="tab-num">第二表 · YUAN</span>
+            <span class="tab-title">原｜错了代价谁扛</span>
+          </button>
+          <button class="sanbiao-tab" type="button" data-pillar="yong" role="tab" aria-selected="false">
+            <span class="tab-num">第三表 · YONG</span>
+            <span class="tab-title">用｜我凭什么采用</span>
+          </button>
+        </div>
+        <div class="sanbiao-body" id="sanbiao-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Decision Toolbox -->
+  <section class="section section-alt" id="toolbox">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">INTERACTIVE TOOLBOX · 场景互动推演</div>
+          <h2 class="section-title">无需打字写 Prompt，点选即用的决策工具箱</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="筛选工具类别">
+          <button class="filter-chip active" type="button" data-filter="all">全部工具</button>
+          <button class="filter-chip" type="button" data-filter="info">信息与 AI 核查</button>
+          <button class="filter-chip" type="button" data-filter="choice">职场与人生选择</button>
+          <button class="filter-chip" type="button" data-filter="upcoming">即将上线</button>
+        </div>
+      </div>
+
+      <div class="tools-grid" id="tools-grid"></div>
+    </div>
+  </section>
+
+  <!-- Episodes & Checkcards Archive -->
+  <section class="section" id="archive">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">EPISODES &amp; CHECKCARDS · 节目与核查长图库</div>
+          <h2 class="section-title">每期视频配一套可保存的核查工具</h2>
+        </div>
+        <p class="section-desc">
+          视频帮你把道理看透，长图与网页陪你在真正要签字、掏钱、作答的那一刻停下来对照一遍。
+        </p>
+      </div>
+
+      <div class="archive-grid">
+        <article class="episode-card">
+          <div class="episode-cover-wrap">
+            <img src="assets/cover_001_16x9.png" alt="第001期《判断，别外包》横版封面" />
+          </div>
+          <div class="episode-body">
+            <div class="episode-meta">
+              <span>EP.001 · 读古人 / 看局势</span>
+              <span>4分48秒 · 横屏深度版</span>
+            </div>
+            <h3>AI 给了真链接反而更坑人？看穿权威答案的 3 把尺子</h3>
+            <p>
+              拆穿“削掉前提 + 拉高口径”的两次信息失真，用《墨子·法仪》本、原、用三表法，为成年人在高代价决定前建立一道清醒刹车线。
+            </p>
+            <div class="episode-actions">
+              <a class="btn btn-bamboo" href="tools/001-panduan-biewaibao.html">打开本期互动推演器 →</a>
+              <button class="btn btn-outline" id="preview-card-btn" type="button">查看本期手机核查卡</button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="checkcard-panel">
+          <div>
+            <div class="hero-card-label">MOBILE CHECKCARD · 001号核查卡</div>
+            <h3 style="font-family: var(--serif); font-size: 22px; color: #fff; margin-bottom: 10px;">
+              《三表决策核查卡》手机长图
+            </h3>
+            <p style="font-size: 13.5px; color: #cad4cf; margin-bottom: 16px;">
+              点开可高清预览并长按/下载保存进手机相册；遇到拿不准的合作、报告或 AI 结论，照着过一遍就行。
+            </p>
+
+            <div class="checkcard-thumb" id="open-card-modal" role="button" tabindex="0">
+              <img src="assets/card_001_sanbiao.png" alt="三表决策核查卡手机长图缩略图" />
+              <div>
+                <strong>点击放大核查卡长图 ↗</strong>
+                <span>包含「本·原·用」核对动作 + 3 级代价分工表 + 边界提醒</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="script-quote">
+              <strong style="color: var(--gold); display: block; margin-bottom: 4px;">随身一句清醒核实话术：</strong>
+              “你给的这个思路/方案很清楚，我想先对照一下原始依据和适用条件，确认清楚咱们各自承担的边界和风险，明天再给你明确答复。”
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+              <button class="btn btn-gold" id="copy-talk-btn" type="button" style="flex: 1;">复制核实话术</button>
+              <a class="btn btn-ghost-dark" href="assets/card_001_sanbiao.png" download="莫声张_001三表决策核查卡.png" style="flex: 1;">下载长图 PNG</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect & Private Domain -->
+  <section class="section section-alt" id="connect">
+    <div class="container">
+      <div class="connect-box">
+        <div>
+          <div class="section-eyebrow">CHANNELS &amp; REAL CASES · 多端更新与案例共创</div>
+          <h2 class="section-title" style="margin-bottom: 12px;">在哪里看「莫声·张」的更新？</h2>
+          <p style="font-size: 15px; color: var(--muted);">
+            全平台同名搜索 <strong>莫声·张</strong> 即可找到。每周二、四、六晚 20:00 同步更新主片与图文拆解；评论区留下你最近遇到的具体工作/选择困局，有机会被脱敏抽中做成下一期推演工具。
+          </p>
+          <div class="channel-tags">
+            <span class="channel-pill">微信公众号（深度长文 + 领卡）</span>
+            <span class="channel-pill">微信视频号（4分+横屏正片）</span>
+            <span class="channel-pill">今日头条（中视频 + 微头条）</span>
+            <span class="channel-pill">抖音（精选横屏 + 速查清单）</span>
+          </div>
+        </div>
+
+        <div class="keyword-box">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 4px;">公众号自动领卡口令</div>
+            <h3 style="font-family: var(--serif); font-size: 21px; color: var(--ink); margin-bottom: 8px;">
+              后台发送关键词，秒领高清手机核查卡
+            </h3>
+            <p style="font-size: 13.5px; color: var(--muted);">
+              进入「莫声·张」微信公众号主页 → 点击发消息 → 发送下方关键词，系统自动回传当期手机核查长图原图。
+            </p>
+          </div>
+          <div class="keyword-row">
+            <code>尺子</code>
+            <button class="btn btn-bamboo" id="copy-keyword-btn" type="button" style="padding: 9px 16px; font-size: 13.5px;">复制口令</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">莫声·张｜看清依据，再做行动</span>
+        <span>基于《墨子·法仪》三表法的现代决策思考框架</span>
+      </div>
+      <p class="footer-disclaimer">
+        【重要边界声明】本网站及全部互动推演工具、核查卡内容仅用于帮助使用者梳理已知事实、识别信息缺口与衡量试错代价，<strong>不构成法律、财务、投资、税务或医疗专业意见</strong>。所有重大人身、资产与合约决策，请务必在核对一手书面材料后由本人独立承担责任，并在需要时咨询对应领域持牌专业人士。
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Checkcard -->
+  <div class="modal" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modal-title">001 号｜《三表决策核查卡》手机高清长图</strong>
+        <button class="modal-close" id="close-card-modal" type="button">关闭</button>
+      </div>
+      <div class="modal-scroll">
+        <img src="assets/card_001_sanbiao.png" alt="三表决策核查卡完整手机长图" />
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
