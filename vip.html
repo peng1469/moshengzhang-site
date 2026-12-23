@@ -4,80 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>阶段 B｜莫声·张「决策工具箱」年度会员体验馆（创始价 ¥199/年）</title>
-  <meta name="description" content="莫声·张年度会员全景体验馆：拖动防坑账滑块算清止损杠杆、探索 6 赛道 24 场景暗金武器库与 7 天追踪案例剧场。达成 12 期主片与 25 例真实脱敏案例后正式启售。" />
+  <meta name="description" content="莫声·张年度会员全景体验馆：拖动防坑账滑块算清止损杠杆、探索 6 赛道 24 场景宣纸石青决策武器库与 7 天追踪案例剧场。达成 12 期主片与 25 例真实脱敏案例后正式启售。" />
   <link rel="canonical" href="https://peng1469.github.io/moshengzhang-site/vip.html" />
-  <meta name="theme-color" content="#080b0a" />
+  <meta name="theme-color" content="#0B5B5E" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     .sub-hero { padding: 66px 0 54px; }
     .sub-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 36px; align-items: center; }
     .price-panel {
-      background: linear-gradient(155deg, #17211d, #0d1311);
-      border: 1.5px solid var(--gold-line-strong);
-      border-radius: 20px; padding: 28px; box-shadow: var(--shadow-lg);
+      background: #FFFDF8; color: #162022;
+      border: 2px solid #0B5B5E; border-top: 6px solid #E23D28;
+      border-radius: 18px; padding: 28px; box-shadow: 0 22px 46px rgba(6,47,49,0.28);
     }
-    .price-num { font-family: var(--serif); font-size: 54px; color: var(--gold-bright); line-height: 1; font-weight: 700; }
-    .price-num small { font-size: 20px; color: var(--text-sub); font-family: var(--sans); font-weight: 400; }
-    .price-old { font-size: 14px; color: var(--text-muted); text-decoration: line-through; margin-left: 10px; }
+    .price-num { font-family: var(--serif); font-size: 54px; color: #E23D28; line-height: 1; font-weight: 700; }
+    .price-num small { font-size: 20px; color: #475658; font-family: var(--sans); font-weight: 400; }
+    .price-old { font-size: 14px; color: #6C7B7D; text-decoration: line-through; margin-left: 10px; }
 
     /* 防坑账对比器 */
     .calc-shell {
-      background: linear-gradient(160deg, var(--bg-card), #0d1311);
-      border: 1px solid var(--gold-line-strong);
-      border-radius: 20px; padding: 32px; box-shadow: var(--shadow-md);
+      background: #FFFDF8;
+      border: 1.5px solid #0B5B5E; border-top: 5px solid #0B5B5E;
+      border-radius: 18px; padding: 32px; box-shadow: 0 12px 28px rgba(6,47,49,0.08);
     }
     .calc-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 26px; }
-    .slider-card { padding: 18px 20px; border-radius: 14px; background: rgba(8,11,10,0.68); border: 1px solid var(--line-subtle); }
-    .slider-card label { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-sub); margin-bottom: 12px; }
-    .slider-card label b { color: var(--gold-bright); font-family: var(--mono); font-size: 18px; }
-    .slider-card input[type=range] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .slider-card { padding: 18px 20px; border-radius: 12px; background: #F7F2E7; border: 1px solid #DFD5C2; }
+    .slider-card label { display: flex; justify-content: space-between; font-size: 14px; color: #475658; margin-bottom: 12px; }
+    .slider-card label b { color: #0B5B5E; font-family: var(--mono); font-size: 18px; }
+    .slider-card input[type=range] { width: 100%; accent-color: #E23D28; cursor: pointer; }
     .compare-bars { display: flex; flex-direction: column; gap: 16px; }
     .cmp-row { display: flex; flex-direction: column; gap: 7px; }
-    .cmp-meta { display: flex; justify-content: space-between; font-size: 14px; }
-    .cmp-track { height: 22px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+    .cmp-meta { display: flex; justify-content: space-between; font-size: 14px; color: #162022; }
+    .cmp-track { height: 22px; border-radius: 999px; background: #EAE2D2; overflow: hidden; }
     .cmp-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
     .cmp-summary {
-      margin-top: 20px; padding: 16px 18px; border-radius: 12px;
-      background: rgba(212,175,106,0.08); border-left: 4px solid var(--gold);
-      font-size: 14.5px; color: var(--text-main);
+      margin-top: 20px; padding: 16px 18px; border-radius: 11px;
+      background: #EFE8D8; border-left: 5px solid #E23D28;
+      font-size: 14.5px; color: #162022;
     }
 
     /* 24 场景全景武器库 */
     .track-block { margin-bottom: 28px; }
     .track-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .track-title-row h3 { font-family: var(--serif); font-size: 20px; color: var(--gold-bright); }
-    .track-title-row span { font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); }
+    .track-title-row h3 { font-family: var(--serif); font-size: 20px; color: #0B5B5E; }
+    .track-title-row span { font-family: var(--mono); font-size: 11.5px; color: #6C7B7D; }
     .scene24-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .s24-card {
-      padding: 16px; border-radius: 14px; background: var(--bg-card);
-      border: 1px solid var(--line-subtle); display: flex; flex-direction: column;
+      padding: 16px; border-radius: 12px; background: #FFFDF8;
+      border: 1.5px solid #DFD5C2; display: flex; flex-direction: column;
       justify-content: space-between; gap: 12px; cursor: pointer; text-align: left;
       transition: all 0.2s ease; min-height: 126px;
     }
-    .s24-card:hover { border-color: var(--gold-line-strong); transform: translateY(-2px); }
+    .s24-card:hover { border-color: #0B5B5E; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(6,47,49,0.09); }
     .s24-card.live {
-      background: linear-gradient(155deg, rgba(31,42,36,0.95), rgba(14,20,18,0.98));
-      border-color: var(--gold-line-strong);
+      background: #FFFDF8;
+      border: 1.5px solid #0B5B5E; border-left: 5px solid #E23D28;
     }
-    .s24-card strong { display: block; font-size: 14.5px; color: var(--text-main); line-height: 1.4; margin-top: 6px; }
-    .s24-card small { font-size: 12px; color: var(--text-muted); }
+    .s24-card strong { display: block; font-size: 14.5px; color: #162022; line-height: 1.4; margin-top: 6px; }
+    .s24-card small { font-size: 12px; color: #6C7B7D; }
 
     /* 7 天追踪剧场 */
     .timeline3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .tl-card {
-      padding: 24px; border-radius: 16px; background: var(--bg-card);
-      border: 1px solid var(--gold-line); display: flex; flex-direction: column; gap: 10px;
+      padding: 24px; border-radius: 14px; background: #FFFDF8;
+      border: 1.5px solid #DFD5C2; border-top: 4px solid #0B5B5E; display: flex; flex-direction: column; gap: 10px;
     }
-    .tl-day { font-family: var(--mono); font-size: 12px; color: var(--gold); letter-spacing: 0.12em; }
-    .tl-card h3 { font-family: var(--serif); font-size: 19px; color: var(--text-main); }
-    .tl-card p { font-size: 13.6px; color: var(--text-sub); line-height: 1.65; }
+    .tl-day { font-family: var(--mono); font-size: 12px; color: #E23D28; font-weight: 700; letter-spacing: 0.12em; }
+    .tl-card h3 { font-family: var(--serif); font-size: 19px; color: #0B5B5E; }
+    .tl-card p { font-size: 13.6px; color: #475658; line-height: 1.65; }
 
     .fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .fit-card { padding: 24px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--line-subtle); }
-    .fit-card.yes { border-color: rgba(88,176,136,0.42); background: rgba(88,176,136,0.06); }
-    .fit-card.no { border-color: rgba(217,101,87,0.42); background: rgba(217,101,87,0.06); }
-    .fit-card h3 { font-family: var(--serif); font-size: 19px; margin-bottom: 10px; }
-    .fit-card ul { padding-left: 18px; font-size: 13.8px; color: var(--text-sub); display: flex; flex-direction: column; gap: 6px; }
+    .fit-card { padding: 24px; border-radius: 14px; background: #FFFDF8; border: 1.5px solid #DFD5C2; }
+    .fit-card.yes { border-color: #157A5E; border-left: 6px solid #157A5E; background: rgba(21,122,94,0.06); }
+    .fit-card.no { border-color: #E23D28; border-left: 6px solid #E23D28; background: rgba(226,61,40,0.06); }
+    .fit-card h3 { font-family: var(--serif); font-size: 19px; margin-bottom: 10px; color: #162022; }
+    .fit-card ul { padding-left: 18px; font-size: 13.8px; color: #475658; display: flex; flex-direction: column; gap: 6px; }
 
     @media (max-width: 980px) {
       .sub-hero-grid, .calc-top, .timeline3, .fit-grid { grid-template-columns: minmax(0, 1fr); }
@@ -93,7 +93,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-mark" href="index.html">
-        <span class="brand-seal">墨</span>
+        <span class="brand-seal" aria-hidden="true"><svg viewBox="0 0 36 36" width="22" height="22" fill="none"><rect x="3" y="8" width="30" height="17" rx="3" stroke="#FFFDF8" stroke-width="2.2"/><line x1="9" y1="8" x2="9" y2="16" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="8" x2="14" y2="13" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/><line x1="19" y1="8" x2="19" y2="18" stroke="#F4C95D" stroke-width="2.2" stroke-linecap="round"/><line x1="24" y1="8" x2="24" y2="13" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/><line x1="29" y1="8" x2="29" y2="16" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/><polygon points="19,21 14,30 24,30" fill="#E23D28"/></svg></span>
         <span class="brand-text-wrap">
           <span class="brand-name">莫声·张</span>
           <span class="brand-sub">工具箱年卡体验馆</span>

@@ -6,7 +6,7 @@
   <title>阶段 C｜企业团队沟通与决策实训 &amp; 熟客 1v1 深度顾问 — 莫声·张</title>
   <meta name="description" content="90 秒团队决策内耗体检器：勾选 6 项高频损耗症状与团队规模，秒出 SVG 诊断雷达、匹配半天/一天工作坊档位并一键生成企业需求单。含熟客 1v1 深度顾问说明。" />
   <link rel="canonical" href="https://peng1469.github.io/moshengzhang-site/enterprise.html" />
-  <meta name="theme-color" content="#080b0a" />
+  <meta name="theme-color" content="#0B5B5E" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     .sub-hero { padding: 66px 0 48px; }
@@ -14,61 +14,61 @@
       display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 26px; align-items: start;
     }
     .diag-card {
-      background: linear-gradient(160deg, var(--bg-card), #0d1311);
-      border: 1px solid var(--gold-line-strong);
-      border-radius: 20px; padding: 28px; box-shadow: var(--shadow-md);
+      background: #FFFDF8;
+      border: 1.5px solid #0B5B5E; border-top: 5px solid #0B5B5E;
+      border-radius: 18px; padding: 28px; box-shadow: 0 12px 28px rgba(6,47,49,0.08);
     }
     .scale-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
     .scale-btn {
-      min-height: 46px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line-subtle);
-      background: rgba(255,255,255,0.025); font-size: 13px; color: var(--text-sub); cursor: pointer;
+      min-height: 46px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #DFD5C2;
+      background: #F7F2E7; font-size: 13px; color: #475658; cursor: pointer;
     }
-    .scale-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-bright); font-weight: 600; }
+    .scale-btn.active { border-color: #0B5B5E; background: #0B5B5E; color: #FFFDF8; font-weight: 700; }
 
     .sym-item {
       display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; margin-bottom: 10px;
-      border-radius: 12px; background: rgba(8,11,10,0.62); border: 1px solid var(--line-subtle);
+      border-radius: 11px; background: #F7F2E7; border: 1px solid #DFD5C2;
       cursor: pointer; transition: all 0.18s ease;
     }
-    .sym-item.hit { border-color: rgba(217,101,87,0.5); background: rgba(217,101,87,0.09); }
+    .sym-item.hit { border-color: #E23D28; background: rgba(226,61,40,0.08); }
     .sym-item input {
       appearance: none; -webkit-appearance: none; margin-top: 3px; width: 18px; height: 18px;
-      border-radius: 5px; border: 1.5px solid rgba(212,175,106,0.52); background: #080b0a;
+      border-radius: 5px; border: 1.5px solid #0B5B5E; background: #FFFDF8;
       flex-shrink: 0; position: relative; cursor: pointer;
     }
-    .sym-item input:checked { background: var(--sig-red); border-color: #f3b8b0; }
+    .sym-item input:checked { background: #E23D28; border-color: #E23D28; }
     .sym-item input:checked::after {
       content: ""; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 9px;
       border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(42deg);
     }
-    .sym-item strong { display: block; font-size: 14px; color: var(--text-main); }
-    .sym-item span { font-size: 12.5px; color: var(--text-muted); }
+    .sym-item strong { display: block; font-size: 14px; color: #162022; }
+    .sym-item span { font-size: 12.5px; color: #6C7B7D; }
 
     .radar-wrap { display: flex; justify-content: center; margin: 4px 0 14px; }
     .rec-box {
-      padding: 16px 18px; border-radius: 14px; background: rgba(212,175,106,0.08);
-      border-left: 4px solid var(--gold); margin-bottom: 16px;
+      padding: 16px 18px; border-radius: 12px; background: #EFE8D8;
+      border-left: 5px solid #E23D28; margin-bottom: 16px;
     }
-    .rec-box small { display: block; font-family: var(--mono); font-size: 11px; color: var(--gold); margin-bottom: 4px; }
-    .rec-box strong { display: block; font-family: var(--serif); font-size: 20px; color: var(--gold-bright); margin-bottom: 4px; }
-    .rec-box p { font-size: 13.4px; color: var(--text-sub); }
+    .rec-box small { display: block; font-family: var(--mono); font-size: 11px; color: #E23D28; font-weight: 700; margin-bottom: 4px; }
+    .rec-box strong { display: block; font-family: var(--serif); font-size: 20px; color: #0B5B5E; margin-bottom: 4px; }
+    .rec-box p { font-size: 13.4px; color: #475658; }
 
     .tier-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .tier-card {
-      padding: 28px; border-radius: 18px; background: var(--bg-card);
-      border: 1px solid var(--gold-line); display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      padding: 28px; border-radius: 16px; background: #FFFDF8;
+      border: 1.5px solid #DFD5C2; border-top: 5px solid #0B5B5E; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     }
-    .tier-card.featured { border-color: var(--gold-line-strong); background: linear-gradient(155deg,#18231f,#0f1613); }
-    .tier-price { font-family: var(--serif); font-size: 32px; color: var(--gold-bright); font-weight: 700; }
-    .tier-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; color: var(--text-sub); }
+    .tier-card.featured { border-color: #0B5B5E; border-top: 5px solid #E23D28; background: #FFFDF8; box-shadow: 0 14px 30px rgba(6,47,49,0.1); }
+    .tier-price { font-family: var(--serif); font-size: 32px; color: #E23D28; font-weight: 700; }
+    .tier-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; color: #475658; }
     .tier-list li { padding-left: 16px; position: relative; }
-    .tier-list li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+    .tier-list li::before { content: "—"; position: absolute; left: 0; color: #0B5B5E; font-weight: 700; }
 
     .flow4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .flow-step { padding: 20px; border-radius: 14px; background: rgba(20,28,25,0.65); border: 1px solid var(--line-subtle); }
-    .flow-step span { font-family: var(--mono); font-size: 11px; color: var(--gold); }
-    .flow-step h3 { font-family: var(--serif); font-size: 17px; margin: 6px 0 6px; }
-    .flow-step p { font-size: 13px; color: var(--text-sub); }
+    .flow-step { padding: 20px; border-radius: 12px; background: #FFFDF8; border: 1.5px solid #DFD5C2; border-top: 4px solid #0B5B5E; }
+    .flow-step span { font-family: var(--mono); font-size: 11px; color: #E23D28; font-weight: 700; }
+    .flow-step h3 { font-family: var(--serif); font-size: 17px; margin: 6px 0 6px; color: #0B5B5E; }
+    .flow-step p { font-size: 13px; color: #475658; }
 
     @media (max-width: 980px) {
       .diag-shell, .tier-grid, .flow4 { grid-template-columns: minmax(0, 1fr); }
@@ -84,7 +84,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-mark" href="index.html">
-        <span class="brand-seal">墨</span>
+        <span class="brand-seal" aria-hidden="true"><svg viewBox="0 0 36 36" width="22" height="22" fill="none"><rect x="3" y="8" width="30" height="17" rx="3" stroke="#FFFDF8" stroke-width="2.2"/><line x1="9" y1="8" x2="9" y2="16" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="8" x2="14" y2="13" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/><line x1="19" y1="8" x2="19" y2="18" stroke="#F4C95D" stroke-width="2.2" stroke-linecap="round"/><line x1="24" y1="8" x2="24" y2="13" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/><line x1="29" y1="8" x2="29" y2="16" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/><polygon points="19,21 14,30 24,30" fill="#E23D28"/></svg></span>
         <span class="brand-text-wrap">
           <span class="brand-name">莫声·张</span>
           <span class="brand-sub">企业实训与熟客顾问</span>
@@ -309,21 +309,21 @@
         { txt: '止损退路清晰度', sub: scores.loss + '%', pos: [58, 206], anchor: 'middle' },
       ];
       document.getElementById('radar-svg').innerHTML =
-        '<polygon points="' + poly([1,1,1]) + '" fill="none" stroke="rgba(212,175,106,0.22)" stroke-width="1"/>' +
-        '<polygon points="' + poly([0.66,0.66,0.66]) + '" fill="none" stroke="rgba(212,175,106,0.14)" stroke-dasharray="3 4"/>' +
-        '<polygon points="' + poly([0.33,0.33,0.33]) + '" fill="none" stroke="rgba(212,175,106,0.10)"/>' +
+        '<polygon points="' + poly([1,1,1]) + '" fill="none" stroke="rgba(11,91,94,0.28)" stroke-width="1.2"/>' +
+        '<polygon points="' + poly([0.66,0.66,0.66]) + '" fill="none" stroke="rgba(11,91,94,0.18)" stroke-dasharray="3 4"/>' +
+        '<polygon points="' + poly([0.33,0.33,0.33]) + '" fill="none" stroke="rgba(11,91,94,0.12)"/>' +
         angles.map((a) => {
           const [x,y] = pt(a, 1);
-          return '<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(212,175,106,0.18)"/>';
+          return '<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(11,91,94,0.22)"/>';
         }).join('') +
-        '<polygon points="' + poly([scores.basis/100, scores.align/100, scores.loss/100]) + '" fill="rgba(212,175,106,0.26)" stroke="#ead097" stroke-width="2.2"/>' +
+        '<polygon points="' + poly([scores.basis/100, scores.align/100, scores.loss/100]) + '" fill="rgba(226,61,40,0.18)" stroke="#E23D28" stroke-width="2.4"/>' +
         [scores.basis/100, scores.align/100, scores.loss/100].map((r,i) => {
           const [x,y] = pt(angles[i], r);
-          return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.5" fill="#ead097"/>';
+          return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="#E23D28"/>';
         }).join('') +
         labels.map((l) =>
-          '<text x="'+l.pos[0]+'" y="'+l.pos[1]+'" fill="#eceae3" font-size="12" font-weight="600" text-anchor="'+l.anchor+'">'+l.txt+'</text>' +
-          '<text x="'+l.pos[0]+'" y="'+(l.pos[1]+16)+'" fill="#d4af6a" font-family="SFMono-Regular,Consolas,monospace" font-size="11" text-anchor="'+l.anchor+'">'+l.sub+'</text>'
+          '<text x="'+l.pos[0]+'" y="'+l.pos[1]+'" fill="#162022" font-size="12.5" font-weight="700" text-anchor="'+l.anchor+'">'+l.txt+'</text>' +
+          '<text x="'+l.pos[0]+'" y="'+(l.pos[1]+16)+'" fill="#0B5B5E" font-family="SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="700" text-anchor="'+l.anchor+'">'+l.sub+'</text>'
         ).join('');
     }
 

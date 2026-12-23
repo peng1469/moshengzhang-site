@@ -365,7 +365,7 @@ window.MSZ_DATA = {
       category: 'money',
       categoryLabel: '资金与合伙',
       status: 'featured',
-      statusLabel: '王牌新增 · 暗墨金新版',
+      statusLabel: '王牌新增 · 宣纸石青新版',
       title: '熟人合伙三个冷问题：掏钱前防坑推演器',
       desc: '专打“老同学出资源、叫我出钱占股”的高危局。两道一票红灯硬开关 + 8 项本原用点选核查，2 分钟给出红黄绿灯定局与 3 句体面原话。',
       bullets: [
@@ -434,7 +434,7 @@ window.MSZ_DATA = {
       id: 'ep-004',
       code: 'EP.004',
       column: '看局势',
-      duration: '深度长片 · 暗墨金重制标杆',
+      duration: '深度长片 · 范不慌4画风标杆',
       title: '熟人拉你出钱合伙做副业，掏钱前必问的 3 个冷问题',
       classic: '《墨子·非命上》「言必有三表」',
       summary: '拆穿“光环效应”带来的误判，把老同学饭桌上的热情拉回 90 天陌生人真账、对称筹码、保命底线与 14 天小步试跑话术。',

@@ -1,34 +1,38 @@
-/* 莫声·张｜暗墨金私人决策案头官网样式表 */
+/* 莫声·张｜X3-A 敦煌青橙电影大片 × 亮宣纸测绘官网样式表 */
 :root {
-  --bg-void: #080b0a;
-  --bg-ink: #0e1412;
-  --bg-card: #141c19;
-  --bg-elevated: #1a2420;
-  --gold: #d4af6a;
-  --gold-bright: #ead097;
-  --gold-soft: rgba(212, 175, 106, 0.14);
-  --gold-line: rgba(212, 175, 106, 0.22);
-  --gold-line-strong: rgba(212, 175, 106, 0.48);
-  --line-subtle: rgba(236, 234, 227, 0.08);
-  --text-main: #eceae3;
-  --text-sub: #a9b4ae;
-  --text-muted: #76837c;
-  --paper: #f5f1e7;
-  --paper-2: #ebe4d5;
-  --paper-ink: #171d1a;
-  --paper-muted: #56605b;
-  --paper-line: rgba(23, 29, 26, 0.14);
-  --sig-red: #d96557;
-  --sig-red-bg: rgba(217, 101, 87, 0.14);
-  --sig-yellow: #dfb054;
-  --sig-yellow-bg: rgba(223, 176, 84, 0.14);
-  --sig-green: #58b088;
-  --sig-green-bg: rgba(88, 176, 136, 0.14);
+  --bg-void: #f7f2e7;
+  --bg-ink: #efe8d8;
+  --bg-card: #fffdf8;
+  --bg-elevated: #f3ecdd;
+  --gold: #0b5b5e;
+  --gold-bright: #e23d28;
+  --gold-soft: rgba(11, 91, 94, 0.09);
+  --gold-line: rgba(11, 91, 94, 0.22);
+  --gold-line-strong: rgba(11, 91, 94, 0.48);
+  --line-subtle: #dfd5c2;
+  --text-main: #162022;
+  --text-sub: #475658;
+  --text-muted: #6c7b7d;
+  --paper: #fffdf8;
+  --paper-2: #f4ede0;
+  --paper-ink: #162022;
+  --paper-muted: #475658;
+  --paper-line: #dfd5c2;
+  --teal: #0b5b5e;
+  --teal-deep: #062f31;
+  --cinnabar: #e23d28;
+  --amber: #f4c95d;
+  --sig-red: #e23d28;
+  --sig-red-bg: rgba(226, 61, 40, 0.11);
+  --sig-yellow: #c8961e;
+  --sig-yellow-bg: rgba(244, 201, 93, 0.24);
+  --sig-green: #157a5e;
+  --sig-green-bg: rgba(21, 122, 94, 0.12);
   --radius-sm: 10px;
   --radius: 16px;
-  --radius-lg: 22px;
-  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.56);
-  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.36);
+  --radius-lg: 20px;
+  --shadow-lg: 0 22px 52px rgba(6, 47, 49, 0.14);
+  --shadow-md: 0 12px 28px rgba(6, 47, 49, 0.08);
   --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
@@ -55,7 +59,7 @@ body {
   position: relative;
 }
 
-/* 极细暗金案头标尺纹理 */
+/* 极细宣纸石青游标刻度网格 */
 body::before {
   content: "";
   position: fixed;
@@ -63,11 +67,11 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(960px 540px at 14% -6%, rgba(212, 175, 106, 0.10), transparent 62%),
-    radial-gradient(760px 480px at 88% 12%, rgba(46, 92, 75, 0.14), transparent 60%),
-    linear-gradient(to right, rgba(212, 175, 106, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 106, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 88px 88px, 88px 88px;
+    radial-gradient(960px 540px at 90% -6%, rgba(226, 61, 40, 0.05), transparent 62%),
+    radial-gradient(760px 480px at 8% 12%, rgba(11, 91, 94, 0.06), transparent 60%),
+    linear-gradient(to right, rgba(11, 91, 94, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 91, 94, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
 }
 
 main, header, footer, .modal {
@@ -1912,4 +1916,282 @@ button, input, textarea, select {
   * {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ========== X3-A 敦煌青橙电影 Hero × 亮宣纸测绘主题覆盖层 ========== */
+.spotlight-card::after {
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(11, 91, 94, 0.07), transparent 60%);
+}
+.section-alt {
+  background: #efe8d8;
+}
+.btn-gold {
+  background: #e23d28;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(226, 61, 40, 0.24);
+}
+.btn-gold:hover {
+  background: #c93320;
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(226, 61, 40, 0.32);
+}
+.btn-ghost {
+  background: rgba(255, 253, 248, 0.9);
+  border-color: #0b5b5e;
+  color: #0b5b5e;
+}
+.btn-ghost:hover {
+  background: #0b5b5e;
+  color: #fffdf8;
+}
+.btn-subtle {
+  background: #fffdf8;
+  border-color: #cfc3ae;
+  color: #162022;
+}
+.btn-subtle:hover {
+  border-color: #0b5b5e;
+  color: #0b5b5e;
+}
+.btn-paper-dark {
+  background: #0b5b5e;
+  color: #fffdf8;
+}
+.btn-paper-dark:hover {
+  background: #062f31;
+}
+
+/* Sticky 亮宣纸顶栏 */
+.site-header {
+  background: rgba(247, 242, 231, 0.95);
+  border-bottom: 2px solid #0b5b5e;
+}
+.brand-seal {
+  background: #0b5b5e;
+  border: 1.5px solid #062f31;
+  box-shadow: 0 4px 12px rgba(6, 47, 49, 0.16);
+}
+.brand-name { color: #0b5b5e; }
+.brand-sub { color: #6c7b7d; }
+.nav-links { color: #475658; font-weight: 500; }
+.nav-links a:not(.btn):hover { color: #e23d28; }
+.nav-toggle {
+  border-color: #0b5b5e;
+  color: #0b5b5e;
+  background: #fffdf8;
+}
+.mobile-drawer {
+  background: #fffdf8;
+  border-top: 1px solid #dfd5c2;
+}
+.mobile-drawer a:last-child { color: #e23d28; }
+
+/* 院线电影 Hero（index / vip / enterprise 共享） */
+.hero, .sub-hero {
+  position: relative;
+  background-color: #062f31;
+  background-image:
+    linear-gradient(110deg, rgba(6, 47, 49, 0.92) 0%, rgba(11, 91, 94, 0.76) 54%, rgba(6, 36, 38, 0.72) 100%),
+    url("assets/hero_cinema_x3a.jpg");
+  background-size: cover;
+  background-position: center 44%;
+  color: #fffdf8;
+  border-bottom: 5px solid #e23d28;
+}
+.hero::after, .sub-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(244, 201, 93, 0.78) 0 1.5px,
+    transparent 1.5px 12px
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hero-pill {
+  background: rgba(244, 201, 93, 0.16);
+  border-color: rgba(244, 201, 93, 0.5);
+  color: #f4c95d;
+  font-weight: 600;
+}
+.hero-dot {
+  background: #e23d28;
+  box-shadow: 0 0 10px rgba(226, 61, 40, 0.8);
+}
+.hero-title { color: #fffdf8; }
+.hero-title .gold-accent { color: #f4c95d; }
+.hero-lead { color: rgba(247, 242, 231, 0.88); }
+.hero .btn-ghost, .sub-hero .btn-ghost {
+  background: rgba(6, 47, 49, 0.52);
+  border-color: rgba(244, 201, 93, 0.72);
+  color: #f4c95d;
+}
+.hero .btn-ghost:hover, .sub-hero .btn-ghost:hover {
+  background: #f4c95d;
+  color: #062f31;
+}
+.hero-trust-row { border-top-color: rgba(247, 242, 231, 0.22); }
+.trust-item strong { color: #f4c95d; }
+.trust-item span { color: rgba(247, 242, 231, 0.76); }
+
+/* 右侧悬浮宣纸三表尺 */
+.desk-ruler-card {
+  background: #fffdf8;
+  color: #162022;
+  border: 2px solid #0b5b5e;
+  border-top: 6px solid #e23d28;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.34);
+}
+.ruler-tab {
+  background: #f7f2e7;
+  border-color: #dfd5c2;
+}
+.ruler-tab.active {
+  background: #0b5b5e;
+  border-color: #0b5b5e;
+}
+.ruler-tab.active span { color: #f4c95d; }
+.ruler-tab.active strong { color: #fffdf8; }
+.ruler-bottom-rule {
+  background: #efe8d8;
+  border-left-color: #e23d28;
+  color: #162022;
+}
+
+/* 风险图谱 / 诊脉台 / 工具卡 / 档案 / 表单亮纸化 */
+.atlas-map-card,
+.atlas-detail-card,
+.ask-shell,
+.intake-card,
+.tool-card,
+.tool-card.featured,
+.episode-card,
+.roadmap-card {
+  background: #fffdf8;
+  border: 1.5px solid #dfd5c2;
+  box-shadow: 0 10px 26px rgba(6, 47, 49, 0.06);
+}
+.atlas-map-card, .ask-shell, .intake-card, .tool-card.featured {
+  border-top: 4px solid #0b5b5e;
+}
+.atlas-edge { stroke: rgba(11, 91, 94, 0.25); }
+.atlas-edge.active { stroke: #e23d28; }
+.atlas-node .node-ring {
+  fill: #f7f2e7;
+  stroke: #0b5b5e;
+}
+.atlas-node:hover .node-ring,
+.atlas-node:focus-visible .node-ring,
+.atlas-node.active .node-ring {
+  fill: #0b5b5e;
+  stroke: #e23d28;
+}
+.atlas-node .node-pulse { fill: rgba(226, 61, 40, 0.14); }
+.atlas-node .node-title { fill: #162022; }
+.atlas-node.active .node-title { fill: #fffdf8; }
+.atlas-node .node-sub { fill: #475658; }
+.atlas-node.active .node-sub { fill: #f4c95d; }
+.atlas-mobile-btn.active {
+  background: #0b5b5e;
+  border-color: #0b5b5e;
+}
+.atlas-mobile-btn.active strong { color: #fffdf8; }
+.atlas-mobile-btn.active span { color: #f4c95d; }
+.status-badge.live {
+  background: rgba(21, 122, 94, 0.12);
+  color: #11664e;
+  border-color: rgba(21, 122, 94, 0.4);
+}
+.status-badge.featured {
+  background: rgba(226, 61, 40, 0.11);
+  color: #c62f1c;
+  border-color: rgba(226, 61, 40, 0.4);
+}
+.status-badge.upcoming {
+  background: #efe8d8;
+  color: #5c6b6e;
+  border-color: #d5cbb7;
+}
+.detail-trap { color: #a62b1b; }
+.script-quote-box,
+.ask-result,
+.ask-input,
+.form-field input,
+.form-field textarea,
+.form-field select,
+.intake-output-box {
+  background: #f7f2e7;
+  border-color: #cfc3ae;
+  color: #162022;
+}
+.ask-redlines li {
+  background: #fffdf8;
+  border-color: #dfd5c2;
+  color: #2c393b;
+}
+.prompt-chip, .filter-chip {
+  background: #f7f2e7;
+  border-color: #d5cbb7;
+  color: #364547;
+}
+.filter-chip.active, .filter-chip:hover {
+  background: #0b5b5e;
+  border-color: #0b5b5e;
+  color: #fffdf8;
+}
+.preset-chip {
+  background: #f7f2e7;
+  border-color: #0b5b5e;
+  color: #0b5b5e;
+}
+.preset-chip:hover {
+  background: #0b5b5e;
+  color: #fffdf8;
+}
+.episode-code-tag {
+  background: rgba(6, 47, 49, 0.88);
+  border-color: rgba(244, 201, 93, 0.56);
+  color: #f4c95d;
+}
+.paper-dossier {
+  background: #fffdf8;
+  border: 2px solid #0b5b5e;
+  border-top: 6px solid #e23d28;
+}
+.dossier-kicker, .dossier-price-tag strong, .dossier-script-box small { color: #e23d28; }
+.dossier-script-box { background: #f4ede0; }
+.d-tab.active { background: #0b5b5e; border-color: #0b5b5e; color: #fffdf8; }
+.wechat-bridge {
+  background: #efe8d8;
+  border-color: #0b5b5e;
+}
+.wechat-bridge strong { color: #0b5b5e; }
+.progress-track { background: #e3dac6; }
+.progress-fill { background: linear-gradient(90deg, #0b5b5e, #e23d28); }
+.site-footer {
+  background: #062f31;
+  color: rgba(247, 242, 231, 0.88);
+  border-top: 4px solid #e23d28;
+}
+.footer-brand { color: #f4c95d; }
+.channel-pill {
+  border-color: rgba(244, 201, 93, 0.36);
+  color: rgba(247, 242, 231, 0.86);
+}
+.footer-disclaimer {
+  border-top-color: rgba(247, 242, 231, 0.16);
+  color: rgba(247, 242, 231, 0.72);
+}
+.modal-card { background: #fffdf8; border: 2px solid #0b5b5e; }
+.modal-head strong { color: #0b5b5e; }
+.modal-scroll { background: #efe8d8; }
+.toast {
+  background: #062f31;
+  border-color: #f4c95d;
+  color: #f4c95d;
 }

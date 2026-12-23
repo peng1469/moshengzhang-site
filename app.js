@@ -1,5 +1,5 @@
 /**
- * 莫声·张｜暗墨金私人决策案头官网交互逻辑
+ * 莫声·张｜X3-A 敦煌青橙电影 × 宣纸石青官网交互逻辑
  * 架构说明：
  * - 全部数据读取自 window.MSZ_DATA（兼容 file:// 双击预览，零构建依赖）。
  * - 预留 window.MSZ_REMOTE_ADAPTER 异步插槽，阶段 B 接入 Vercel + LLM Agentic RAG 时无需改动 UI。
