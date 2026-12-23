@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工具 004｜熟人合伙三个冷问题：掏钱前防坑推演器 — 莫声·张</title>
+  <meta name="description" content="专打“老同学出资源、叫我出钱占股”的高危熟人合伙局。基于《墨子·非命上》三表法，2 分钟点选测出红黄绿灯定局、缺失硬依据与 3 句体面沟通原话。" />
+  <link rel="canonical" href="https://peng1469.github.io/moshengzhang-site/tools/004-shuren-hehuo.html" />
+  <meta name="theme-color" content="#080b0a" />
+  <style>
+    :root {
+      --bg-void: #080b0a;
+      --bg-card: #141c19;
+      --bg-elevated: #1b2521;
+      --gold: #d4af6a;
+      --gold-bright: #ead097;
+      --gold-soft: rgba(212, 175, 106, 0.14);
+      --gold-line: rgba(212, 175, 106, 0.24);
+      --gold-line-strong: rgba(212, 175, 106, 0.48);
+      --line-subtle: rgba(236, 234, 227, 0.09);
+      --text-main: #eceae3;
+      --text-sub: #a9b4ae;
+      --text-muted: #76837c;
+      --red: #e06d5e;
+      --red-bg: rgba(224, 109, 94, 0.13);
+      --yellow: #e4b657;
+      --yellow-bg: rgba(228, 182, 87, 0.13);
+      --green: #5eb98f;
+      --green-bg: rgba(94, 185, 143, 0.13);
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(880px 440px at 18% 0%, rgba(212, 175, 106, 0.10), transparent 62%),
+        radial-gradient(640px 420px at 90% 10%, rgba(42, 87, 72, 0.16), transparent 60%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(8, 11, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .topbar-inner {
+      height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 38px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--line-subtle); font-size: 13px; color: var(--text-sub);
+      transition: all 0.2s ease;
+    }
+    .nav-pill:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+    .hero { padding: 48px 0 32px; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.16em;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--serif); font-size: clamp(28px, 4.4vw, 42px);
+      line-height: 1.24; color: var(--text-main); margin-bottom: 14px;
+    }
+    h1 span { color: var(--gold-bright); }
+    .lead { color: var(--text-sub); font-size: 15px; max-width: 680px; }
+
+    .card {
+      background: linear-gradient(160deg, var(--bg-card), #0f1613);
+      border: 1px solid var(--gold-line);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    .card.hard-stop { border-color: rgba(224, 109, 94, 0.42); }
+    .step-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .step-head h2 {
+      font-family: var(--serif); font-size: 20px; color: var(--gold-bright);
+    }
+    .step-tag {
+      font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-subtle);
+    }
+
+    .scene-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .scene-btn {
+      min-height: 52px; padding: 12px 14px; border-radius: 12px; text-align: left;
+      border: 1px solid var(--line-subtle); background: rgba(255,255,255,0.025);
+      cursor: pointer; transition: all 0.2s ease; font-size: 14px;
+    }
+    .scene-btn.active {
+      border-color: var(--gold); background: var(--gold-soft); color: var(--gold-bright); font-weight: 600;
+    }
+
+    .hard-grid { display: flex; flex-direction: column; gap: 12px; }
+    .toggle-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 14px 16px; border-radius: 12px;
+      background: rgba(8, 11, 10, 0.65); border: 1px solid rgba(224, 109, 94, 0.24);
+      flex-wrap: wrap;
+    }
+    .toggle-row strong { display: block; font-size: 14.5px; color: var(--text-main); }
+    .toggle-row small { font-size: 12.5px; color: var(--text-muted); }
+    .yn-group { display: inline-flex; gap: 8px; flex-shrink: 0; }
+    .yn-btn {
+      min-height: 38px; min-width: 66px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid var(--line-subtle); background: transparent; cursor: pointer; font-size: 13px;
+    }
+    .yn-btn.active-safe { border-color: var(--green); background: var(--green-bg); color: #9be6c4; font-weight: 600; }
+    .yn-btn.active-danger { border-color: var(--red); background: var(--red-bg); color: #f6b9b0; font-weight: 600; }
+
+    .check-group-title {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; color: var(--gold);
+      margin: 18px 0 10px;
+    }
+    .check-group-title:first-of-type { margin-top: 0; }
+    .check-list { display: flex; flex-direction: column; gap: 10px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 14px; border-radius: 12px; cursor: pointer;
+      background: rgba(8, 11, 10, 0.56); border: 1px solid var(--line-subtle);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .check-item:hover { border-color: var(--gold-line); }
+    .check-item.checked {
+      border-color: rgba(94, 185, 143, 0.45);
+      background: rgba(94, 185, 143, 0.08);
+    }
+    .check-item input {
+      appearance: none;
+      -webkit-appearance: none;
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(212, 175, 106, 0.52);
+      background: rgba(8, 11, 10, 0.9);
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .check-item input:checked {
+      background: var(--gold);
+      border-color: var(--gold-bright);
+    }
+    .check-item input:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1.5px;
+      width: 5px;
+      height: 9px;
+      border: solid #141916;
+      border-width: 0 2.2px 2.2px 0;
+      transform: rotate(42deg);
+    }
+    .check-item strong { display: block; font-size: 14px; color: var(--text-main); margin-bottom: 2px; }
+    .check-item span { font-size: 12.8px; color: var(--text-sub); }
+
+    /* 结果面板 */
+    .result-card {
+      border-radius: 20px; padding: 30px; margin: 28px 0 36px;
+      border: 1.5px solid var(--gold-line-strong);
+      background: linear-gradient(160deg, #16201c, #0b100e);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.52);
+    }
+    .result-card.level-red { border-color: rgba(224, 109, 94, 0.65); }
+    .result-card.level-yellow { border-color: rgba(228, 182, 87, 0.65); }
+    .result-card.level-green { border-color: rgba(94, 185, 143, 0.65); }
+
+    .signal-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .level-red .signal-pill { background: var(--red-bg); color: #f6b9b0; border: 1px solid rgba(224,109,94,0.45); }
+    .level-yellow .signal-pill { background: var(--yellow-bg); color: #f4d892; border: 1px solid rgba(228,182,87,0.45); }
+    .level-green .signal-pill { background: var(--green-bg); color: #9be6c4; border: 1px solid rgba(94,185,143,0.45); }
+
+    .result-title { font-family: var(--serif); font-size: 24px; margin-bottom: 10px; }
+    .result-desc { font-size: 14.2px; color: var(--text-sub); margin-bottom: 20px; }
+
+    .missing-box {
+      padding: 16px; border-radius: 12px;
+      background: rgba(8, 11, 10, 0.72); border: 1px solid var(--line-subtle);
+      margin-bottom: 20px;
+    }
+    .missing-box h3 { font-size: 13.5px; color: var(--gold-bright); margin-bottom: 8px; }
+    .missing-box ul { padding-left: 18px; font-size: 13.2px; color: var(--text-sub); display: flex; flex-direction: column; gap: 5px; }
+
+    .script-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+    .script-box {
+      padding: 15px 16px; border-radius: 12px;
+      background: rgba(8, 11, 10, 0.72); border: 1px solid var(--gold-line);
+    }
+    .script-box-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px;
+    }
+    .script-box-head strong { font-size: 13px; color: var(--gold-bright); }
+    .script-box p { font-size: 13.6px; color: var(--text-main); line-height: 1.65; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer;
+      font-size: 13.8px; font-weight: 600; border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #e6cb8e, #c69f58); color: #141916;
+    }
+    .btn-ghost {
+      background: transparent; border-color: var(--gold-line-strong); color: var(--gold-bright);
+    }
+    .btn-sm { min-height: 34px; padding: 0 12px; font-size: 12px; }
+
+    footer {
+      border-top: 1px solid var(--line-subtle);
+      padding: 28px 0 46px; font-size: 12.4px; color: var(--text-muted); line-height: 1.75;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      display: none; padding: 10px 18px; border-radius: 999px; z-index: 90;
+      background: #1c2622; border: 1px solid var(--gold); color: var(--gold-bright);
+      font-size: 13px; max-width: calc(100vw - 32px); text-align: center;
+    }
+    @media (max-width: 640px) {
+      .scene-grid { grid-template-columns: 1fr; }
+      .card, .result-card { padding: 20px; }
+      .btn-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="nav-pill" href="../index.html">← 返回莫声·张总站</a>
+      <div style="display:flex;gap:8px;">
+        <a class="nav-pill" href="003-jujue-yu-bianjie.html">003 边界</a>
+        <a class="nav-pill" href="002-rensheng-chalukou.html">002 岔路口</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">TOOL 004 · EP.004 《墨子·非命上》三表法转译</div>
+      <h1>熟人合伙三个冷问题：<span>掏钱前防坑推演器</span></h1>
+      <p class="lead">
+        熟人合伙亏大钱，最怕的不是对方存心骗你，而是他自己都深信不疑。不用打字写提示词，勾选下面两道保命红线与 8 项硬核查，2 分钟看清这笔钱现在该停、该试还是能动。
+      </p>
+    </section>
+
+    <!-- Step 1: 场景 -->
+    <section class="card">
+      <div class="step-head">
+        <h2>一、先选你眼前的合伙局</h2>
+        <span class="step-tag">STEP 01</span>
+      </div>
+      <div class="scene-grid" id="scene-grid">
+        <button class="scene-btn active" type="button" data-scene="老同学/前同事拉我开社区小店或做副业">老同学/前同事拉我开小店或副业</button>
+        <button class="scene-btn" type="button" data-scene="对方只出人脉/配方/技术，叫我出大头现金">对方只出人脉/技术，叫我出大头现金</button>
+        <button class="scene-btn" type="button" data-scene="熟人邀约做副业加盟/供应链拿货">熟人邀约做副业加盟/供应链合作</button>
+        <button class="scene-btn" type="button" data-scene="其他熟人出资入股合作项目">其他熟人出资入股合作项目</button>
+      </div>
+    </section>
+
+    <!-- Step 2: 两条一票红灯硬开关 -->
+    <section class="card hard-stop">
+      <div class="step-head">
+        <h2>二、先过两条保命硬开关（触碰即红灯）</h2>
+        <span class="step-tag">一票否决线</span>
+      </div>
+      <div class="hard-grid">
+        <div class="toggle-row">
+          <div>
+            <strong>1. 掏出这笔钱后，是否会动用家里 6 个月内的刚性底钱（房贷/医药/学费/借贷）？</strong>
+            <small>只要会伤及安全垫或需要刷卡借网贷凑钱，选「是」</small>
+          </div>
+          <div class="yn-group" data-hard="bottom">
+            <button class="yn-btn active-safe" type="button" data-val="no">不会</button>
+            <button class="yn-btn" type="button" data-val="yes">会动到</button>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <strong>2. 是否要求你挂名「法定代表人」，或替租约/借款/供货签「连带责任担保」？</strong>
+            <small>亏光本金还能慢慢挣回，背上连带债务拖垮全家好几年</small>
+          </div>
+          <div class="yn-group" data-hard="guarantor">
+            <button class="yn-btn active-safe" type="button" data-val="no">没有</button>
+            <button class="yn-btn" type="button" data-val="yes">有要求</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: 8 项本原用核查点选 -->
+    <section class="card">
+      <div class="step-head">
+        <h2>三、逐项勾选「已经亲眼核实做到」的项</h2>
+        <span class="step-tag" id="checked-count">已确认 0 / 8 项</span>
+      </div>
+
+      <div class="check-group-title">第一把尺 · 问「本」（盈利根基站不站得住）</div>
+      <div class="check-list" id="list-ben"></div>
+
+      <div class="check-group-title">第二把尺 · 问「原」（最坏代价与退路扛不扛得住）</div>
+      <div class="check-list" id="list-yuan"></div>
+    </section>
+
+    <!-- 实时结果面板 -->
+    <section class="result-card level-red" id="result-card" aria-live="polite"></section>
+  </main>
+
+  <footer class="container">
+    <strong>重要边界声明：</strong>本工具来自《莫声·张》对《墨子·非命上》「言必有三表」及熟人合伙十问核查卡的整理，仅提供个人风险梳理、财务盘账维度与人际沟通表达框架，<strong>不构成任何具体商业投资建议、收益承诺或正式法律合同审核意见</strong>。涉及大额出资、公司注册、股权代持或担保签署前，请务必咨询持证执业律师及专业财税人士。
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const CHECK_ITEMS = [
+      { id: 'b1', group: 'ben', title: '看真账：见过 90 天内非熟人真金白银复购的流水截图', desc: '亲友捧场与口头预测不算依据，必须看到陌生人愿意掏原价买第二次。' },
+      { id: 'b2', group: 'ben', title: '算坏账：折算获客、房租、退单与隐形人工后仍算清净利', desc: '不能只算高峰日流水，要把保本单量和淡季固定开支摊平算透。' },
+      { id: 'b3', group: 'ben', title: '查对价：对方自己也押入了同等比例的真现金或不可撤销成本', desc: '拒绝“他出嘴上人脉、你出全部现金、亏了零成本拍屁股走人”。' },
+      { id: 'b4', group: 'ben', title: '看退出：散伙机制、亏损分摊、一票止损与共管账户已落纸面', desc: '顺风分饼看交情，逆风补窟窿看人性，没写进纸面的约定等于没有。' },
+      { id: 'y1', group: 'yuan', title: '无催促：对方没有催你“本周先转定金/今晚拍板”', desc: '留出至少 72 小时冷静期，尊重双人盘账节奏。' },
+      { id: 'y2', group: 'yuan', title: '可归零：假设半年后这笔钱一分不剩，生活依然稳如平时', desc: '完全动用纯闲钱，不卖底线资产、不触发全家生活降级。' },
+      { id: 'y3', group: 'yuan', title: '扛得住反目：已评估共同工作圈/亲友圈反目后的社交损耗', desc: '确认即使最终散伙，也不会影响主业信誉或长期家庭关系。' },
+      { id: 'y4', group: 'yuan', title: '第三方核验：找过不入局、不拿提成的同行或财务复核账表', desc: '用外部冷视角打破熟人之间的乐观滤镜。' },
+    ];
+
+    const SCRIPTS = [
+      {
+        id: 'buffer',
+        label: '① 缓冲算账版（对方催你转定金时发）',
+        text: '「感谢你第一时间想着我。家里大额支出一直有双人盘账的规矩，这几天我先把手头现金流和试跑预期对一对，咱们先按小预算跑通 14 天真实陌生人收款，顺便把退出条款理清再正式拍板。」',
+      },
+      {
+        id: 'symmetry',
+        label: '② 试探对称代价版（要求共担风险、资金共管时发）',
+        text: '「这个方向确实挺有意思，不过我个人做事习惯风险共担——如果咱们真要做，大头现金和亏损底线最好按比例一起押上，账号资金也共同监管，这样大家心里都踏实、走得长远。」',
+      },
+      {
+        id: 'decline',
+        label: '③ 温和婉拒收尾版（确认红灯较多决定不进场时发）',
+        text: '「我这两天认真盘了下家里接下来的固定支出和精力安排，确实抽不出整块时间和备用金跟进这个项目，怕拖了你的节奏。先祝你这边顺利跑起来，有别的轻协作机会咱们随时交流。」',
+      },
+    ];
+
+    const state = {
+      scene: '老同学/前同事拉我开社区小店或做副业',
+      hardBottom: false,
+      hardGuarantor: false,
+      checked: new Set(),
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2300);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg), () => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch { showToast('请长按手动复制'); }
+      document.body.removeChild(ta);
+    }
+
+    function renderChecklist() {
+      const benWrap = document.getElementById('list-ben');
+      const yuanWrap = document.getElementById('list-yuan');
+      benWrap.innerHTML = '';
+      yuanWrap.innerHTML = '';
+
+      CHECK_ITEMS.forEach((item) => {
+        const isChecked = state.checked.has(item.id);
+        const label = document.createElement('label');
+        label.className = `check-item${isChecked ? ' checked' : ''}`;
+        label.innerHTML = `
+          <input type="checkbox" ${isChecked ? 'checked' : ''} />
+          <div>
+            <strong>${item.title}</strong>
+            <span>${item.desc}</span>
+          </div>
+        `;
+        label.querySelector('input').addEventListener('change', (e) => {
+          if (e.target.checked) state.checked.add(item.id);
+          else state.checked.delete(item.id);
+          label.classList.toggle('checked', e.target.checked);
+          document.getElementById('checked-count').textContent = `已确认 ${state.checked.size} / 8 项`;
+          renderResult();
+        });
+        (item.group === 'ben' ? benWrap : yuanWrap).appendChild(label);
+      });
+    }
+
+    function renderResult() {
+      const card = document.getElementById('result-card');
+      const missing = CHECK_ITEMS.filter((it) => !state.checked.has(it.id));
+      const benMissing = missing.filter((it) => it.group === 'ben').length;
+      const hardHit = state.hardBottom || state.hardGuarantor;
+
+      let level = 'yellow';
+      let pill = '🟡 黄灯 · 锁小预算试跑 14 天';
+      let title = '模式也许能跑，但关键依据与退路尚未闭环';
+      let desc = '不急着拒绝，也绝不一次性重仓。先把预算锁死在纯闲钱的 10% 以内，先跑通 14 天真实陌生人收款闭环，并把下方缺失项补齐后再议正式出资。';
+
+      if (hardHit || benMissing >= 3 || state.checked.size <= 3) {
+        level = 'red';
+        pill = '🔴 红灯 · 立刻暂缓打款';
+        if (hardHit) {
+          title = '触发保命红线：严禁动底钱、挂名法人或签连带担保';
+          desc = '哪怕对方人品再铁，只要触及家庭 6 个月刚性底钱、法定代表人挂名或连带债务担保，风险就已变成不可逆伤害。先停手把话慢下来，直接用下方温和婉拒或对称试探原话回应。';
+        } else {
+          title = '关键硬依据缺失过多，现在掏钱等于用真金白银赌交情';
+          desc = '问「本」四项里仍有多项空白。建议立刻按住定金，发一句「缓冲算账版」把节奏慢下来；若对方听完“共担风险、资金共管”就变脸施压，用一句话就帮你省下了后面几十万的学费。';
+        }
+      } else if (missing.length === 0) {
+        level = 'green';
+        pill = '🟢 绿灯 · 可按规书面推进';
+        title = '筹码对等、退路清晰，但签字前仍需专业兜底';
+        desc = '8 项核心核查已全部确认做到。正式签署合伙协议、公司注册、股权代持或租约前，仍请交由持证执业律师与专业财务审核条款。';
+      }
+
+      card.className = `result-card level-${level}`;
+
+      const missingHtml = missing.length
+        ? `<ul>${missing.map((m) => `<li><strong>缺失｜</strong>${m.title}</li>`).join('')}</ul>`
+        : `<p style="font-size:13.4px;color:#9be6c4;">8 项核查均已确认做到，记得保留书面协议与银行流水凭证。</p>`;
+
+      const summaryText = [
+        `【莫声·张 EP.004 熟人合伙自测摘要】`,
+        `场景：${state.scene}`,
+        `红线触发：${state.hardBottom ? '会动底钱 ' : ''}${state.hardGuarantor ? '涉法人/连带担保' : ''}${!hardHit ? '无' : ''}`,
+        `核查进度：已确认 ${state.checked.size} / 8 项`,
+        `判定结论：${pill}`,
+        missing.length ? `缺失重点：${missing.slice(0, 3).map((m) => m.title.split('：')[0]).join(' / ')}` : '缺失重点：无',
+        `（可复制发至公众号「莫声·张」免费领 3 句方向提示，或预约 ¥69 完整书面分析单）`,
+      ].join('\n');
+
+      card.innerHTML = `
+        <div class="signal-pill">${pill}</div>
+        <h2 class="result-title">${title}</h2>
+        <p class="result-desc">${desc}</p>
+        <div class="missing-box">
+          <h3>当前暴露的缺失项（${missing.length} 项）</h3>
+          ${missingHtml}
+        </div>
+        <div class="script-grid">
+          ${SCRIPTS.map((s) => `
+            <div class="script-box">
+              <div class="script-box-head">
+                <strong>${s.label}</strong>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy-sc="${s.id}">复制</button>
+              </div>
+              <p>${s.text}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" type="button" id="copy-summary-btn">一键复制完整自测摘要</button>
+          <a class="btn btn-ghost" href="../assets/card_004_hehuo.png" download="莫声张_004熟人合伙十问核查卡.png">下载十问核查长图 PNG</a>
+          <a class="btn btn-ghost" href="../index.html#service-69">查看 ¥69 报告样张与收集表</a>
+        </div>
+      `;
+
+      card.querySelectorAll('[data-copy-sc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = SCRIPTS.find((x) => x.id === btn.dataset.copySc);
+          if (found) copyText(found.text, '已复制体面沟通原话，可直接发消息');
+        });
+      });
+      document.getElementById('copy-summary-btn').addEventListener('click', () => {
+        copyText(summaryText, '已复制自测摘要，可发公众号「莫声·张」继续拆解');
+      });
+    }
+
+    document.querySelectorAll('.scene-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scene-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.scene = btn.dataset.scene;
+        renderResult();
+      });
+    });
+
+    document.querySelectorAll('.yn-group').forEach((grp) => {
+      grp.querySelectorAll('.yn-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.val === 'yes';
+          if (grp.dataset.hard === 'bottom') state.hardBottom = val;
+          if (grp.dataset.hard === 'guarantor') state.hardGuarantor = val;
+          grp.querySelectorAll('.yn-btn').forEach((b) => { b.className = 'yn-btn'; });
+          btn.classList.add(val ? 'active-danger' : 'active-safe');
+          renderResult();
+        });
+      });
+    });
+
+    renderChecklist();
+    renderResult();
+  </script>
+</body>
+</html>

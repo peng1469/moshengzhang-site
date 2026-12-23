@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>莫声·张｜拒绝与边界：一次性失望 vs 反复忽视自测（工具003）</title>
+  <style>
+    :root {
+      --ink: #131917;
+      --ink-2: #1c2622;
+      --paper: #f5f2ea;
+      --paper-2: #ece7db;
+      --white: #ffffff;
+      --gold: #c8a45d;
+      --gold-dim: rgba(200, 164, 93, 0.16);
+      --bamboo: #2a5748;
+      --bamboo-soft: rgba(42, 87, 72, 0.10);
+      --alert: #a84a3b;
+      --alert-soft: rgba(168, 74, 59, 0.10);
+      --text: #1c2420;
+      --muted: #5d6761;
+      --line: rgba(42, 87, 72, 0.16);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #101513;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 12px 10px 44px;
+    }
+
+    .portal-nav {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(28, 38, 34, 0.92);
+      border: 1px solid rgba(200, 164, 93, 0.35);
+      border-radius: 12px;
+    }
+
+    .portal-nav a {
+      color: #f5f2ea;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .portal-nav a.back-link { color: #c8a45d; }
+
+    .portal-nav a.sibling-link {
+      background: rgba(200, 164, 93, 0.14);
+      border: 1px solid rgba(200, 164, 93, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 164, 93, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    .app-header {
+      background: linear-gradient(155deg, #131917 0%, #1d2a25 100%);
+      color: var(--paper);
+      padding: 20px 18px 18px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .brand-pill {
+      border: 1px solid rgba(200, 164, 93, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .app-title {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .app-sub {
+      font-size: 13px;
+      color: #c5d0ca;
+    }
+
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .step-dot {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.07);
+      color: #9ba7a1;
+      border: 1px solid transparent;
+    }
+
+    .step-dot.active {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .step-dot.done {
+      background: rgba(42, 87, 72, 0.45);
+      color: #e6efe9;
+      border-color: rgba(200, 164, 93, 0.35);
+    }
+
+    .main-body {
+      padding: 18px 16px 22px;
+    }
+
+    .intro-note {
+      background: #ffffff;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .sec-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .sec-step { font-size: 12px; color: var(--bamboo); font-weight: 700; }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .opt-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-card.selected {
+      border-color: var(--bamboo);
+      background: #f0f6f3;
+      box-shadow: 0 6px 18px rgba(42, 87, 72, 0.12);
+    }
+
+    .opt-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bamboo);
+      background: var(--bamboo-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .opt-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .opt-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .q-block {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 9px;
+    }
+
+    .choice-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .choice-btn {
+      border: 1.5px solid rgba(42, 87, 72, 0.18);
+      background: #faf9f5;
+      border-radius: 10px;
+      padding: 9px 11px;
+      text-align: left;
+      font-size: 12.8px;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .choice-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-main {
+      flex: 1;
+      background: var(--bamboo);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-main:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sub {
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .verdict-box {
+      border-radius: 16px;
+      padding: 16px;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .verdict-box.red { background: linear-gradient(155deg, #7e2d22, #a84a3b); }
+    .verdict-box.yellow { background: linear-gradient(155deg, #876929, #b28d40); }
+    .verdict-box.green { background: linear-gradient(155deg, #1d4034, #2a5748); }
+
+    .v-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .v-title { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+    .v-desc { font-size: 13px; opacity: 0.94; }
+
+    .script-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .script-card h4 { font-size: 13.5px; color: var(--bamboo); margin-bottom: 6px; }
+    .script-text {
+      background: #f5f2ea;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .copy-mini {
+      background: var(--ink);
+      color: var(--gold);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .app-footer {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--line);
+      font-size: 11.2px;
+      color: var(--muted);
+      background: var(--paper-2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(19, 25, 23, 0.95);
+      color: var(--gold);
+      border: 1px solid rgba(200, 164, 93, 0.45);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <nav class="portal-nav" aria-label="站点导航">
+    <a class="back-link" href="../index.html">← 返回总站</a>
+    <a class="sibling-link" href="002-rensheng-chalukou.html">002 岔路口推演 →</a>
+  </nav>
+
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-bar">
+        <span>莫声·张｜看人间 · 境界与边界尺</span>
+        <span class="brand-pill">工具 003</span>
+      </div>
+      <h1 class="app-title">拒绝与边界：发虚自测器</h1>
+      <p class="app-sub">无需打字，点选 7 步分清「一次性失望」与「反复忽视」</p>
+      <div class="step-nav" id="step-nav">
+        <div class="step-dot active">0.选场景</div>
+        <div class="step-dot">1.看「本」</div>
+        <div class="step-dot">2.看「原」</div>
+        <div class="step-dot">3.看「用」</div>
+      </div>
+    </header>
+
+    <section class="main-body" id="app-body"></section>
+
+    <footer class="app-footer">
+      <div><strong>边界说明：</strong>本自测来自莫声·张对《墨子·非命上》三表法的沟通边界梳理，仅帮助厘清承载力与人际远近，<strong>不构成心理诊疗或法律意见</strong>。如已长期情绪耗竭或严重焦虑，请及时寻求正规心理咨询。</div>
+      <div style="display:flex; justify-content:space-between; margin-top:6px; color:var(--ink); font-weight:700;">
+        <span>莫声·张｜看清依据，再做行动</span>
+        <span>《看人间》EP.003 配套工具</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const SCENARIOS = [
+      {
+        id: 'work',
+        tag: '高频场景 01',
+        title: '同事 / 跨部门临时硬塞活',
+        desc: '自己手头排期已满，对方用“帮个小忙”“急着交差”把烂摊子往你身上推。',
+        scripts: {
+          red: '“我这周几个核心交付节点排期已满且要签字担责，这块确实接不了，你找接口负责人重新统筹排期吧。”',
+          yellow: '“这周排期已经锁死接不了全量处理，下周三前我最多帮你看一遍核心框架，具体执行没法兜底。”',
+          green: '“这块我手头刚好熟悉，今天花二十分钟帮你把关键口径理一下；后面常驻跟进还是按原分工走。”'
+        }
+      },
+      {
+        id: 'money',
+        tag: '高频场景 02',
+        title: '熟人 / 亲戚开口借钱周转',
+        desc: '平时联系不算密，突然开口借一笔钱，拒了怕伤和气、借了怕打水漂。',
+        scripts: {
+          red: '“真不巧，手里存款全锁定在家庭刚性开支和定期里了，实在挪不出来，没法帮你顶上。”',
+          yellow: '“大额资金我确实扛不住家庭风险；如果真是急用，能力内最多拆借 X 元（写明归期），再多周转不开。”',
+          green: '“这笔小额我手头正好有一点闲钱可以应急，我们按约定时间走个小字据，先把难关过掉。”'
+        }
+      },
+      {
+        id: 'favor',
+        tag: '高频场景 03',
+        title: '亲友顺手托办越界或耗时难事',
+        desc: '托你绕开规矩找关系、免费长期出力或担个人信誉风险，推掉后对方回个“哦”。',
+        scripts: {
+          red: '“这事有明确规矩红线，我这边开不了这个口子，免得两边后面都受牵连，你走正常渠道最稳妥。”',
+          yellow: '“这两天工作和家里时间卡得很死，我本人没法全程代办，先把公开办理流程和注意事项整理发你。”',
+          green: '“流程上的规则不越线，我顺手帮你把材料模板核一遍没问题，具体手续按规范提交就行。”'
+        }
+      }
+    ];
+
+    const state = {
+      step: 0,
+      scenarioId: 'work',
+      q: {
+        load: null,
+        history: null,
+        clarity: null,
+        energy: null,
+        family: null,
+        drift: null
+      }
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2000);
+    }
+
+    function copyText(txt, tip) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(tip));
+      } else {
+        showToast(tip);
+      }
+    }
+
+    function updateDots() {
+      const dots = document.querySelectorAll('#step-nav .step-dot');
+      dots.forEach((d, idx) => {
+        d.classList.remove('active', 'done');
+        if (idx < state.step) d.classList.add('done');
+        if (idx === state.step) d.classList.add('active');
+      });
+    }
+
+    function renderStep0() {
+      const body = document.getElementById('app-body');
+      body.innerHTML = `
+        <div class="intro-note">夜里越想越虚，最怕把“别人一时的不高兴”，偷换成“我做错了事”。选一个你刚拒完、或正准备拒绝的处境：</div>
+        <div class="sec-label"><span>请选择当前边界场景</span><span class="sec-step">第 1/4 步</span></div>
+        <div class="opt-list">
+          ${SCENARIOS.map((s) => `
+            <button type="button" class="opt-card ${state.scenarioId === s.id ? 'selected' : ''}" data-sc="${s.id}">
+              <span class="opt-tag">${s.tag}</span>
+              <div class="opt-title">${s.title}</div>
+              <div class="opt-desc">${s.desc}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn-main" id="next-0">下一步：量第一表「本」（依据） →</button>
+        </div>
+      `;
+      body.querySelectorAll('[data-sc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.scenarioId = btn.dataset.sc;
+          renderStep0();
+        });
+      });
+      document.getElementById('next-0').addEventListener('click', () => {
+        state.step = 1;
+        render();
+      });
+    }
+
+    function renderStep1() {
+      const body = document.getElementById('app-body');
+      const ready = state.q.load && state.q.history && state.q.clarity;
+      body.innerHTML = `
+        <div class="sec-label"><span>第一把尺子 · 看「本」（拒绝站不站得住）</span><span class="sec-step">第 2/4 步</span></div>
+        <div class="q-block">
+          <div class="q-title">1. 看承载：你的排期与底线承受得住吗？</div>
+          <div class="choice-col">
+            <button type="button" class="choice-btn ${state.q.load === 'red' ? 'active' : ''}" data-k="load" data-v="red">已越过规则红线 / 动到底线存款 / 完全排满扛不住</button>
+            <button type="button" class="choice-btn ${state.q.load === 'yellow' ? 'active' : ''}" data-k="load" data-v="yellow">眼下真排不开，但过几天可挤出有限时间协助部分</button>
+            <button type="button" class="choice-btn ${state.q.load === 'green' ? 'active' : ''}" data-k="load" data-v="green">不伤底线且余力充足，顺手可办</button>
+          </div>
+        </div>
+        <div class="q-block">
+          <div class="q-title">2. 看历史：对方是「一次性失望」还是「反复忽视」？</div>
+          <div class="choice-col">
+            <button type="button" class="choice-btn ${state.q.history === 'red' ? 'active' : ''}" data-k="history" data-v="red">屡次挑我最忙时塞活/把帮忙当默认配置（反复忽视）</button>
+            <button type="button" class="choice-btn ${state.q.history === 'yellow' ? 'active' : ''}" data-k="history" data-v="yellow">以前关系还算正常互惠，这次撞上他临时急难</button>
+            <button type="button" class="choice-btn ${state.q.history === 'green' ? 'active' : ''}" data-k="history" data-v="green">一贯靠谱体谅人，极少开口求人</button>
+          </div>
+        </div>
+        <div class="q-block">
+          <div class="q-title">3. 看口径：你打算怎么说原因？</div>
+          <div class="choice-col">
+            <button type="button" class="choice-btn ${state.q.clarity === 'clear' ? 'active' : ''}" data-k="clarity" data-v="clear">直接摊开客观限制（排期/预算/规矩），不编假借口</button>
+            <button type="button" class="choice-btn ${state.q.clarity === 'vague' ? 'active' : ''}" data-k="clarity" data-v="vague">不好意思直接拒，准备敷衍“我尽量看看”或编借口</button>
+          </div>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn-sub" id="prev-1">← 上一步</button>
+          <button type="button" class="btn-main" id="next-1" ${ready ? '' : 'disabled'}>下一步：算第二表「原」（代价） →</button>
+        </div>
+      `;
+      body.querySelectorAll('[data-k]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.q[btn.dataset.k] = btn.dataset.v;
+          renderStep1();
+        });
+      });
+      document.getElementById('prev-1').addEventListener('click', () => { state.step = 0; render(); });
+      document.getElementById('next-1').addEventListener('click', () => { state.step = 2; render(); });
+    }
+
+    function renderStep2() {
+      const body = document.getElementById('app-body');
+      const ready = state.q.energy && state.q.family && state.q.drift;
+      body.innerHTML = `
+        <div class="sec-label"><span>第二把尺子 · 看「原」（硬接谁来买单）</span><span class="sec-step">第 3/4 步</span></div>
+        <div class="q-block">
+          <div class="q-title">1. 主业精力账：接下后会不会拖垮核心交付或害自己失眠？</div>
+          <div class="choice-col">
+            <button type="button" class="choice-btn ${state.q.energy === 'high' ? 'active' : ''}" data-k="energy" data-v="high">会！肯定挤压主业核心产出或连夜加班失眠</button>
+            <button type="button" class="choice-btn ${state.q.energy === 'low' ? 'active' : ''}" data-k="energy" data-v="low">影响很小，可控范围内就能顺带处理</button>
+          </div>
+        </div>
+        <div class="q-block">
+          <div class="q-title">2. 家庭时间账：省下的熟人薄面从哪里抠出来的？</div>
+          <div class="choice-col">
+            <button type="button" class="choice-btn ${state.q.family === 'high' ? 'active' : ''}" data-k="family" data-v="high">硬抠陪伴孩子、伴侣或照顾老人的刚性时间</button>
+            <button type="button" class="choice-btn ${state.q.family === 'low' ? 'active' : ''}" data-k="family" data-v="low">仅占用少量个人空闲，不波及家人</button>
+          </div>
+        </div>
+        <div class="q-block">
+          <div class="q-title">3. 关系变形账：这次委屈妥协后，下次能稳住吗？</div>
+          <div class="choice-col">
+            <button type="button" class="choice-btn ${state.q.drift === 'high' ? 'active' : ''}" data-k="drift" data-v="high">对方会顺杆爬，把这次帮忙当成理所当然</button>
+            <button type="button" class="choice-btn ${state.q.drift === 'low' ? 'active' : ''}" data-k="drift" data-v="low">对方边界清晰，能记住情分不会持续越界</button>
+          </div>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn-sub" id="prev-2">← 上一步</button>
+          <button type="button" class="btn-main" id="next-2" ${ready ? '' : 'disabled'}>生成「用」字亮灯判定 →</button>
+        </div>
+      `;
+      body.querySelectorAll('[data-k]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.q[btn.dataset.k] = btn.dataset.v;
+          renderStep2();
+        });
+      });
+      document.getElementById('prev-2').addEventListener('click', () => { state.step = 1; render(); });
+      document.getElementById('next-2').addEventListener('click', () => { state.step = 3; render(); });
+    }
+
+    function renderStep3() {
+      const sc = SCENARIOS.find((s) => s.id === state.scenarioId);
+      let light = 'green';
+      if (
+        state.q.load === 'red' ||
+        state.q.history === 'red' ||
+        state.q.drift === 'high' ||
+        (state.q.energy === 'high' && state.q.family === 'high')
+      ) {
+        light = 'red';
+      } else if (state.q.load === 'yellow' || state.q.energy === 'high' || state.q.family === 'high' || state.q.clarity === 'vague') {
+        light = 'yellow';
+      }
+
+      const meta = {
+        red: {
+          pill: '🔴 亮红灯 · 干脆拒、零内耗',
+          title: '立刻立规矩：这是消耗，不是你欠他的',
+          desc: '已触及承载红线或存在“反复忽视”。只说客观限制，不编假借口，绝不事后道歉补偿。一次拒绝就翻脸，正好帮你筛掉单向消耗。',
+          script: sc.scripts.red
+        },
+        yellow: {
+          pill: '🟡 亮黄灯 · 说困难、给替代边界',
+          title: '先堵死含糊空间，给出明确替代边界',
+          desc: '关系值得维护但眼下确实接不住，绝不说“我尽量看看”。直接把不能接的边界与可协助的最小范围说死，既保住体面也不透支自己。',
+          script: sc.scripts.yellow
+        },
+        green: {
+          pill: '🟢 亮绿灯 · 帮在明处、看回应',
+          title: '不伤底线且对方靠谱：爽快帮，帮在明处',
+          desc: '能力范围内搭把手之后，安静观察对方如何接球——懂得互惠体谅的留在核心圈；若之后开始拿当理所当然，下次立即降级。',
+          script: sc.scripts.green
+        }
+      }[light];
+
+      const summaryTxt = `【莫声·张 EP.003 拒绝与边界自测结论】\n场景：${sc.title}\n亮灯判定：${meta.pill}\n核心依据：${meta.desc}\n推荐直接复制开口：${meta.script}`;
+
+      const body = document.getElementById('app-body');
+      body.innerHTML = `
+        <div class="verdict-box ${light}">
+          <span class="v-pill">${meta.pill}</span>
+          <div class="v-title">${meta.title}</div>
+          <div class="v-desc">${meta.desc}</div>
+        </div>
+
+        <div class="script-card">
+          <h4>可直接复制发送的边界话术（${sc.title}）：</h4>
+          <div class="script-text">${meta.script}</div>
+          <button type="button" class="copy-mini" id="copy-sc">复制这句拒绝/边界话术</button>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-sub" id="restart-btn">重新推演</button>
+          <button type="button" class="btn-main" id="copy-all-btn">复制完整三表分析单</button>
+        </div>
+      `;
+
+      document.getElementById('copy-sc').addEventListener('click', () => copyText(meta.script, '已复制边界话术'));
+      document.getElementById('copy-all-btn').addEventListener('click', () => copyText(summaryTxt, '已复制完整分析单'));
+      document.getElementById('restart-btn').addEventListener('click', () => {
+        state.step = 0;
+        state.q = { load: null, history: null, clarity: null, energy: null, family: null, drift: null };
+        render();
+      });
+    }
+
+    function render() {
+      updateDots();
+      if (state.step === 0) renderStep0();
+      else if (state.step === 1) renderStep1();
+      else if (state.step === 2) renderStep2();
+      else renderStep3();
+    }
+
+    render();
+  </script>
+</body>
+</html>

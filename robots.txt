@@ -1,0 +1,5 @@
+# 绑定独立域名后，请将 Sitemap 地址统一替换为正式域名
+User-agent: *
+Allow: /
+
+Sitemap: https://peng1469.github.io/moshengzhang-site/sitemap.xml
