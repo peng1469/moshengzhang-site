@@ -9,6 +9,9 @@
 
 ## 官方入口与在线免费工具
 - [莫声·张官网首页（6 大决策风险图谱 + 三表诊脉台）](https://peng1469.github.io/moshengzhang-site/)
+- [¥69 专属三表决策分析单 · 在线互动示范手卡](https://peng1469.github.io/moshengzhang-site/sample-report.html)
+- [阶段 B｜场景互动决策工具箱 · 年度会员体验馆（24 场景武器库）](https://peng1469.github.io/moshengzhang-site/vip.html)
+- [阶段 C｜90 秒企业团队决策内耗体检器 &amp; 熟客 1v1 顾问](https://peng1469.github.io/moshengzhang-site/enterprise.html)
 - [工具 004｜熟人合伙三个冷问题：掏钱前防坑推演器](https://peng1469.github.io/moshengzhang-site/tools/004-shuren-hehuo.html)
 - [工具 003｜拒绝与边界：一次性失望 vs 反复忽视自测](https://peng1469.github.io/moshengzhang-site/tools/003-jujue-yu-bianjie.html)
 - [工具 002｜人生岔路口：动与不动三表推演器](https://peng1469.github.io/moshengzhang-site/tools/002-rensheng-chalukou.html)

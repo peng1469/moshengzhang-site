@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAMPLE-004｜专属三表决策分析单（可交互决策手卡）— 莫声·张</title>
+  <meta name="description" content="莫声·张 ¥69《专属三表决策分析单》离线可交互示范手卡：支持勾选硬依据实时更新仪表盘、测算家庭现金流安全垫、一键复制体面原话与对方回应分支拆招。" />
+  <meta name="theme-color" content="#080b0a" />
+  <style>
+    :root {
+      --bg: #080b0a; --card: #141c19; --card-2: #1a2420;
+      --gold: #d4af6a; --gold-b: #ead097; --gold-line: rgba(212,175,106,0.28);
+      --line: rgba(236,234,227,0.09); --text: #eceae3; --sub: #a9b4ae; --muted: #76837c;
+      --red: #d96557; --red-bg: rgba(217,101,87,0.14);
+      --yel: #dfb054; --yel-bg: rgba(223,176,84,0.14);
+      --grn: #58b088; --grn-bg: rgba(88,176,136,0.14);
+      --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; }
+    body {
+      background-image:
+        radial-gradient(860px 440px at 14% 0%, rgba(212,175,106,0.11), transparent 62%),
+        radial-gradient(640px 420px at 90% 10%, rgba(42,87,72,0.16), transparent 60%);
+      padding-bottom: 60px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 0 18px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(8,11,10,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .topbar-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pill-link {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px;
+      border-radius: 999px; border: 1px solid var(--line); font-size: 12.8px; color: var(--sub);
+    }
+    .pill-link:hover { border-color: var(--gold); color: var(--gold-b); }
+    .hero { padding: 38px 0 24px; }
+    .brand-tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 10px; }
+    h1 { font-family: var(--serif); font-size: clamp(26px, 4vw, 38px); line-height: 1.24; margin-bottom: 10px; }
+    .hero-sub { font-size: 14.5px; color: var(--sub); }
+    .hero-meta { margin-top: 12px; font-size: 13px; color: var(--gold-b); padding: 8px 14px; border-radius: 10px; background: rgba(212,175,106,0.08); border: 1px solid var(--gold-line); display: inline-block; }
+
+    .panel {
+      background: linear-gradient(160deg, var(--card), #0f1613);
+      border: 1px solid var(--gold-line); border-radius: 18px; padding: 24px; margin-bottom: 20px;
+    }
+    .panel h2 { font-family: var(--serif); font-size: 20px; color: var(--gold-b); margin-bottom: 6px; }
+    .panel-lead { font-size: 13.2px; color: var(--muted); margin-bottom: 16px; }
+
+    .dash { display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: center; }
+    .ring-box { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .signal-live { font-weight: 700; font-size: 14px; margin-top: 8px; }
+    .dash-info h3 { font-family: var(--serif); font-size: 18px; margin-bottom: 6px; }
+    .dash-info p { font-size: 13.8px; color: var(--sub); }
+
+    .check-row {
+      display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px;
+      border-radius: 12px; background: rgba(8,11,10,0.6); border: 1px solid var(--line);
+      margin-bottom: 10px; cursor: pointer; transition: all 0.18s ease;
+    }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-row.done { border-color: rgba(88,176,136,0.5); background: rgba(88,176,136,0.08); }
+    .check-row input {
+      appearance: none; -webkit-appearance: none; margin-top: 3px; width: 18px; height: 18px;
+      border-radius: 5px; border: 1.5px solid rgba(212,175,106,0.55); background: #080b0a;
+      flex-shrink: 0; position: relative; cursor: pointer;
+    }
+    .check-row input:checked { background: var(--gold); border-color: var(--gold-b); }
+    .check-row input:checked::after {
+      content: ""; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 9px;
+      border: solid #141916; border-width: 0 2.2px 2.2px 0; transform: rotate(42deg);
+    }
+    .check-row strong { font-size: 14px; color: var(--text); }
+    .check-row p { font-size: 12.8px; color: var(--sub); margin-top: 2px; }
+    .status-tag { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; margin-left: 8px; }
+    .tag-red { background: var(--red-bg); color: #ffb6ac; }
+    .tag-warn { background: var(--yel-bg); color: #f4d892; }
+    .tag-ok { background: var(--grn-bg); color: #9be6c4; }
+
+    /* 安全垫滑块 */
+    .calc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .calc-box { padding: 14px; border-radius: 12px; background: rgba(8,11,10,0.62); border: 1px solid var(--line); }
+    .calc-box label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--sub); margin-bottom: 8px; }
+    .calc-box label b { color: var(--gold-b); font-family: var(--mono); font-size: 14px; }
+    .calc-box input[type=range] { width: 100%; accent-color: var(--gold); }
+    .calc-result { padding: 14px 16px; border-radius: 12px; border-left: 4px solid var(--gold); background: rgba(8,11,10,0.75); font-size: 13.8px; }
+
+    .script-card { padding: 15px 16px; border-radius: 12px; background: rgba(8,11,10,0.68); border: 1px solid var(--gold-line); margin-bottom: 12px; }
+    .script-card:last-child { margin-bottom: 0; }
+    .script-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .script-top strong { font-size: 13px; color: var(--gold-b); }
+    .script-card p { font-size: 13.8px; color: var(--text); }
+
+    /* 对方回应分支台 */
+    .branch-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .b-tab {
+      min-height: 46px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03); cursor: pointer; font-size: 13px; font-weight: 600; color: var(--sub);
+    }
+    .b-tab.active { border-color: var(--gold); background: rgba(212,175,106,0.14); color: var(--gold-b); }
+    .branch-panel { padding: 18px; border-radius: 14px; background: rgba(8,11,10,0.74); border: 1px solid var(--gold-line); }
+    .branch-quote { font-family: var(--serif); font-size: 16.5px; color: var(--text); margin-bottom: 10px; }
+    .branch-read { font-size: 13.5px; color: var(--sub); margin-bottom: 12px; }
+    .branch-next { padding: 12px 14px; border-radius: 10px; background: rgba(212,175,106,0.08); border-left: 3px solid var(--gold); font-size: 13.8px; color: var(--gold-b); margin-bottom: 12px; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-gold { background: linear-gradient(135deg, #e6cb8e, #c69f58); color: #141916; }
+    .btn-ghost { background: transparent; border-color: var(--gold-line); color: var(--gold-b); }
+    .btn-sm { min-height: 34px; padding: 0 12px; font-size: 12px; }
+
+    .disclaimer { font-size: 12.4px; color: var(--muted); line-height: 1.75; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 12px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: none;
+      padding: 10px 18px; border-radius: 999px; background: #1c2622; border: 1px solid var(--gold);
+      color: var(--gold-b); font-size: 13px; z-index: 90; max-width: calc(100vw - 32px); text-align: center;
+    }
+    @media (max-width: 720px) {
+      .dash, .calc-grid, .branch-tabs { grid-template-columns: 1fr; }
+      .panel { padding: 18px; }
+      .btn-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div style="font-family:var(--serif);color:var(--gold-b);font-size:15px;">莫声·张｜<span id="hdr-code"></span></div>
+      <div style="display:flex;gap:8px;">
+        <a class="pill-link" href="index.html">← 返回官网</a><a class="pill-link" href="vip.html">年卡体验馆</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="brand-tag">INTERACTIVE SAMPLE · 在线可把玩示范样张（非真实个人隐私）</div>
+      <h1 id="rpt-title"></h1>
+      <p class="hero-sub" id="rpt-sub"></p>
+      <div class="hero-meta" id="rpt-meta"></div>
+    </section>
+
+    <section class="panel dash">
+      <div class="ring-box">
+        <svg width="136" height="136" viewBox="0 0 136 136">
+          <circle cx="68" cy="68" r="54" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="10" />
+          <circle id="ring-prog" cx="68" cy="68" r="54" fill="none" stroke="#d96557" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 68 68)" style="transition:stroke-dashoffset .35s ease,stroke .3s ease;" />
+          <text id="ring-txt" x="68" y="65" fill="#faf8f2" font-size="26" font-weight="700" text-anchor="middle">0/5</text>
+          <text x="68" y="88" fill="#a9b4ae" font-size="11.5" text-anchor="middle">硬依据已核实</text>
+        </svg>
+        <div class="signal-live" id="ring-signal"></div>
+      </div>
+      <div class="dash-info">
+        <h3 id="live-verdict-title"></h3>
+        <p id="live-verdict-desc"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>一、问「本」· 逐项核实清单（每查实 1 项打钩，上方仪表盘实时更新）</h2>
+      <p class="panel-lead">没亲眼见到真账或白纸黑字前，绝不把对方的口头热情算成“已确认”。</p>
+      <div id="ben-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>二、问「原」· 家庭现金流安全垫滑块自测</h2>
+      <p class="panel-lead">拖动下方滑块，1 秒看清掏出这笔钱后，家里还能稳稳撑几个月刚性开支（红线 ≥ 6 个月）。</p>
+      <div class="calc-grid">
+        <div class="calc-box">
+          <label><span>现有纯流动存款</span><b id="val-cash">24 万</b></label>
+          <input id="sl-cash" type="range" min="2" max="150" step="1" value="24" />
+        </div>
+        <div class="calc-box">
+          <label><span>本次计划投入</span><b id="val-invest">15 万</b></label>
+          <input id="sl-invest" type="range" min="1" max="80" step="1" value="15" />
+        </div>
+        <div class="calc-box">
+          <label><span>家庭月刚性开支</span><b id="val-fixed">2.0 万/月</b></label>
+          <input id="sl-fixed" type="range" min="0.5" max="10" step="0.5" value="2" />
+        </div>
+      </div>
+      <div class="calc-result" id="calc-result"></div>
+    </section>
+
+    <section class="panel">
+      <h2>三、问「用」· 3 句可直接复制发消息的原话</h2>
+      <p class="panel-lead">把“我不信任你”换成“这是我家的规矩”，选最贴合你此刻节奏的一句复制即可。</p>
+      <div id="script-list"></div>
+    </section>
+
+    <section class="panel" id="branch-section">
+      <h2>四、互动拆招台｜「对方刚才怎么回我？」</h2>
+      <p class="panel-lead">发出上面那句话后，点选对方的真实反应，立刻看到冷静判读和下一句怎么接。</p>
+      <div class="branch-tabs" id="branch-tabs"></div>
+      <div class="branch-panel" id="branch-panel"></div>
+    </section>
+
+    <section class="panel">
+      <h2>觉得这套拆解清晰有用？</h2>
+      <p class="panel-lead">这是基于 EP.004 典型处境做的完整示范。如果你眼下也卡在真实高代价选择里，花 2 分钟填好脱敏处境单，免费先回你 3 句核查方向；需要完整四合一高定报告，统一价 ¥69（24 小时交付）。</p>
+      <div class="btn-row">
+        
+          <a class="btn btn-gold" href="index.html#service-69">预约我的专属 ¥69 分析单 →</a>
+          <a class="btn btn-ghost" href="assets/sample_69_ep004.pdf" download="莫声张_69元专属三表分析单_示范样张.pdf">下载同源高定 A4 PDF</a>
+          <a class="btn btn-ghost" href="assets/sample_69_ep004.png" download="莫声张_69元专属三表分析单_暗金长图.png">保存高清暗金长图 PNG</a>
+        
+      </div>
+    </section>
+
+    <p class="disclaimer" id="disclaimer-txt"></p>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const D = {"code":"SAMPLE-004","title":"专属三表决策分析单","subtitle":"熟人拉你出钱合伙做副业 · 掏钱前风险核查与沟通方案","clientMeta":"场景：38 岁职场中层 / 老同学邀约出资 15 万 / 占股 40%","situation":["38 岁，主业稳定但增长放缓，有房贷与孩子教育固定开支，家庭留有部分流动存款。","认识十多年的老同学邀约合伙开社区轻餐饮/外卖副业店：请你出资 15 万元占 40%，对方称“我出配方、选址和盯店精力，不再另出大额现金”，并催你本周内先转 5 万定金锁铺面。","核心纠结：对方人品一向靠谱，怕拒绝伤老交情、又怕错过增收机会；但心里不踏实，不知怎么核账与开口谈条件。"],"benItems":[{"num":"01","title":"陌生人真账","status":"待核验","statusType":"warn","desc":"不靠亲友老同学捧场，过去 90 天是否有非熟人真实付费且产生复购的流水截图？"},{"num":"02","title":"对称代价","status":"不达标","statusType":"red","desc":"离开你这 15 万现金，对方是否押入同等比例真现金？亏损时是否按比例实打实掏钱补窟窿？"},{"num":"03","title":"隐藏成本","status":"未算清","statusType":"warn","desc":"房租押金、设备折旧、平台抽成、退单损耗与人工折算后，单笔净毛利和保本单量到底是多少？"},{"num":"04","title":"退出机制","status":"空白","statusType":"red","desc":"若经营 3–6 个月亏损触及红线，如何清盘、谁有一票止损权、资金是否进共管账户并月度查账？"},{"num":"05","title":"第三方核验","status":"未做","statusType":"warn","desc":"是否找过不入局、不拿提成的餐饮/财务从业者复核租约与成本表（破除熟人乐观滤镜）？"}],"yuanChecks":["现金流底线：掏出 15 万元后，家里剩余纯现金是否仍覆盖 ≥ 6 个月刚性开支（房贷、医药、学费、养老）？不足则直接停手。","最坏可逆性：假设半年后一分不剩，是否迫使你借消费贷、套信用卡或动用家庭底线资产？","3 条保命红线：绝不动用刚性底钱；绝不稀里糊涂挂名“法定代表人”；绝不替租约、供货商或借款签“连带责任担保”。","关系损耗：共同圈层重合度高，亏钱反目后的数年社交尴尬与内耗代价远高于拒绝一次邀约。"],"signal":{"level":"red","label":"🔴 红灯 · 立刻暂缓打款","reason":"按最严格一项对照：对方不出同等真现金、未见 90 天陌生人复购流水、无书面退出与亏损分摊条款，且催促本周先转定金。"},"nextSteps":["先按住本周 5 万定金，用下方「缓冲算账版」把决策节奏慢下来。","若对方愿意推进，把预算锁死在完全闲钱 10% 以内，先跑通 14 天真实陌生人付费试跑再议正式出资。","若对方听完“共担风险、资金共管、白纸黑字”就变脸施压，直接发「温和婉拒版」体面退出。"],"scripts":[{"label":"① 缓冲算账版（对方催你本周转定金时发）","text":"「感谢你第一时间想着我。家里大额支出一直有双人盘账的规矩，这几天我先把手头现金流和试跑预期对一对，咱们先按小预算跑通 14 天真实陌生人收款，顺便把退出条款理清再正式拍板。」"},{"label":"② 试探对称代价版（要求共担风险、资金共管时发）","text":"「这个方向确实挺有意思，不过我个人做事习惯风险共担——如果咱们真要做，大头现金和亏损底线最好按比例一起押上，账号资金也共同监管，这样大家心里都踏实、走得长远。」"},{"label":"③ 温和婉拒收尾版（对方拒不共担或施压时发）","text":"「我这两天认真盘了下家里接下来的固定支出和精力安排，确实抽不出整块时间和备用金跟进这个项目，怕拖了你的节奏。先祝你这边顺利跑起来，有别的轻协作机会咱们随时交流。」"}],"replyBranches":[{"id":"fair","tag":"坦荡接受明算账","quote":"「没问题，亲兄弟明算账，我把流水整理发你，咱们先按小预算试跑 14 天。」","read":"信号积极：对方尊重规则边界、愿意用真实账目说话，值得进一步推进小步验证。","nextAction":"坚持不提前转大额定金，约好共管查账方式与 14 天试跑验收指标（复购单数、净毛利）。","nextReply":"「好，就按咱们说的办！你把近 90 天流水截图发我瞅一眼，咱们顺手敲定这 14 天试跑的预算上限和验收线，跑通再往下推。」"},{"id":"evade","tag":"打太极绕开流水","quote":"「老同学还信不过我？小生意前期哪有正规账本，先投进去干起来再慢慢规范。」","read":"高度警惕：绕开硬依据、把“不核账”包装成“讲交情”，是熟人合伙最常见的亏钱前兆。","nextAction":"绝不松口先打钱；把问题拉回“对方自己押多少真现金”，用对称代价二次试探。","nextReply":"「不是不信你的人品，是我对家里这笔钱得有个交代。如果前期确实没流水，咱们不如一起按比例出同样的小笔现金共担试错，这样大家心里都踏实。」"},{"id":"pressure","tag":"变脸施压道德绑架","quote":"「认识十几年了你还防着我？这铺子本周不转 5 万定金就被别人抢走了。」","read":"红灯坐实：制造稀缺紧迫感 + 情绪施压阻止核账。你用一句话，已经省下了后续可能几十万的学费。","nextAction":"立刻止损退出，不争辩、不自证清白，直接发体面收尾句保留余地。","nextReply":"「真不想因为钱的事让咱们心里别扭。家里近期固定支出排得很紧，确实赶不上你这周的节奏，你先别等我了，祝你这边顺利开张！」"}],"metrics":{"benScore":20,"yuanScore":35,"yongScore":45,"overallRisk":"高危暂缓","amountWan":15,"monthlyFixedWan":2,"liquidCashWan":24},"disclaimer":"专业边界声明：本分析单仅提供个人风险梳理、财务盘账维度与沟通表达框架，不构成具体商业投资建议、收益承诺或正式法律合同审核意见。实际签署合伙协议、租约、股权或担保文件前，请务必咨询持证执业律师及专业财税人士。","isPublicSample":true};
+    const CIRC = 2 * Math.PI * 54;
+    const checkedSet = new Set();
+    let activeBranch = 0;
+
+    function toast(m) {
+      const el = document.getElementById('toast');
+      el.textContent = m; el.style.display = 'block';
+      clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+    function copy(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg), () => fallbackCopy(txt, msg));
+      } else fallbackCopy(txt, msg);
+    }
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(msg); } catch { toast('请长按手动复制'); }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('hdr-code').textContent = D.code;
+    document.getElementById('rpt-title').textContent = D.title;
+    document.getElementById('rpt-sub').textContent = D.subtitle;
+    document.getElementById('rpt-meta').textContent = D.clientMeta;
+    document.getElementById('disclaimer-txt').textContent = D.disclaimer;
+
+    function updateRing() {
+      const total = D.benItems.length || 5;
+      const done = checkedSet.size;
+      const pct = done / total;
+      const ring = document.getElementById('ring-prog');
+      const color = done === total ? '#58b088' : done >= 3 ? '#dfb054' : '#d96557';
+      ring.style.stroke = color;
+      ring.style.strokeDashoffset = (CIRC * (1 - Math.max(pct, 0.06))).toFixed(1);
+      document.getElementById('ring-txt').textContent = done + '/' + total;
+      const sig = document.getElementById('ring-signal');
+      sig.style.color = color;
+      if (done === total) {
+        sig.textContent = '🟢 硬依据已齐 · 签字前请律师把关';
+        document.getElementById('live-verdict-title').textContent = '5 项硬依据已全部核实到位';
+        document.getElementById('live-verdict-desc').textContent = '接下来核对下方现金流安全垫仍 ≥ 6 个月，涉及正式协议签署前务必交由执业律师与专业财务审核。';
+      } else if (done >= 3) {
+        sig.textContent = '🟡 部分达标 · 仅限小步试跑';
+        document.getElementById('live-verdict-title').textContent = '还缺 ' + (total - done) + ' 项关键依据，建议锁小预算试跑 14 天';
+        document.getElementById('live-verdict-desc').textContent = '先别一次性重仓，把未打钩的项列进沟通备忘录，用闲钱 10% 以内验证真实收款。';
+      } else {
+        sig.textContent = '🔴 红灯 · 立刻暂缓打款';
+        document.getElementById('live-verdict-title').textContent = '当前核心依据严重不足（已核实 ' + done + '/' + total + '）';
+        document.getElementById('live-verdict-desc').textContent = D.signal.reason;
+      }
+    }
+
+    const benWrap = document.getElementById('ben-list');
+    D.benItems.forEach((it) => {
+      const label = document.createElement('label');
+      label.className = 'check-row';
+      const badgeCls = it.statusType === 'red' ? 'tag-red' : it.statusType === 'ok' ? 'tag-ok' : 'tag-warn';
+      label.innerHTML = '<input type="checkbox" /><div><strong>' + it.num + ' · ' + it.title + '<span class="status-tag ' + badgeCls + '">' + it.status + '</span></strong><p>' + it.desc + '</p></div>';
+      label.querySelector('input').addEventListener('change', (e) => {
+        if (e.target.checked) checkedSet.add(it.num); else checkedSet.delete(it.num);
+        label.classList.toggle('done', e.target.checked);
+        updateRing();
+      });
+      benWrap.appendChild(label);
+    });
+    updateRing();
+
+    const slCash = document.getElementById('sl-cash');
+    const slInvest = document.getElementById('sl-invest');
+    const slFixed = document.getElementById('sl-fixed');
+    if (D.metrics) {
+      if (D.metrics.liquidCashWan) slCash.value = D.metrics.liquidCashWan;
+      if (D.metrics.amountWan) slInvest.value = D.metrics.amountWan;
+      if (D.metrics.monthlyFixedWan) slFixed.value = D.metrics.monthlyFixedWan;
+    }
+    function updateCalc() {
+      const cash = Number(slCash.value);
+      const inv = Number(slInvest.value);
+      const fix = Number(slFixed.value);
+      document.getElementById('val-cash').textContent = cash + ' 万';
+      document.getElementById('val-invest').textContent = inv + ' 万';
+      document.getElementById('val-fixed').textContent = fix.toFixed(1) + ' 万/月';
+      const remain = cash - inv;
+      const months = remain > 0 ? remain / fix : 0;
+      const box = document.getElementById('calc-result');
+      if (remain < 0) {
+        box.style.borderLeftColor = '#d96557';
+        box.innerHTML = '<strong style="color:#ffb6ac;">🔴 严重透支警告：</strong>本次投入已超过现有流动存款，严禁刷信用卡或借贷硬上。';
+      } else if (months < 6) {
+        box.style.borderLeftColor = '#d96557';
+        box.innerHTML = '<strong style="color:#ffb6ac;">🔴 跌破保命安全垫：</strong>掏出 ' + inv + ' 万后仅剩 <b>' + remain.toFixed(1) + ' 万</b>，只够撑约 <b>' + months.toFixed(1) + ' 个月</b>刚性开支（低于 6 个月安全线），建议立刻停手或大幅砍额。';
+      } else if (months < 12) {
+        box.style.borderLeftColor = '#dfb054';
+        box.innerHTML = '<strong style="color:#f4d892;">🟡 处于缓冲临界区：</strong>掏出后剩 <b>' + remain.toFixed(1) + ' 万</b>，约可覆盖 <b>' + months.toFixed(1) + ' 个月</b>刚性开支。若要动钱，务必严格设止损红线且不碰担保。';
+      } else {
+        box.style.borderLeftColor = '#58b088';
+        box.innerHTML = '<strong style="color:#9be6c4;">🟢 安全垫充裕：</strong>掏出后仍留 <b>' + remain.toFixed(1) + ' 万</b>（约 <b>' + months.toFixed(1) + ' 个月</b>开支），底盘较稳；但仍须先补齐上方「问本」5 项硬依据。';
+      }
+    }
+    [slCash, slInvest, slFixed].forEach((s) => s.addEventListener('input', updateCalc));
+    updateCalc();
+
+    const scWrap = document.getElementById('script-list');
+    D.scripts.forEach((sc) => {
+      const div = document.createElement('div');
+      div.className = 'script-card';
+      div.innerHTML = '<div class="script-top"><strong>' + sc.label + '</strong><button class="btn btn-ghost btn-sm" type="button">复制原话</button></div><p>' + sc.text + '</p>';
+      div.querySelector('button').addEventListener('click', () => copy(sc.text, '已复制体面沟通原话'));
+      scWrap.appendChild(div);
+    });
+
+    if (D.replyBranches && D.replyBranches.length) {
+      const tabs = document.getElementById('branch-tabs');
+      const panel = document.getElementById('branch-panel');
+      function renderBranch() {
+        const b = D.replyBranches[activeBranch];
+        tabs.innerHTML = D.replyBranches.map((item, i) => '<button class="b-tab' + (i === activeBranch ? ' active' : '') + '" type="button" data-i="' + i + '">' + item.tag + '</button>').join('');
+        tabs.querySelectorAll('.b-tab').forEach((btn) => {
+          btn.addEventListener('click', () => { activeBranch = Number(btn.dataset.i); renderBranch(); });
+        });
+        panel.innerHTML =
+          '<div class="branch-quote">对方说：' + b.quote + '</div>' +
+          '<div class="branch-read"><strong>冷静判读：</strong>' + b.read + '<br><strong>行动建议：</strong>' + b.nextAction + '</div>' +
+          '<div class="branch-next"><strong>下一句可直接发：</strong>' + b.nextReply + '</div>' +
+          '<button class="btn btn-gold btn-sm" type="button" id="copy-branch-reply">复制这句应对原话</button>';
+        document.getElementById('copy-branch-reply').addEventListener('click', () => copy(b.nextReply, '已复制下一句拆招原话'));
+      }
+      renderBranch();
+    } else {
+      document.getElementById('branch-section').style.display = 'none';
+    }
+
+    const fuBtn = document.getElementById('copy-followup');
+    if (fuBtn) {
+      fuBtn.addEventListener('click', () => {
+        const branchTag = (D.replyBranches && D.replyBranches[activeBranch]) ? D.replyBranches[activeBranch].tag : '待记录';
+        const txt = '【莫声·张｜' + D.code + ' 第 7 天回访打卡】\n硬依据已核实进度：' + checkedSet.size + '/' + D.benItems.length + ' 项\n对方回应类型：' + branchTag + '\n当前最新进展与下一步困惑：（请简短补 1–2 句发我）';
+        copy(txt, '已复制回访打卡摘要，发至莫声·张即可');
+      });
+    }
+  </script>
+</body>
+</html>

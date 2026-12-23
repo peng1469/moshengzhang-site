@@ -586,7 +586,8 @@
       <div class="dossier-script-box" id="dossier-script-box"></div>
 
       <div class="dossier-actions">
-        <button class="btn btn-paper-dark btn-sm" type="button" id="dossier-copy-script">复制当前原话</button>
+        <a class="btn btn-paper-dark btn-sm" href="sample-report.html">在线把玩完整互动版 →</a>
+        <button class="btn btn-paper-outline btn-sm" type="button" id="dossier-copy-script">复制当前原话</button>
         <button class="btn btn-paper-outline btn-sm" type="button" id="dossier-view-png">放大完整暗金样张 PNG</button>
         <a class="btn btn-paper-outline btn-sm" href="${escapeHtml(s.fullPdf)}" download="莫声张_69元专属三表分析单_示范样张.pdf">下载 A4 PDF</a>
       </div>
@@ -689,10 +690,10 @@
     const casePct = Math.min(100, Math.round((m.casesLive / m.casesTarget) * 100));
 
     grid.innerHTML = `
-      <div class="roadmap-card">
+      <div class="roadmap-card spotlight-card">
         <span class="status-badge upcoming">阶段 B · 筹备中</span>
         <h3>场景互动决策工具箱 · 年度会员（创始价 ¥199/年）</h3>
-        <p>达成以下两项真实沉淀后正式启售：全年持续更新 ≥ 24 个手机互动工具、完整核查卡与原话库、以及匿名 7 天回访追踪案例复盘库。</p>
+        <p>含 6 赛道 × 24 场景武器库、核查卡原话全集与 7 天追踪案例剧场。达成双门槛后正式启售，当前可先体验防坑账对比器与 24 场景切口。</p>
         <div class="progress-item">
           <div class="progress-label"><span>主片长视频沉淀</span><span>${m.episodesLive} / ${m.episodesTarget} 期</span></div>
           <div class="progress-track"><div class="progress-fill" style="width:${epPct}%"></div></div>
@@ -701,20 +702,22 @@
           <div class="progress-label"><span>真实脱敏书面案例（含 7 天回访）</span><span>${m.casesLive} / ${m.casesTarget} 例</span></div>
           <div class="progress-track"><div class="progress-fill" style="width:${casePct}%"></div></div>
         </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a class="btn btn-gold btn-sm" href="vip.html">进入年卡全景体验馆 →</a>
+          <a class="btn btn-subtle btn-sm" href="assets/brochure_stage_b_vip.pdf" download="莫声张_年卡权益介绍手册_创始价199.pdf">下载手册 PDF</a>
+        </div>
       </div>
 
-      <div class="roadmap-card">
+      <div class="roadmap-card spotlight-card">
         <span class="status-badge upcoming">阶段 C · 按需邀约</span>
-        <h3>熟客深度顾问 &amp; B 端团队沟通与决策实训</h3>
-        <p>面向长期合作客户及企业/机构负责人：用「本·原·用」三表法与实战沟通框架，帮团队降低高代价决策失误与跨部门内耗（¥1 万–¥5 万/场）。</p>
-        <button class="btn btn-subtle btn-sm" type="button" id="copy-b2b-kw">复制公众号口令「企业合作」</button>
+        <h3>熟客 1v1 深度顾问 &amp; B 端团队沟通与决策实训</h3>
+        <p>先做「90 秒团队决策内耗体检」：自动生成三维雷达、诊断拍脑袋立项/背锅内耗病灶，匹配半天或一天工作坊（¥1 万–¥5 万/场）及熟客深度顾问。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+          <a class="btn btn-gold btn-sm" href="enterprise.html">开始 90 秒企业体检 →</a>
+          <a class="btn btn-subtle btn-sm" href="assets/brochure_stage_c_enterprise.pdf" download="莫声张_B端团队沟通与决策实训包_对外方案书.pdf">下载方案书 PDF</a>
+        </div>
       </div>
     `;
-
-    const b2bBtn = document.getElementById('copy-b2b-kw');
-    if (b2bBtn) {
-      b2bBtn.addEventListener('click', () => copyText('企业合作', '已复制「企业合作」，可前往公众号留言了解方案'));
-    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {

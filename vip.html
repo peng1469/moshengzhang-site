@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阶段 B｜莫声·张「决策工具箱」年度会员体验馆（创始价 ¥199/年）</title>
+  <meta name="description" content="莫声·张年度会员全景体验馆：拖动防坑账滑块算清止损杠杆、探索 6 赛道 24 场景暗金武器库与 7 天追踪案例剧场。达成 12 期主片与 25 例真实脱敏案例后正式启售。" />
+  <link rel="canonical" href="https://peng1469.github.io/moshengzhang-site/vip.html" />
+  <meta name="theme-color" content="#080b0a" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .sub-hero { padding: 66px 0 54px; }
+    .sub-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 36px; align-items: center; }
+    .price-panel {
+      background: linear-gradient(155deg, #17211d, #0d1311);
+      border: 1.5px solid var(--gold-line-strong);
+      border-radius: 20px; padding: 28px; box-shadow: var(--shadow-lg);
+    }
+    .price-num { font-family: var(--serif); font-size: 54px; color: var(--gold-bright); line-height: 1; font-weight: 700; }
+    .price-num small { font-size: 20px; color: var(--text-sub); font-family: var(--sans); font-weight: 400; }
+    .price-old { font-size: 14px; color: var(--text-muted); text-decoration: line-through; margin-left: 10px; }
+
+    /* 防坑账对比器 */
+    .calc-shell {
+      background: linear-gradient(160deg, var(--bg-card), #0d1311);
+      border: 1px solid var(--gold-line-strong);
+      border-radius: 20px; padding: 32px; box-shadow: var(--shadow-md);
+    }
+    .calc-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 26px; }
+    .slider-card { padding: 18px 20px; border-radius: 14px; background: rgba(8,11,10,0.68); border: 1px solid var(--line-subtle); }
+    .slider-card label { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-sub); margin-bottom: 12px; }
+    .slider-card label b { color: var(--gold-bright); font-family: var(--mono); font-size: 18px; }
+    .slider-card input[type=range] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .compare-bars { display: flex; flex-direction: column; gap: 16px; }
+    .cmp-row { display: flex; flex-direction: column; gap: 7px; }
+    .cmp-meta { display: flex; justify-content: space-between; font-size: 14px; }
+    .cmp-track { height: 22px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+    .cmp-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .cmp-summary {
+      margin-top: 20px; padding: 16px 18px; border-radius: 12px;
+      background: rgba(212,175,106,0.08); border-left: 4px solid var(--gold);
+      font-size: 14.5px; color: var(--text-main);
+    }
+
+    /* 24 场景全景武器库 */
+    .track-block { margin-bottom: 28px; }
+    .track-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .track-title-row h3 { font-family: var(--serif); font-size: 20px; color: var(--gold-bright); }
+    .track-title-row span { font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); }
+    .scene24-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .s24-card {
+      padding: 16px; border-radius: 14px; background: var(--bg-card);
+      border: 1px solid var(--line-subtle); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px; cursor: pointer; text-align: left;
+      transition: all 0.2s ease; min-height: 126px;
+    }
+    .s24-card:hover { border-color: var(--gold-line-strong); transform: translateY(-2px); }
+    .s24-card.live {
+      background: linear-gradient(155deg, rgba(31,42,36,0.95), rgba(14,20,18,0.98));
+      border-color: var(--gold-line-strong);
+    }
+    .s24-card strong { display: block; font-size: 14.5px; color: var(--text-main); line-height: 1.4; margin-top: 6px; }
+    .s24-card small { font-size: 12px; color: var(--text-muted); }
+
+    /* 7 天追踪剧场 */
+    .timeline3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .tl-card {
+      padding: 24px; border-radius: 16px; background: var(--bg-card);
+      border: 1px solid var(--gold-line); display: flex; flex-direction: column; gap: 10px;
+    }
+    .tl-day { font-family: var(--mono); font-size: 12px; color: var(--gold); letter-spacing: 0.12em; }
+    .tl-card h3 { font-family: var(--serif); font-size: 19px; color: var(--text-main); }
+    .tl-card p { font-size: 13.6px; color: var(--text-sub); line-height: 1.65; }
+
+    .fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fit-card { padding: 24px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--line-subtle); }
+    .fit-card.yes { border-color: rgba(88,176,136,0.42); background: rgba(88,176,136,0.06); }
+    .fit-card.no { border-color: rgba(217,101,87,0.42); background: rgba(217,101,87,0.06); }
+    .fit-card h3 { font-family: var(--serif); font-size: 19px; margin-bottom: 10px; }
+    .fit-card ul { padding-left: 18px; font-size: 13.8px; color: var(--text-sub); display: flex; flex-direction: column; gap: 6px; }
+
+    @media (max-width: 980px) {
+      .sub-hero-grid, .calc-top, .timeline3, .fit-grid { grid-template-columns: minmax(0, 1fr); }
+      .scene24-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .scene24-grid { grid-template-columns: minmax(0, 1fr); }
+      .calc-shell, .price-panel { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-seal">墨</span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">莫声·张</span>
+          <span class="brand-sub">工具箱年卡体验馆</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">返回总站</a>
+        <a href="sample-report.html">¥69 互动样张</a>
+        <a href="enterprise.html">企业实训提案</a>
+        <a class="btn btn-gold btn-sm" href="#waitlist">登记候补</a>
+      </nav>
+      <a class="nav-toggle" href="index.html" style="text-decoration:none;">回总站</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container sub-hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="hero-dot"></span>
+            <span>STAGE B · 筹备中 · 双达标即正式开售</span>
+          </div>
+          <h1 class="hero-title">
+            把 24 个高代价避坑工具，<br />
+            装进你的<span class="gold-accent">随身口袋</span>
+          </h1>
+          <p class="hero-lead">
+            不靠事后拍大腿后悔，也不用自己学写提示词。达标 12 期主片 + 25 例真实脱敏追踪案例后正式上线，现在你可以先拖动滑块算笔账、提前翻看全部 24 个场景切口。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#weaponry">预览 24 场景全景武器库 →</a>
+            <a class="btn btn-ghost" href="assets/brochure_stage_b_vip.pdf" download="莫声张_年卡权益介绍手册_创始价199.pdf">下载年卡权益手册 PDF</a>
+          </div>
+        </div>
+
+        <aside class="price-panel spotlight-card">
+          <div class="eyebrow" style="margin-bottom:10px;">FOUNDING MEMBER · 创始会员价</div>
+          <div style="display:flex;align-items:baseline;margin-bottom:8px;">
+            <span class="price-num">¥199<small> / 年</small></span>
+            <span class="price-old">原价 ¥299/年</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-sub);margin-bottom:20px;">折合每天不到 <strong style="color:var(--gold-bright);">¥0.55</strong> · 12 个月完整更新 · 绝不搞自动扣费套路</p>
+          <div id="vip-progress"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 亮点 1：一笔防坑账滑块对比器 -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">VALUE LEVERAGE · 先算一笔清醒账</div>
+            <h2 class="section-title">一笔防坑账滑块对比器</h2>
+          </div>
+          <p class="section-desc">成年人最贵的学费，往往是没忍住那一次冲动拍板。拖动下方滑块，直观感受“提前核查一次”和“真踩坑损耗”的量级差。</p>
+        </div>
+
+        <div class="calc-shell spotlight-card">
+          <div class="calc-top">
+            <div class="slider-card">
+              <label><span>一次高代价误判可能亏掉的本金</span><b id="v-loss">¥150,000</b></label>
+              <input id="sl-loss" type="range" min="2" max="50" step="1" value="15" />
+            </div>
+            <div class="slider-card">
+              <label><span>事后反目 / 扯皮 / 内耗持续月数</span><b id="v-months">12 个月</b></label>
+              <input id="sl-months" type="range" min="3" max="24" step="1" value="12" />
+            </div>
+          </div>
+
+          <div class="compare-bars">
+            <div class="cmp-row">
+              <div class="cmp-meta"><span>一次冲动拍板的潜在本金损耗</span><strong style="color:#ffb6ac;" id="lbl-loss">¥150,000</strong></div>
+              <div class="cmp-track"><div class="cmp-fill" style="width:100%;background:linear-gradient(90deg,#a84336,#d96557);"></div></div>
+            </div>
+            <div class="cmp-row">
+              <div class="cmp-meta"><span>年度决策工具箱（创始价，全年可用）</span><strong style="color:var(--gold-bright);">¥199 / 年（≈ ¥0.55 / 天）</strong></div>
+              <div class="cmp-track"><div class="cmp-fill" id="bar-vip" style="width:2%;background:linear-gradient(90deg,#c69f58,#ead097);"></div></div>
+            </div>
+          </div>
+
+          <div class="cmp-summary" id="cmp-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 亮点 2：6 赛道 × 24 场景全景武器库 -->
+    <section class="section" id="weaponry">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">24 SCENARIOS · 全景武器库</div>
+            <h2 class="section-title">6 大高频赛道 × 24 个细分决策工具</h2>
+          </div>
+          <p class="section-desc">亮金卡片（001–004）已上线可直接免费点开使用；其余 20 个点击可预览该场景的「高危盲区与三表切口」。</p>
+        </div>
+        <div id="tracks-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 亮点 3：7 天追踪案例剧场 -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">7-DAY CASE THEATER · 拒绝纸上谈兵</div>
+            <h2 class="section-title">「选择 → 原话 → 第 7 天回访」案例剧场</h2>
+          </div>
+          <p class="section-desc">以下以 EP.004 示范样本展示年度会员案例库结构；攒满 25 例真实脱敏书面案例后将完整上墙更新。</p>
+        </div>
+
+        <div class="timeline3">
+          <div class="tl-card spotlight-card">
+            <span class="tl-day">DAY 0 · 局面与定锚</span>
+            <h3>老同学邀约出资 15 万占股</h3>
+            <p>对方称“我出配方和精力”，催本周先转 5 万定金。用三表法一量：无 90 天陌生人流水、无同等真现金、无书面退出机制，直接亮红灯暂缓打款。</p>
+          </div>
+          <div class="tl-card spotlight-card">
+            <span class="tl-day">DAY 1 · 发出体面原话</span>
+            <h3>把“不信你”换成“家里规矩”</h3>
+            <p>不撕破脸也不硬撑面子，直接发出「缓冲算账版」：双人盘账 + 14 天小预算真实收款试跑 + 查账与止损落纸面，把选择权轻轻推回对方。</p>
+          </div>
+          <div class="tl-card spotlight-card">
+            <span class="tl-day">DAY 7 · 真实结果分化</span>
+            <h3>一句话验出值不值得深交</h3>
+            <p>坦荡接受明算账者，进入 14 天低成本验证；一听核账共担就变脸催定金者，当场体面退出——用一句话护住了十几万本金。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 适合 / 绕道 & 候补承接 -->
+    <section class="section" id="waitlist">
+      <div class="container">
+        <div class="fit-grid" style="margin-bottom:28px;">
+          <div class="fit-card yes">
+            <h3 style="color:#9ee7c2;">✓ 适合入坑</h3>
+            <ul>
+              <li>遇到大决定习惯“先算最坏账再动真金白银”的 30–45 岁成年人</li>
+              <li>不想耗费半天打字写提示词，希望打开手机点选就拿到清单与话术</li>
+              <li>认同边界与规矩，不迷信“包赚/神准”的清醒务实派</li>
+            </ul>
+          </div>
+          <div class="fit-card no">
+            <h3 style="color:#ffb6ac;">× 请直接绕道</h3>
+            <ul>
+              <li>想找“投这个稳赚”“必须离/必须辞”绝对结论的</li>
+              <li>期待 24 小时无限陪聊的情绪宣泄群</li>
+              <li>急需执业律师起草合同、财务审计或临床医疗诊疗的专项问题</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="calc-shell spotlight-card" style="text-align:center;">
+          <div class="eyebrow" style="margin-bottom:10px;">EARLY ACCESS · 创始价提醒</div>
+          <h2 class="section-title" style="font-size:clamp(24px,3vw,32px);margin-bottom:12px;">双达标上线当天，第一时间通知你</h2>
+          <p style="font-size:14.5px;color:var(--text-sub);max-width:600px;margin:0 auto 22px;">
+            达标前不提前收一分钱年费。现在点击复制口令，前往微信公众号「莫声·张」发送 <strong style="color:var(--gold-bright);">年卡候补</strong> 即可登记创始价提醒；眼下有急事可直接看 <a href="sample-report.html" style="color:var(--gold-bright);text-decoration:underline;">¥69 互动示范样张</a>。
+          </p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-gold" type="button" id="copy-vip-kw">一键复制口令「年卡候补」</button>
+            <a class="btn btn-ghost" href="sample-report.html">先体验 ¥69 互动样张 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer" style="border-top:none;padding-top:0;">
+        【专业边界声明】本体验馆、滑块计算器及规划中的 24 个场景工具仅提供个人风险梳理、财务盘账维度与人际沟通表达框架，<strong>不构成具体商业投资建议、收益承诺、法律合同审核意见或心理/医疗诊疗结论</strong>。滑块对比仅为资金量级示意，绝非承诺挽回金额。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 筹备场景预览弹窗 -->
+  <div class="modal" id="preview-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-head">
+        <strong id="pv-title">场景切口预览</strong>
+        <button class="btn btn-subtle btn-sm" type="button" id="pv-close">关闭</button>
+      </div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:12px;">
+        <span class="status-badge upcoming" style="align-self:flex-start;">筹备中 · 达标 12 期 + 25 例后上线</span>
+        <p style="font-size:14px;color:var(--text-main);" id="pv-trap"></p>
+        <div class="script-quote-box">
+          <small>三表核心核查切口</small>
+          <p id="pv-cut"></p>
+        </div>
+        <button class="btn btn-gold btn-sm" type="button" id="pv-copy-kw">复制「年卡候补」锁定更新</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/site-data.js"></script>
+  <script>
+    const M = (window.MSZ_DATA && window.MSZ_DATA.studioMetrics) || { episodesLive: 4, episodesTarget: 12, casesLive: 0, casesTarget: 25 };
+    const epPct = Math.round((M.episodesLive / M.episodesTarget) * 100);
+    const casePct = Math.round((M.casesLive / M.casesTarget) * 100);
+    document.getElementById('vip-progress').innerHTML =
+      '<div class="progress-item"><div class="progress-label"><span>主片长视频沉淀</span><span>' + M.episodesLive + ' / ' + M.episodesTarget + ' 期</span></div><div class="progress-track"><div class="progress-fill" style="width:' + epPct + '%"></div></div></div>' +
+      '<div class="progress-item" style="margin-bottom:0;"><div class="progress-label"><span>真实脱敏案例（含 7 天回访）</span><span>' + M.casesLive + ' / ' + M.casesTarget + ' 例</span></div><div class="progress-track"><div class="progress-fill" style="width:' + casePct + '%"></div></div></div>';
+
+    function toast(m) {
+      const el = document.getElementById('toast');
+      el.textContent = m; el.style.display = 'block';
+      clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, 2300);
+    }
+    function copy(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg), () => fallbackCopy(txt, msg));
+      } else fallbackCopy(txt, msg);
+    }
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(msg); } catch { toast('请长按手动复制'); }
+      document.body.removeChild(ta);
+    }
+
+    // 防坑账滑块
+    const slLoss = document.getElementById('sl-loss');
+    const slMonths = document.getElementById('sl-months');
+    function updateCalc() {
+      const wan = Number(slLoss.value);
+      const loss = wan * 10000;
+      const mon = Number(slMonths.value);
+      const ratio = Math.round(loss / 199);
+      document.getElementById('v-loss').textContent = '¥' + loss.toLocaleString();
+      document.getElementById('lbl-loss').textContent = '¥' + loss.toLocaleString();
+      document.getElementById('v-months').textContent = mon + ' 个月';
+      document.getElementById('bar-vip').style.width = Math.max(1.2, (199 / loss) * 100) + '%';
+      document.getElementById('cmp-summary').innerHTML =
+        '哪怕一套清醒的自查工具箱只在未来一整年帮你<strong>冷静刹住 1 次</strong> ¥' + wan + ' 万的高危误判（免掉 ' + mon + ' 个月焦头烂额），资金量级也相当于年费的 <strong>约 ' + ratio + ' 倍</strong>。<span style="color:var(--text-muted);font-size:12.5px;">（仅为成本量级直观示意，不构成收益保证）</span>';
+    }
+    slLoss.addEventListener('input', updateCalc);
+    slMonths.addEventListener('input', updateCalc);
+    updateCalc();
+
+    // 6 赛道 × 24 场景全景武器库
+    const TRACKS = [
+      {
+        name: '01｜熟人合伙防坑', sub: '资金与股权边界', items: [
+          { title: '熟人合伙三个冷问题', live: true, href: 'tools/004-shuren-hehuo.html', tag: '已上线 004' },
+          { title: '技术/资源入股对价测算', trap: '口头资源估值虚高、现金全由你兜底。', cut: '问「本」查脱离你资金对方是否已跑通；问「用」设里程碑解锁股比。' },
+          { title: '退股清盘与止损条款自查', trap: '协议只写“赚了怎么分”，从不写“亏了怎么散”。', cut: '预先锁死亏损报警线、一票止损权、账户共管与回购顺序。' },
+          { title: '挂名法人与连带担保拦截', trap: '熟人一句“走个形式”却让你背上终身无限责任。', cut: '两条一票否决死线：绝不轻率挂名法人、绝不签连带担保。' },
+        ],
+      },
+      {
+        name: '02｜亲友借钱守钱', sub: '情分与家庭底盘', items: [
+          { title: '借钱前 8 项硬核查', trap: '把“人不错”当成“还得起钱”的保证。', cut: '查确定回款出处（工资/货款/变现物），一问就绕开账目立即亮红灯。' },
+          { title: '4 档关系体面拒借话术', trap: '为躲 5 分钟尴尬，硬借出导致几年反目内耗。', cut: '用“资金锁在定期/共管”+“20 分钟免费帮理账”给对方体面台阶。' },
+          { title: '规范借条与转账留痕清单', trap: '只转微信红包或无备注转账，事后扯皮难举证。', cut: '核清身份信息、用途、还款日、转账备注（大额必咨询执业律师）。' },
+          { title: '借后逾期催收降温原话', trap: '一催就翻脸、不催就拖死，陷入长期精神消耗。', cut: '把“欠我钱”转为“定小额分期节奏”，优先止血保全剩余本金。' },
+        ],
+      },
+      {
+        name: '03｜离职转岗与重启', sub: '职业切换安全垫', items: [
+          { title: '人生岔路口动与不动', live: true, href: 'tools/002-rensheng-chalukou.html', tag: '已上线 002' },
+          { title: '35 岁低谷重启节奏表', trap: '慌乱中病急乱投医，连踩几个高代价试错坑。', cut: '先锁死 6–12 个月现金流底盘，再以最低成本拿外部真实反馈。' },
+          { title: 'Offer 隐藏坑位排雷器', trap: '只看纸面总包数字，忽略考核口径、授权与团队稳定性。', cut: '提前找 2 位利益不相关的一线干满 1 年当事人交叉核实。' },
+          { title: '裁员协商与过渡期盘账', trap: '签字太仓促，漏算补偿、社保空窗与家庭固定支出。', cut: '留足冷静核对窗口，涉及合同条款与劳动争议必问执业律师。' },
+        ],
+      },
+      {
+        name: '04｜职场边界与识人', sub: '精力防损耗', items: [
+          { title: '拒绝与边界三档自测', live: true, href: 'tools/003-jujue-yu-bianjie.html', tag: '已上线 003' },
+          { title: '识别“甩锅型协作”预警卡', trap: '目标模糊、权责不对等，干活的背锅、汇报的拿功劳。', cut: '推进前把验收标准、前置资源、截止线和止损点写进书面对齐。' },
+          { title: '向上汇报不吃亏原话', trap: '闷头干活从不同步风险，出问题时第一个被追责。', cut: '用“现状 + 卡点 + 2 个带代价选项”把拍板权与风险留痕摆桌面。' },
+          { title: '家庭/亲戚越界托事婉拒', trap: '碍于血缘薄面硬接违规或超承载难事。', cut: '只亮客观红线不编假借口，绝不说“尽量看看”留模糊口子。' },
+        ],
+      },
+      {
+        name: '05｜信息与 AI 核查', sub: '破除伪确定性', items: [
+          { title: '判断别外包：真链接失真', live: true, href: 'tools/001-panduan-biewaibao.html', tag: '已上线 001' },
+          { title: '行业报告与数据去水分', trap: '偷换样本前提、拿主观态度冒充客观增长。', cut: '追问调查对象、时间窗口与原始分母，相关性绝不当因果承诺。' },
+          { title: '大额消费/合同暗坑初筛', trap: '被销售话术催单签字，忽略违约金与自动续费细则。', cut: '带走关键条款 72 小时冷静通读，重大合约必经执业律师复核。' },
+          { title: '专家/大 V 建议反向校准', trap: '只看到对方光环，没问“他靠卖什么赚钱”。', cut: '先查利益立场是否与你对称——他赚流量费，你扛亏损账。' },
+        ],
+      },
+      {
+        name: '06｜加杠杆与止损', sub: '防顺风返贫', items: [
+          { title: '顺境扩店加杠杆红灯仪', trap: '把短期风口红利误判为可无限复制的个人能力。', cut: '按“房租人工贷款刚性支出不变、营收砍半撑半年”测算最坏账。' },
+          { title: '高价副业课/加盟防割卡', trap: '焦虑期花几万块买“包教包会确定性”。', cut: '强制 72 小时冷静期，先用免费公开路径试跑 7 天真实收款。' },
+          { title: '沉没成本止血判断器', trap: '“已经投了这么多，再补一点说不定就翻本了”。', cut: '遮住过去已亏金额，只问：如果今天手里是纯现金，还会再投吗？' },
+          { title: '重要关系止损冷静表', trap: '长期单向内耗却一直期待对方突然改变。', cut: '记录连续 3 次越界后的真实回应，只信行为轨迹、不信口头保证。' },
+        ],
+      },
+    ];
+
+    const modal = document.getElementById('preview-modal');
+    function openPreview(title, trap, cut) {
+      document.getElementById('pv-title').textContent = title;
+      document.getElementById('pv-trap').innerHTML = '<strong style="color:#ffb6ac;">高危盲区：</strong>' + trap;
+      document.getElementById('pv-cut').textContent = cut;
+      modal.classList.add('open');
+    }
+    document.getElementById('pv-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.getElementById('pv-copy-kw').addEventListener('click', () => copy('年卡候补', '已复制「年卡候补」，前往公众号发送即可'));
+    document.getElementById('copy-vip-kw').addEventListener('click', () => copy('年卡候补', '已复制「年卡候补」，前往公众号发送即可'));
+
+    const tracksWrap = document.getElementById('tracks-wrap');
+    tracksWrap.innerHTML = TRACKS.map((t, ti) =>
+      '<div class="track-block">' +
+        '<div class="track-title-row"><h3>' + t.name + '</h3><span>' + t.sub + ' · 4 个场景</span></div>' +
+        '<div class="scene24-grid">' +
+          t.items.map((it, ii) => it.live
+            ? '<a class="s24-card live spotlight-card" href="' + it.href + '"><div><span class="status-badge live">' + it.tag + '</span><strong>' + it.title + '</strong></div><small style="color:var(--gold-bright);">立即免费体验 →</small></a>'
+            : '<button class="s24-card spotlight-card" type="button" data-ti="' + ti + '" data-ii="' + ii + '"><div><span class="status-badge upcoming">筹备中</span><strong>' + it.title + '</strong></div><small>点击预览三表切口 ↗</small></button>'
+          ).join('') +
+        '</div>' +
+      '</div>'
+    ).join('');
+
+    tracksWrap.querySelectorAll('button[data-ti]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const it = TRACKS[Number(btn.dataset.ti)].items[Number(btn.dataset.ii)];
+        openPreview(it.title, it.trap, it.cut);
+      });
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest('.spotlight-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阶段 C｜企业团队沟通与决策实训 &amp; 熟客 1v1 深度顾问 — 莫声·张</title>
+  <meta name="description" content="90 秒团队决策内耗体检器：勾选 6 项高频损耗症状与团队规模，秒出 SVG 诊断雷达、匹配半天/一天工作坊档位并一键生成企业需求单。含熟客 1v1 深度顾问说明。" />
+  <link rel="canonical" href="https://peng1469.github.io/moshengzhang-site/enterprise.html" />
+  <meta name="theme-color" content="#080b0a" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .sub-hero { padding: 66px 0 48px; }
+    .diag-shell {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 26px; align-items: start;
+    }
+    .diag-card {
+      background: linear-gradient(160deg, var(--bg-card), #0d1311);
+      border: 1px solid var(--gold-line-strong);
+      border-radius: 20px; padding: 28px; box-shadow: var(--shadow-md);
+    }
+    .scale-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .scale-btn {
+      min-height: 46px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line-subtle);
+      background: rgba(255,255,255,0.025); font-size: 13px; color: var(--text-sub); cursor: pointer;
+    }
+    .scale-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-bright); font-weight: 600; }
+
+    .sym-item {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; margin-bottom: 10px;
+      border-radius: 12px; background: rgba(8,11,10,0.62); border: 1px solid var(--line-subtle);
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .sym-item.hit { border-color: rgba(217,101,87,0.5); background: rgba(217,101,87,0.09); }
+    .sym-item input {
+      appearance: none; -webkit-appearance: none; margin-top: 3px; width: 18px; height: 18px;
+      border-radius: 5px; border: 1.5px solid rgba(212,175,106,0.52); background: #080b0a;
+      flex-shrink: 0; position: relative; cursor: pointer;
+    }
+    .sym-item input:checked { background: var(--sig-red); border-color: #f3b8b0; }
+    .sym-item input:checked::after {
+      content: ""; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 9px;
+      border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(42deg);
+    }
+    .sym-item strong { display: block; font-size: 14px; color: var(--text-main); }
+    .sym-item span { font-size: 12.5px; color: var(--text-muted); }
+
+    .radar-wrap { display: flex; justify-content: center; margin: 4px 0 14px; }
+    .rec-box {
+      padding: 16px 18px; border-radius: 14px; background: rgba(212,175,106,0.08);
+      border-left: 4px solid var(--gold); margin-bottom: 16px;
+    }
+    .rec-box small { display: block; font-family: var(--mono); font-size: 11px; color: var(--gold); margin-bottom: 4px; }
+    .rec-box strong { display: block; font-family: var(--serif); font-size: 20px; color: var(--gold-bright); margin-bottom: 4px; }
+    .rec-box p { font-size: 13.4px; color: var(--text-sub); }
+
+    .tier-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .tier-card {
+      padding: 28px; border-radius: 18px; background: var(--bg-card);
+      border: 1px solid var(--gold-line); display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .tier-card.featured { border-color: var(--gold-line-strong); background: linear-gradient(155deg,#18231f,#0f1613); }
+    .tier-price { font-family: var(--serif); font-size: 32px; color: var(--gold-bright); font-weight: 700; }
+    .tier-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; color: var(--text-sub); }
+    .tier-list li { padding-left: 16px; position: relative; }
+    .tier-list li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+
+    .flow4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .flow-step { padding: 20px; border-radius: 14px; background: rgba(20,28,25,0.65); border: 1px solid var(--line-subtle); }
+    .flow-step span { font-family: var(--mono); font-size: 11px; color: var(--gold); }
+    .flow-step h3 { font-family: var(--serif); font-size: 17px; margin: 6px 0 6px; }
+    .flow-step p { font-size: 13px; color: var(--text-sub); }
+
+    @media (max-width: 980px) {
+      .diag-shell, .tier-grid, .flow4 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .scale-row { grid-template-columns: minmax(0, 1fr); }
+      .diag-card, .tier-card { padding: 20px; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-seal">墨</span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">莫声·张</span>
+          <span class="brand-sub">企业实训与熟客顾问</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">返回总站</a>
+        <a href="sample-report.html">¥69 互动样张</a>
+        <a href="vip.html">年卡体验馆</a>
+        <a class="btn btn-gold btn-sm" href="#diagnostic">90 秒体检</a>
+      </nav>
+      <a class="nav-toggle" href="index.html" style="text-decoration:none;">回总站</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <div class="hero-pill">
+          <span class="hero-dot"></span>
+          <span>STAGE C · 适配 15–60 人成长型企业 / 业务部门</span>
+        </div>
+        <h1 class="hero-title" style="max-width:860px;">
+          把“拍脑袋立项、口头扯皮甩锅”，<br />
+          变成<span class="gold-accent">可核查、有退路</span>的团队决策习惯
+        </h1>
+        <p class="hero-lead" style="max-width:720px;">
+          不灌鸡汤、不掉书袋、不玩管理黑话。用《墨子》三表法 + 真实脱敏业务案例演练，帮老板和骨干把项目算账、权责归属与止损红线一次摆上桌面。
+        </p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn btn-gold" href="#diagnostic">开始 90 秒团队决策内耗体检 →</a>
+          <a class="btn btn-ghost" href="assets/brochure_stage_c_enterprise.pdf" download="莫声张_B端团队沟通与决策实训包_对外方案书.pdf">下载企业合作方案书 PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心交互：90 秒团队决策内耗体检器 -->
+    <section class="section section-alt" id="diagnostic">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">90-SEC DIAGNOSTIC · 老板自查</div>
+            <h2 class="section-title">90 秒团队决策内耗体检器</h2>
+          </div>
+          <p class="section-desc">选出你的团队规模，并勾选最近半年真实发生过的症状，系统实时生成三维决策健康度雷达与匹配工作坊方案。</p>
+        </div>
+
+        <div class="diag-shell">
+          <div class="diag-card spotlight-card">
+            <div style="font-family:var(--mono);font-size:11.5px;color:var(--gold);margin-bottom:10px;">第一步｜选择团队规模</div>
+            <div class="scale-row" id="scale-row">
+              <button class="scale-btn" type="button" data-scale="15人以内核心班子">15人以内核心班子</button>
+              <button class="scale-btn active" type="button" data-scale="15–60人成长型团队">15–60人成长型团队</button>
+              <button class="scale-btn" type="button" data-scale="60人以上多部门协作">60人以上多部门协作</button>
+            </div>
+
+            <div style="font-family:var(--mono);font-size:11.5px;color:var(--gold);margin-bottom:10px;">第二步｜勾选最近半年发生过的症状（多选）</div>
+            <div id="symptom-list"></div>
+          </div>
+
+          <aside class="diag-card spotlight-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-family:var(--mono);font-size:11.5px;color:var(--gold);">实时诊断雷达</span>
+              <span class="status-badge featured" id="hit-badge">已勾选 2 / 6 项</span>
+            </div>
+
+            <div class="radar-wrap">
+              <svg id="radar-svg" width="320" height="250" viewBox="0 0 320 250" aria-label="组织决策健康度雷达图"></svg>
+            </div>
+
+            <div class="rec-box" id="rec-box"></div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-gold" type="button" id="copy-b2b-brief" style="flex:1;">一键复制《企业实训需求单》</button>
+              <a class="btn btn-ghost btn-sm" href="assets/brochure_stage_c_enterprise.pdf" download="莫声张_B端团队沟通与决策实训包_对外方案书.pdf">下载方案书 PDF</a>
+            </div>
+            <p style="font-size:12.4px;color:var(--text-muted);margin-top:12px;">复制后前往微信公众号「莫声·张」发送口令 <strong style="color:var(--gold-bright);">企业合作</strong> 与需求单，24 小时内反馈匹配档期与报价区间。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 两档标准化实训方案 + 4 步流程 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">WORKSHOPS · 两档透明报价</div>
+            <h2 class="section-title">少讲理论 · 现场拿团队真场景演练</h2>
+          </div>
+          <p class="section-desc">具体报价依据参训人数、定制深度与差旅成本双方书面确认。</p>
+        </div>
+
+        <div class="tier-grid" style="margin-bottom:28px;">
+          <article class="tier-card spotlight-card">
+            <div>
+              <span class="status-badge live">精华版 · 3 小时（线上/线下）</span>
+              <h3 style="font-family:var(--serif);font-size:23px;margin:12px 0 8px;">半天决策体检工作坊</h3>
+              <div class="tier-price" style="margin-bottom:16px;">¥1万–¥2万 <small style="font-size:13.5px;color:var(--text-muted);font-weight:400;">/ 场</small></div>
+              <ul class="tier-list">
+                <li>识破拍脑袋盲区（乐观滤镜与冷视角估值）</li>
+                <li>「看依据 · 算最坏账 · 立退路」三表立项演练</li>
+                <li>现场带走 1 份企业版《立项前 10 问核查卡》</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tier-card featured spotlight-card">
+            <div>
+              <span class="status-badge featured">深度版 · 6 小时（线下为主）</span>
+              <h3 style="font-family:var(--serif);font-size:23px;margin:12px 0 8px;">一天沟通与防内耗实训营</h3>
+              <div class="tier-price" style="margin-bottom:16px;">¥2.5万–¥5万 <small style="font-size:13.5px;color:var(--text-muted);font-weight:400;">/ 场</small></div>
+              <ul class="tier-list">
+                <li>包含半天工作坊全部模块</li>
+                <li>跨部门权责与功劳对齐练习（治“干活背锅”）</li>
+                <li>高压场景当面沟通与边界表达实战演练</li>
+                <li>定制《高风险任务书面对齐模板》+ 拆解 2 个团队脱敏真案例</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="flow4">
+          <div class="flow-step"><span>STEP 01</span><h3>免费 30 分钟访谈</h3><p>梳理当下最痛的 1–2 个决策/协作卡点与参训结构。</p></div>
+          <div class="flow-step"><span>STEP 02</span><h3>真实案例脱敏定制</h3><p>把 2 个内部脱敏案例改写为现场可推演的实战卡。</p></div>
+          <div class="flow-step"><span>STEP 03</span><h3>工作坊现场演练</h3><p>重算账、重对齐，当场产出团队能直接套用的模板。</p></div>
+          <div class="flow-step"><span>STEP 04</span><h3>30 天后轻量复盘</h3><p>含 1 次 45 分钟线上答疑，检验真实项目的落地效果。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 熟客 1v1 深度决策顾问（Stage C1） -->
+    <section class="section section-alt" id="private-advisor">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">STAGE C1 · 熟客按需高阶顾问</div>
+            <h2 class="section-title">老客户 1v1 深度决策顾问</h2>
+          </div>
+          <p class="section-desc">面向已完成过 ¥69 分析单或年卡的老客户：解决需多轮谈判拉锯、90 天切换节奏的复杂抉择（严格理性框架，零玄学）。</p>
+        </div>
+
+        <div class="tier-grid">
+          <article class="tier-card spotlight-card">
+            <div>
+              <span class="status-badge upcoming">单次重大抉择</span>
+              <h3 style="font-family:var(--serif);font-size:22px;margin:12px 0 6px;">重大抉择专项深度拆局</h3>
+              <div class="tier-price" style="margin-bottom:14px;">¥399 <small style="font-size:13.5px;color:var(--text-muted);font-weight:400;">/ 次</small></div>
+              <ul class="tier-list">
+                <li>深度处境盘点 + 多方案最坏账压力测算报告</li>
+                <li>分阶段执行条件表 + 谈判原话组合（四合一交付）</li>
+                <li>30 天内 2 次关键节点书面校准（收到新反馈后重估风险）</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tier-card spotlight-card">
+            <div>
+              <span class="status-badge upcoming">仅限老客户受邀预约</span>
+              <h3 style="font-family:var(--serif);font-size:22px;margin:12px 0 6px;">年度个人决策顾问</h3>
+              <div class="tier-price" style="margin-bottom:14px;">¥1,999 <small style="font-size:13.5px;color:var(--text-muted);font-weight:400;">/ 年</small></div>
+              <ul class="tier-list">
+                <li>全年 6 次重要抉择书面三表深度分析单</li>
+                <li>包含全年工具箱年度会员权益</li>
+                <li>常规问题 24h 内文字风险把关 + 每季度 1 次主动复盘梳理</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer" style="border-top:none;padding-top:0;">
+        【服务边界与保密声明】本页面所有企业实训方案、90 秒体检雷达与熟客深度顾问服务，仅聚焦理性决策核查流程、风险前置梳理与跨部门清晰沟通，<strong>不替代外部执业法律顾问、财务审计机构、临床医疗/心理专家或经营结果对赌承诺</strong>。所有访谈案例严格保密脱敏处理。
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SYMPTOMS = [
+      { id: 's1', dim: 'loss', title: '方案只算顺风收益，很少算最坏账与止损线', desc: '发起人报喜不报忧，出事才发现退路一片空白', checked: true },
+      { id: 's2', dim: 'basis', title: '立项靠口头拍板，推到一半才发现资源缺口', desc: '没见到小样本真反馈就先重仓投入人手预算', checked: false },
+      { id: 's3', dim: 'align', title: '干活的人背锅、会汇报的人拿功劳', desc: '目标模糊但责任重，骨干越来越倾向“少干少错”', checked: false },
+      { id: 's4', dim: 'align', title: '跨部门协作全靠微信群口头答应，翻车互相甩锅', desc: '推进前没把验收标准、前置资源与红线落纸面', checked: true },
+      { id: 's5', dim: 'loss', title: '明知项目已踩坑，因舍不得沉没成本硬拖', desc: '没有人敢负责按下止损键，越拖越出血', checked: false },
+      { id: 's6', dim: 'basis', title: '核心骨干怕得罪人，开会时不敢说真话', desc: '关键盲区总在会议结束后私下吐槽，不在桌上解决', checked: false },
+    ];
+
+    let activeScale = '15–60人成长型团队';
+
+    function toast(m) {
+      const el = document.getElementById('toast');
+      el.textContent = m; el.style.display = 'block';
+      clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+    function copy(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg), () => fallbackCopy(txt, msg));
+      } else fallbackCopy(txt, msg);
+    }
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(msg); } catch { toast('请长按手动复制'); }
+      document.body.removeChild(ta);
+    }
+
+    function renderRadar(scores) {
+      // scores: { basis, loss, align } each 20..100
+      const cx = 160, cy = 132, R = 82;
+      const angles = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+      const pt = (ang, ratio) => [cx + Math.cos(ang) * R * ratio, cy + Math.sin(ang) * R * ratio];
+      const poly = (ratios) => ratios.map((r, i) => pt(angles[i], r).map((n) => n.toFixed(1)).join(',')).join(' ');
+      const labels = [
+        { txt: '立项依据扎实度', sub: scores.basis + '%', pos: [160, 26], anchor: 'middle' },
+        { txt: '权责对齐透明度', sub: scores.align + '%', pos: [262, 206], anchor: 'middle' },
+        { txt: '止损退路清晰度', sub: scores.loss + '%', pos: [58, 206], anchor: 'middle' },
+      ];
+      document.getElementById('radar-svg').innerHTML =
+        '<polygon points="' + poly([1,1,1]) + '" fill="none" stroke="rgba(212,175,106,0.22)" stroke-width="1"/>' +
+        '<polygon points="' + poly([0.66,0.66,0.66]) + '" fill="none" stroke="rgba(212,175,106,0.14)" stroke-dasharray="3 4"/>' +
+        '<polygon points="' + poly([0.33,0.33,0.33]) + '" fill="none" stroke="rgba(212,175,106,0.10)"/>' +
+        angles.map((a) => {
+          const [x,y] = pt(a, 1);
+          return '<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(212,175,106,0.18)"/>';
+        }).join('') +
+        '<polygon points="' + poly([scores.basis/100, scores.align/100, scores.loss/100]) + '" fill="rgba(212,175,106,0.26)" stroke="#ead097" stroke-width="2.2"/>' +
+        [scores.basis/100, scores.align/100, scores.loss/100].map((r,i) => {
+          const [x,y] = pt(angles[i], r);
+          return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.5" fill="#ead097"/>';
+        }).join('') +
+        labels.map((l) =>
+          '<text x="'+l.pos[0]+'" y="'+l.pos[1]+'" fill="#eceae3" font-size="12" font-weight="600" text-anchor="'+l.anchor+'">'+l.txt+'</text>' +
+          '<text x="'+l.pos[0]+'" y="'+(l.pos[1]+16)+'" fill="#d4af6a" font-family="SFMono-Regular,Consolas,monospace" font-size="11" text-anchor="'+l.anchor+'">'+l.sub+'</text>'
+        ).join('');
+    }
+
+    function updateDiag() {
+      const hits = SYMPTOMS.filter((s) => s.checked);
+      const countHit = (dim) => hits.filter((s) => s.dim === dim).length;
+      const scores = {
+        basis: Math.max(22, 96 - countHit('basis') * 35),
+        loss: Math.max(22, 96 - countHit('loss') * 35),
+        align: Math.max(22, 96 - countHit('align') * 35),
+      };
+      renderRadar(scores);
+      document.getElementById('hit-badge').textContent = '已勾选 ' + hits.length + ' / 6 项';
+
+      const isDeep = hits.length >= 3 || countHit('align') >= 1 && hits.length >= 2 || activeScale === '60人以上多部门协作';
+      const recName = isDeep ? '深度版 · 一天沟通与防内耗实训营（<span style="white-space:nowrap;">¥2.5万–¥5万/场</span>）' : '精华版 · 半天决策体检工作坊（<span style="white-space:nowrap;">¥1万–¥2万/场</span>）';
+      const recNamePlain = isDeep ? '深度版 · 一天沟通与防内耗实训营（¥2.5万–¥5万/场）' : '精华版 · 半天决策体检工作坊（¥1万–¥2万/场）';
+      const recDesc = isDeep
+        ? '你的团队已同时存在立项盲区与跨部门协作/权责损耗，建议直接用一天实训营把 2 个内部真实脱敏案例摊开演练，并产出《高风险任务书面对齐模板》。'
+        : '建议先用 3 小时半天工作坊快速统一立项语言、识破拍脑袋盲区，现场产出专属《立项前 10 问核查卡》。';
+
+      document.getElementById('rec-box').innerHTML =
+        '<small>自动匹配推荐方案 · ' + activeScale + '</small>' +
+        '<strong>' + recName + '</strong>' +
+        '<p>' + recDesc + '</p>';
+
+      window._b2bBrief = [
+        '【莫声·张｜企业实训需求速览单】',
+        '团队规模：' + activeScale,
+        '当前命中症状（' + hits.length + '/6）：' + (hits.length ? hits.map((h) => h.title).join('；') : '暂未勾选具体症状（希望提前做预防性体检）'),
+        '三维参考：立项依据 ' + scores.basis + '%｜止损退路 ' + scores.loss + '%｜权责对齐 ' + scores.align + '%',
+        '系统推荐：' + recNamePlain,
+        '（请发至微信公众号「莫声·张」并附口令：企业合作）',
+      ].join('\n');
+    }
+
+    const symWrap = document.getElementById('symptom-list');
+    SYMPTOMS.forEach((s) => {
+      const label = document.createElement('label');
+      label.className = 'sym-item' + (s.checked ? ' hit' : '');
+      label.innerHTML = '<input type="checkbox" ' + (s.checked ? 'checked' : '') + ' /><div><strong>' + s.title + '</strong><span>' + s.desc + '</span></div>';
+      label.querySelector('input').addEventListener('change', (e) => {
+        s.checked = e.target.checked;
+        label.classList.toggle('hit', s.checked);
+        updateDiag();
+      });
+      symWrap.appendChild(label);
+    });
+
+    document.querySelectorAll('.scale-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scale-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeScale = btn.dataset.scale;
+        updateDiag();
+      });
+    });
+
+    document.getElementById('copy-b2b-brief').addEventListener('click', () => {
+      copy(window._b2bBrief, '已复制需求单！前往公众号「莫声·张」发送即可');
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest('.spotlight-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+
+    updateDiag();
+  </script>
+</body>
+</html>

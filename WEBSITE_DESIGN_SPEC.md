@@ -85,3 +85,11 @@
 1. **接真 AI 问答（对标 `ask.lizheng.ai`）**：在独立 Vercel 项目部署 `/api/ask`（内置每日 IP 限次 3 次 + 向量检索已脱敏母稿），在 `app.js` 挂载 `window.MSZ_REMOTE_ADAPTER = async (query) => { ... }` 即可无缝切换为真实 Agentic RAG，UI 渲染契约不变。
 2. **绑定独立域名与 SEO**：购入品牌域名后，替换 `index.html`、`sitemap.xml`、`robots.txt`、`llms.txt` 中的 `https://peng1469.github.io/moshengzhang-site/` 为正式域名，并向 Google Search Console 与 Bing Webmaster 提交站点地图。
 3. **合规红线（永不松动）**：公域网站 100% 纯净零玄学、零虚构案例与统计数字、严守一级预防边界（绝不替代投资/法律/财税/医疗专业意见）。
+
+---
+
+## 六、已联动全阶段产品体验页（v2.1 增补）
+
+- `sample-report.html`：阶段 A `¥69`《专属三表决策分析单》在线可把玩示范手卡（与 `render_client_products.mjs` 生成的客户离线 HTML 手卡同源）。
+- `vip.html`：阶段 B 工具箱年度会员体验馆（防坑账滑块对比器 + 6 赛道 × 24 场景武器库 + 7 天追踪剧场 + `brochure_stage_b_vip.pdf`）。
+- `enterprise.html`：阶段 C 企业实训与熟客 1v1 顾问提案馆（90 秒团队决策内耗体检器 + 动态 SVG 雷达 + `brochure_stage_c_enterprise.pdf`）。
