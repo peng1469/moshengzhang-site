@@ -3,414 +3,1094 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>莫声·张｜不替你拍板，帮你看清依据、留住退路——成年人高代价决策工具箱</title>
-  <meta name="description" content="莫声·张专为 30–45 岁成年人打造的高信任决策工具箱。聚焦熟人合伙、亲友借钱、离职转岗、职场边界与 AI 信息核查，基于《墨子》三表法提供免费互动推演器、高清手机核查卡与 ¥69 专属三表决策分析单。" />
+  <title>莫声·张｜盲派命理研习社（MoSheng Bazi）— 不谈身强身弱，用盲派做工看清你的局</title>
+  <meta name="description" content="面向全球海外华语区（北美/澳洲/新加坡/欧洲/港澳台）的申七木盲派命理研习社。严守 16 条合法作用路径与脚本排盘，提供 $59 / $169 / $299 USD 高精书面详批报告。零恐吓、不劝法事。" />
   <link rel="canonical" href="https://peng1469.github.io/moshengzhang-site/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="莫声·张｜看清依据，再做行动" />
-  <meta property="og:description" content="把熟人合伙、亲友借钱、离职加杠杆里的情绪催促拆回冷依据与最坏账。免费互动工具 + 三表诊脉台 + 示范样张。" />
+  <meta property="og:title" content="莫声·张｜盲派命理研习社（MoSheng Bazi）" />
+  <meta property="og:description" content="不谈身强身弱，用盲派做工与 16 条合法路径看清你的原局与近 3 年关键选择窗。" />
   <meta property="og:url" content="https://peng1469.github.io/moshengzhang-site/" />
-  <meta property="og:image" content="https://peng1469.github.io/moshengzhang-site/assets/cover_004_16x9.png" />
+  <meta property="og:image" content="https://peng1469.github.io/moshengzhang-site/assets/sample_bazi_169.png" />
   <meta name="theme-color" content="#0B5B5E" />
   <link rel="stylesheet" href="styles.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "name": "莫声·张｜成年人高代价决策工具箱",
-        "url": "https://peng1469.github.io/moshengzhang-site/",
-        "description": "面向 30–45 岁成年人的现实决策核查工具箱，涵盖熟人合伙防坑、亲友借钱守钱、离职转岗、职场边界与 AI 信息核实。"
-      },
-      {
-        "@type": "Brand",
-        "name": "莫声·张",
-        "slogan": "看清依据，再做行动",
-        "url": "https://peng1469.github.io/moshengzhang-site/"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "莫声·张的网站和工具能解决什么问题？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "帮 30–45 岁成年人在熟人合伙、亲友借钱、离职转岗、拒绝边界与 AI 报告核查等高代价选择前，用《墨子》三表法（本·原·用）看清硬依据、算清最坏账并拿到体面沟通原话。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¥69 专属三表决策分析单包含什么？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "包含 5 项硬数据核查清单、最坏账与不可逆红线测算、红黄绿灯行动建议、3 句定制体面沟通原话及交付第 7 天结果回访，24 小时内交付高清长图 PNG + A4 PDF + 文字版。本服务不构成投资、法律、财税或医疗专业意见。"
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <style>
+    /* 海外盲派主站 X3-A 专属增强样式 */
+    .ov-hero {
+      position: relative;
+      overflow: hidden;
+      background: #062f31;
+      color: #fffdf8;
+      padding: 68px 0 64px;
+      border-bottom: 5px solid #e23d28;
+    }
+    .ov-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 44%;
+      filter: contrast(1.14) saturate(1.1) brightness(0.62);
+      z-index: 0;
+    }
+    .ov-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(108deg, rgba(6, 47, 49, 0.94) 0%, rgba(11, 91, 94, 0.72) 56%, rgba(5, 30, 32, 0.84) 100%);
+      z-index: 1;
+    }
+    .ov-hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .ov-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 201, 93, 0.55);
+      background: rgba(6, 47, 49, 0.72);
+      color: #f4c95d;
+      font-size: 12.8px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .ov-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e23d28;
+      box-shadow: 0 0 0 4px rgba(226, 61, 40, 0.28);
+    }
+    .ov-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.3vw, 52px);
+      line-height: 1.18;
+      color: #fffdf8;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+    .ov-title .hl { color: #f4c95d; }
+    .ov-lead {
+      font-size: 15.5px;
+      line-height: 1.74;
+      color: rgba(247, 242, 231, 0.9);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+    .ov-cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+    .ov-btn-red { background: #e23d28; color: #fff; border: 1.5px solid #e23d28; }
+    .ov-btn-red:hover { background: #c62f1c; transform: translateY(-1px); }
+    .ov-btn-outline { background: rgba(6, 47, 49, 0.55); color: #f4c95d; border: 1.5px solid rgba(244, 201, 93, 0.65); }
+    .ov-btn-outline:hover { background: rgba(244, 201, 93, 0.14); }
+    .ov-trust {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 1px solid rgba(244, 201, 93, 0.28);
+      padding-top: 18px;
+    }
+    .ov-trust strong { display: block; color: #f4c95d; font-size: 14px; }
+    .ov-trust span { font-size: 12.2px; color: rgba(247, 242, 231, 0.8); }
+
+    /* 悬浮宣纸 3 Tab 卡片 */
+    .ov-xuanzhi {
+      background: #fffdf8;
+      color: #162022;
+      border: 2px solid #c9bda4;
+      border-top: 8px solid #e88b38;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.36);
+    }
+    .ov-x-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-family: var(--mono);
+      color: #6c7b7d;
+      margin-bottom: 12px;
+    }
+    .ov-x-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ov-x-tab {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #dfd5c2;
+      background: #f7f2e7;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .ov-x-tab small { display: block; font-size: 10px; font-family: var(--mono); color: #6c7b7d; }
+    .ov-x-tab strong { font-size: 14.5px; color: #162022; }
+    .ov-x-tab.active { background: #0b5b5e; border-color: #0b5b5e; }
+    .ov-x-tab.active small { color: rgba(244, 201, 93, 0.88); }
+    .ov-x-tab.active strong { color: #fffdf8; }
+    .ov-x-body {
+      background: #f4ede0;
+      border-left: 5px solid #0b5b5e;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 16px;
+    }
+    .ov-x-rule { font-family: var(--mono); font-size: 11.5px; color: #e23d28; font-weight: 700; margin-bottom: 4px; }
+    .ov-x-body h3 { font-family: var(--serif); font-size: 18px; color: #062f31; margin-bottom: 6px; }
+    .ov-x-body p { font-size: 13.5px; color: #2b3739; line-height: 1.62; }
+    .ov-x-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #475658;
+    }
+    .ov-x-foot b { color: #0b5b5e; }
+
+    /* 通用浅宣纸区 */
+    .ov-sec { padding: 72px 0; border-bottom: 1px solid var(--line-subtle); }
+    .ov-sec-warm { background: #efe8d8; }
+    .ov-sec-head { margin-bottom: 34px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    .ov-sec-head h2 { font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); color: #062f31; line-height: 1.24; }
+    .ov-sec-head p { max-width: 480px; font-size: 14.2px; color: #475658; }
+
+    /* 红笔划伪论对比卡 */
+    .ov-debunk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .ov-dcard {
+      background: #fffdf8;
+      border: 1.5px solid #dfd5c2;
+      border-top: 5px solid #e23d28;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ov-stamp {
+      align-self: flex-start;
+      border: 2.5px solid #e23d28;
+      color: #e23d28;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 5px;
+    }
+    .ov-strike {
+      position: relative;
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 17px;
+      color: #6c7b7d;
+      line-height: 1.5;
+      padding: 2px 0;
+    }
+    .ov-strike::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 3px;
+      background: #e23d28;
+      border-radius: 2px;
+      transform: rotate(-1.5deg);
+    }
+    .ov-truth {
+      background: #f4ede0;
+      border-left: 4px solid #0b5b5e;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #162022;
+      line-height: 1.6;
+      margin-top: auto;
+    }
+    .ov-truth b { color: #0b5b5e; display: block; margin-bottom: 3px; font-size: 12.2px; }
+
+    /* 币种切换与报价卡 */
+    .ov-curr-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #fffdf8;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1.5px solid #dfd5c2;
+    }
+    .ov-curr-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #475658;
+      cursor: pointer;
+    }
+    .ov-curr-btn.active { background: #0b5b5e; color: #f4c95d; }
+    .ov-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .ov-pcard {
+      background: #fffdf8;
+      border: 1.5px solid #dfd5c2;
+      border-top: 5px solid #0b5b5e;
+      border-radius: 16px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+    .ov-pcard.featured {
+      border: 2px solid #0b5b5e;
+      border-top: 6px solid #e23d28;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7f0df 100%);
+      transform: translateY(-4px);
+    }
+    .ov-ptag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(11, 91, 94, 0.12);
+      color: #0b5b5e;
+      margin-bottom: 10px;
+    }
+    .ov-pcard.featured .ov-ptag { background: #e23d28; color: #fff; }
+    .ov-pcard h3 { font-family: var(--serif); font-size: 21px; color: #062f31; margin-bottom: 6px; }
+    .ov-price-num { font-size: 38px; font-weight: 800; color: #0b5b5e; line-height: 1.1; margin: 6px 0 4px; font-family: var(--mono); }
+    .ov-pcard.featured .ov-price-num { color: #e23d28; }
+    .ov-price-sub { font-size: 12px; color: #6c7b7d; margin-bottom: 14px; }
+    .ov-plist { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #2b3739; margin-bottom: 20px; flex: 1; }
+    .ov-plist li { padding-left: 16px; position: relative; }
+    .ov-plist li::before { content: "▪"; position: absolute; left: 0; color: #e23d28; font-weight: 800; }
+    .ov-waitlist {
+      background: linear-gradient(120deg, #0b5b5e 0%, #062f31 100%);
+      color: #fffdf8;
+      border-radius: 16px;
+      border-left: 6px solid #e88b38;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .ov-waitlist h4 { font-family: var(--serif); font-size: 20px; color: #f4c95d; margin-bottom: 4px; }
+    .ov-waitlist p { font-size: 13.5px; color: rgba(247, 242, 231, 0.88); max-width: 680px; }
+
+    /* 样张展示 */
+    .ov-sample-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: center; }
+    .ov-sample-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #0b5b5e;
+      box-shadow: var(--shadow-lg);
+      max-height: 440px;
+      background: #062f31;
+    }
+    .ov-sample-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .ov-sample-copy h3 { font-family: var(--serif); font-size: 26px; color: #062f31; margin-bottom: 10px; }
+    .ov-sample-copy p { font-size: 14.5px; color: #475658; margin-bottom: 14px; }
+    .ov-sample-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .ov-sf {
+      background: #fffdf8;
+      border: 1px solid #dfd5c2;
+      border-left: 4px solid #0b5b5e;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #162022;
+    }
+    .ov-sf b { color: #0b5b5e; display: block; font-size: 13.5px; }
+
+    /* 2 分钟预约生成器 + 联系占位卡 */
+    .ov-book-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: start; }
+    .ov-form-card, .ov-contact-card {
+      background: #fffdf8;
+      border: 1.5px solid #dfd5c2;
+      border-top: 5px solid #0b5b5e;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .ov-field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .ov-field { margin-bottom: 12px; }
+    .ov-field label { display: block; font-size: 12.6px; font-weight: 700; color: #0b5b5e; margin-bottom: 5px; }
+    .ov-field input, .ov-field select, .ov-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #d5cab4;
+      background: #fcf9f2;
+      font-size: 13.8px;
+      color: #162022;
+    }
+    .ov-field textarea { min-height: 82px; resize: vertical; }
+    .ov-output {
+      margin-top: 14px;
+      background: #f4ede0;
+      border: 1.5px dashed #0b5b5e;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.62;
+      color: #162022;
+      display: none;
+    }
+    .ov-slot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #f7f2e7;
+      border: 1px solid #dfd5c2;
+      margin-bottom: 9px;
+      font-size: 13.2px;
+    }
+    .ov-slot strong { color: #0b5b5e; }
+    .ov-slot span { color: #6c7b7d; font-family: var(--mono); font-size: 12.2px; }
+    .ov-footer {
+      background: #062f31;
+      color: rgba(247, 242, 231, 0.85);
+      padding: 38px 0 34px;
+      border-top: 4px solid #e23d28;
+    }
+    .ov-f-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .ov-f-brand { font-family: var(--serif); font-size: 20px; font-weight: 700; color: #f4c95d; }
+    .ov-f-ch { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ov-f-ch span {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 201, 93, 0.45);
+      font-size: 12.2px;
+      color: #f7f2e7;
+    }
+    .ov-f-disc {
+      font-size: 12.2px;
+      line-height: 1.7;
+      color: rgba(247, 242, 231, 0.68);
+      border-top: 1px solid rgba(244, 201, 93, 0.2);
+      padding-top: 14px;
+    }
+    .ov-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #062f31;
+      color: #f4c95d;
+      border: 1.5px solid #f4c95d;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: none;
+      z-index: 99;
+    }
+    /* 免费盲派结构初测（纯前端零成本） */
+    .pp-shell {
+      background: #fffdf8;
+      border: 1.5px solid #dfd5c2;
+      border-top: 5px solid #0b5b5e;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .pp-controls {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+    .pp-ctrl label {
+      display: block;
+      font-size: 12.4px;
+      font-weight: 700;
+      color: #0b5b5e;
+      margin-bottom: 5px;
+    }
+    .pp-ctrl input, .pp-ctrl select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #d5cab4;
+      background: #fcf9f2;
+      font-size: 13.8px;
+      color: #162022;
+      min-height: 44px;
+    }
+    .pp-err {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(226, 61, 40, 0.11);
+      color: #c62f1c;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .pp-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.8px;
+      color: #475658;
+      background: #f4ede0;
+      padding: 9px 13px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+    .pp-meta b { color: #062f31; }
+    .pp-warn {
+      font-size: 12.6px;
+      color: #9a4d0a;
+      background: rgba(244, 201, 93, 0.25);
+      border: 1px solid rgba(200, 150, 30, 0.45);
+      border-radius: 9px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .pp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .pp-pbox {
+      border-radius: 12px;
+      padding: 13px 11px;
+      text-align: center;
+      border: 1.5px solid #dcd2bf;
+      background: #f7f2e7;
+    }
+    .pp-pbox.pp-in { border-top: 4px solid #0b5b5e; }
+    .pp-pbox.pp-out { border-top: 4px solid #e88b38; }
+    .pp-ptop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #475658;
+      margin-bottom: 4px;
+    }
+    .pp-zone { font-size: 10.8px; font-weight: 700; color: #0b5b5e; }
+    .pp-pbox.pp-out .pp-zone { color: #9a4d0a; }
+    .pp-star { font-size: 13.5px; font-weight: 800; color: #e23d28; margin-bottom: 2px; }
+    .pp-gz {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 4px 0 6px;
+    }
+    .pp-gz small { font-size: 12px; font-family: var(--sans); margin-left: 1px; opacity: 0.78; }
+    .pp-hid {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11.8px;
+      color: #475658;
+      border-top: 1px dashed #cfc3ae;
+      padding-top: 6px;
+    }
+    .pp-elrow {
+      font-size: 13px;
+      color: #475658;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pp-el {
+      background: #f4ede0;
+      border: 1px solid #dfd5c2;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .pp-hooks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pp-hook {
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #f7f2e7;
+      border-left: 4px solid #0b5b5e;
+      font-size: 13px;
+      line-height: 1.56;
+      color: #162022;
+    }
+    .pp-hook.pp-tone-red { border-left-color: #e23d28; background: rgba(226, 61, 40, 0.06); }
+    .pp-hook.pp-tone-warn { border-left-color: #c8961e; background: rgba(244, 201, 93, 0.14); }
+    .pp-htag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0b5b5e;
+      margin-bottom: 3px;
+    }
+    .pp-tone-red .pp-htag { color: #c62f1c; }
+    .pp-tone-warn .pp-htag { color: #8a6208; }
+    .pp-cta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #062f31;
+      color: #f7f2e7;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+    }
+    .pp-cta-bar strong { color: #f4c95d; }
+    @media (max-width: 920px) {
+      .ov-hero-inner, .ov-debunk-grid, .ov-price-grid, .ov-sample-grid, .ov-book-grid { grid-template-columns: 1fr; }
+      .ov-pcard.featured { transform: none; }
+      .ov-sample-feats, .ov-field-row, .ov-trust, .pp-controls, .pp-hooks { grid-template-columns: 1fr; }
+      .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body>
-  <!-- Sticky 顶栏 -->
+  <!-- 顶栏：游标刻度尺几何标（零「墨」印） -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand-mark" href="#top" aria-label="莫声·张 首页">
-        <span class="brand-seal" aria-hidden="true"><svg viewBox="0 0 36 36" width="22" height="22" fill="none"><rect x="3" y="8" width="30" height="17" rx="3" stroke="#FFFDF8" stroke-width="2.2"/><line x1="9" y1="8" x2="9" y2="16" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="8" x2="14" y2="13" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/><line x1="19" y1="8" x2="19" y2="18" stroke="#F4C95D" stroke-width="2.2" stroke-linecap="round"/><line x1="24" y1="8" x2="24" y2="13" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/><line x1="29" y1="8" x2="29" y2="16" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/><polygon points="19,21 14,30 24,30" fill="#E23D28"/></svg></span>
+      <a class="brand-mark" href="#top" aria-label="莫声·张｜MoSheng Bazi 首页">
+        <span class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="22" height="22" fill="none">
+            <rect x="3" y="8" width="30" height="17" rx="3" stroke="#FFFDF8" stroke-width="2.2"/>
+            <line x1="9" y1="8" x2="9" y2="16" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="8" x2="14" y2="13" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="19" y1="8" x2="19" y2="18" stroke="#F4C95D" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="24" y1="8" x2="24" y2="13" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="29" y1="8" x2="29" y2="16" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="19,21 14,30 24,30" fill="#E23D28"/>
+          </svg>
+        </span>
         <span class="brand-text-wrap">
           <span class="brand-name">莫声·张</span>
-          <span class="brand-sub">看清依据 · 再做行动</span>
+          <span class="brand-sub">MoSheng Bazi · 盲派研习社</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
-        <a href="#risk-atlas">风险图谱</a>
-        <a href="#ask-msz">问莫声·张</a>
-        <a href="#toolbox">工具箱</a>
-        <a href="#archive">核查卡库</a>
-        <a href="#service-69">¥69 专属拆局</a>
-        <a class="btn btn-gold btn-sm" href="tools/004-shuren-hehuo.html">测一下合伙局</a>
+        <a href="#debunk">破除伪论</a>
+        <a href="#paipan">免费初测</a>
+        <a href="#pricing">全球报价</a>
+        <a href="#sample">报告样张</a>
+        <a href="#booking">在线预约</a>
+        <a class="btn btn-gold btn-sm" href="sample-report.html">查看 $169 样张</a>
       </nav>
 
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">
-        菜单
-      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">菜单</button>
     </div>
 
     <div class="mobile-drawer" id="mobile-drawer">
-      <a href="#risk-atlas">一、6 大高代价决策风险图谱</a>
-      <a href="#ask-msz">二、问莫声·张 · 三表诊脉台</a>
-      <a href="#toolbox">三、场景互动决策工具箱</a>
-      <a href="#archive">四、往期节目与手机核查长图</a>
-      <a href="#service-69">五、¥69 样张与 2 分钟处境收集</a>
-      <a href="sample-report.html">★ 在线把玩 ¥69 互动示范版</a>
-      <a href="vip.html">· 阶段 B｜工具箱年卡体验馆</a>
-      <a href="enterprise.html">· 阶段 C｜90 秒企业决策体检</a>
-      <a href="tools/004-shuren-hehuo.html">▶ 进入 004 熟人合伙防坑推演器</a>
+      <a href="#debunk">一、划掉他派身强身弱伪论</a>
+      <a href="#paipan">二、免费盲派结构初测</a>
+      <a href="#pricing">三、全球华人 1v1 报价阶梯</a>
+      <a href="#sample">四、$169 详批报告样张</a>
+      <a href="#booking">五、2 分钟预约单生成器</a>
+      <a href="sample-report.html">★ 在线体验互动示范卡</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero 首屏 -->
-    <section class="hero">
-      <div class="container hero-grid">
+    <!-- X3-A 院线青橙电影首屏 -->
+    <section class="ov-hero">
+      <img class="ov-hero-bg" src="assets/hero_cinema_x3a.jpg" alt="" />
+      <div class="ov-hero-scrim"></div>
+      <div class="container ov-hero-inner">
         <div>
-          <div class="hero-pill">
-            <span class="hero-dot"></span>
-            <span>为 30–45 岁成年人准备的冷静决策尺子</span>
-          </div>
-          <h1 class="hero-title">
-            不替你拍板，<br />
-            帮你<span class="gold-accent nowrap-phrase">看清依据、留住退路</span>
-          </h1>
-          <p class="hero-lead">
-            真正拖垮成年人的，往往不是一眼假的骗局，而是熟人饭桌上的热情、催促转账的紧迫感，和“不好意思拒绝”的那几分钟。这里没有鸡汤与玄学，只有经过拆解的真实处境、冷红线核查工具和今晚能直接发出去的体面原话。
+          <div class="ov-pill"><span class="ov-dot"></span><span>全球海外华语区 · 申七木盲派命理研习社</span></div>
+          <h1 class="ov-title">不谈身强身弱，<br />用<span class="hl">盲派做工</span>看清你的局</h1>
+          <p class="ov-lead">
+            专为北美、澳洲、新加坡、欧洲与港澳台华人打造的理性盲派拆盘服务。每一份报告强制经脚本按「真太阳时 + 16 条合法作用路径」核验，标清规则编号 <code>[Rx-xx]</code>，划掉焦虑恐吓与法事套路，只交付结构清晰的书面判断与近 3 年红黄绿灯行动窗。
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="#risk-atlas">查看 6 大决策风险图谱 →</a>
-            <a class="btn btn-ghost" href="#ask-msz">直接问莫声·张</a>
+          <div class="ov-cta-row">
+            <a class="btn ov-btn-red" href="#booking">预约 1v1 书面详批 →</a>
+            <a class="btn ov-btn-outline" href="sample-report.html">把玩 $169 互动样张</a>
           </div>
-          <div class="hero-trust-row">
-            <div class="trust-item">
-              <strong>真实处境拆解</strong>
-              <span>死磕熟人、钱与职业关口</span>
-            </div>
-            <div class="trust-item">
-              <strong>先算最坏账</strong>
-              <span>留住退路再动真金白银</span>
-            </div>
-            <div class="trust-item">
-              <strong>公开透明边界</strong>
-              <span>零玄学、不替人拍板定论</span>
-            </div>
+          <div class="ov-trust">
+            <div><strong>问真口径脚本排盘</strong><span>自动校核夏令时 [R6-07]</span></div>
+            <div><strong>16 条合法路径</strong><span>严禁跨柱斜线生克 [R1-04]</span></div>
+            <div><strong>零恐吓 · 不劝法事</strong><span>仅作文化研究与决策参考</span></div>
           </div>
         </div>
 
-        <!-- 右侧：实时切换三表案头尺 -->
-        <aside class="desk-ruler-card spotlight-card" aria-label="墨子三表法核心框架">
-          <div class="ruler-top-meta">
-            <span class="ruler-tag">METHOD · 底层决策尺</span>
-            <span class="ruler-source" id="ruler-source">《墨子·非命上》「有本之者」</span>
+        <!-- 右侧悬浮宣纸 3 Tab 盲派核心卡片 -->
+        <aside class="ov-xuanzhi" aria-label="盲派三大核心视角">
+          <div class="ov-x-top">
+            <span>METHOD · 申七木盲派 99 节体系</span>
+            <span id="bz-src">[R1-04][R3-07]</span>
           </div>
-          <div class="ruler-tabs" role="tablist" aria-label="切换三表">
-            <button class="ruler-tab active" type="button" data-pillar="ben" role="tab" aria-selected="true">
-              <span>FIRST · BEN</span>
-              <strong>问「本」</strong>
+          <div class="ov-x-tabs" role="tablist">
+            <button class="ov-x-tab active" type="button" data-k="tiyong" role="tab" aria-selected="true">
+              <small>STEP 01</small><strong>问体用</strong>
             </button>
-            <button class="ruler-tab" type="button" data-pillar="yuan" role="tab" aria-selected="false">
-              <span>SECOND · YUAN</span>
-              <strong>问「原」</strong>
+            <button class="ov-x-tab" type="button" data-k="zuogong" role="tab" aria-selected="false">
+              <small>STEP 02</small><strong>看做工</strong>
             </button>
-            <button class="ruler-tab" type="button" data-pillar="yong" role="tab" aria-selected="false">
-              <span>THIRD · YONG</span>
-              <strong>问「用」</strong>
+            <button class="ov-x-tab" type="button" data-k="zhenshen" role="tab" aria-selected="false">
+              <small>STEP 03</small><strong>辨真神</strong>
             </button>
           </div>
-          <div id="ruler-panel"></div>
+          <div class="ov-x-body" id="bz-panel"></div>
+          <div class="ov-x-foot">
+            <span>每周二、周五 YouTube 深度拆盘</span>
+            <b>100% 原创盘面图解</b>
+          </div>
         </aside>
       </div>
     </section>
 
-    <!-- 镇站模块 1：6 大高代价决策风险图谱 -->
-    <section class="section section-alt" id="risk-atlas">
+    <!-- 一、朱砂红笔划伪论对比 -->
+    <section class="ov-sec" id="debunk">
       <div class="container">
-        <div class="section-head">
+        <div class="ov-sec-head">
           <div>
-            <div class="eyebrow">RISK ATLAS · 镇站模块 01</div>
-            <h2 class="section-title">6 大高代价决策风险图谱</h2>
+            <div class="eyebrow">CONTRAST · 超级符号对照</div>
+            <h2>先划掉 3 句最耽误人的他派套话</h2>
           </div>
-          <p class="section-desc">
-            点选你眼前正在经历的困局节点——立刻拆开它的认知陷阱、冷红线依据和今晚能复制的体面原话。随着真实案例与节目沉淀，这张图谱会持续生长。
-          </p>
+          <p>我们不靠模棱两可的“旺衰打分”吓人，只看原局里真实存在的合、冲、穿、刑、墓库与合法作用路线。</p>
         </div>
 
-        <!-- 移动端简洁选择器 -->
-        <div class="atlas-mobile-picker" id="atlas-mobile-picker" role="tablist" aria-label="选择风险场景"></div>
-
-        <div class="atlas-layout">
-          <div class="atlas-map-card spotlight-card">
-            <div class="atlas-svg-wrap">
-              <svg class="atlas-svg" id="atlas-svg" viewBox="0 0 560 460" role="img" aria-label="莫声·张 6 大高代价决策风险图谱">
-                <defs>
-                  <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#d4af6a" stop-opacity="0.28" />
-                    <stop offset="100%" stop-color="#d4af6a" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-                <!-- 背景刻度环 -->
-                <circle cx="280" cy="232" r="184" fill="none" stroke="rgba(212,175,106,0.08)" stroke-dasharray="3 7" />
-                <circle cx="280" cy="232" r="126" fill="none" stroke="rgba(212,175,106,0.10)" />
-                <circle cx="280" cy="232" r="110" fill="url(#centerGlow)" />
-                <!-- 连线与外围节点由 JS 动态渲染 -->
-                <g id="atlas-edges"></g>
-                <g id="atlas-nodes"></g>
-                <!-- 中心核心节点 -->
-                <g transform="translate(280,232)">
-                  <circle r="54" fill="#131b18" stroke="#d4af6a" stroke-width="2" />
-                  <circle r="46" fill="none" stroke="rgba(212,175,106,0.28)" stroke-dasharray="3 3" />
-                  <text y="-4" fill="#ead097" font-family="Songti SC, STSong, Noto Serif SC, serif" font-size="16" font-weight="700" text-anchor="middle">三表尺</text>
-                  <text y="16" fill="#a9b4ae" font-family="SFMono-Regular, Consolas, monospace" font-size="10" text-anchor="middle">本 · 原 · 用</text>
-                </g>
-              </svg>
+        <div class="ov-debunk-grid">
+          <article class="ov-dcard">
+            <span class="ov-stamp">× 他派伪论</span>
+            <div><span class="ov-strike">「身强才能担财，身弱必然受穷」</span></div>
+            <div class="ov-truth">
+              <b>盲派真做工 [R0-01][R3-07]</b>
+              看的是「家里（日/时）」能不能用合理工具制取或合住「家外（年/月）」的财官。体弱未必无财，做工效率与损益才是关键。
             </div>
-            <div class="atlas-legend">
-              <span>实线节点：已上线完整工具 / 核查卡</span>
-              <span>虚线节点：筹备 / 真实案例征集中</span>
+          </article>
+
+          <article class="ov-dcard">
+            <span class="ov-stamp">× 他派伪论</span>
+            <div><span class="ov-strike">「五行缺水，赶紧补水戴黑曜石」</span></div>
+            <div class="ov-truth">
+              <b>盲派真做工 [R0-05][R6-34]</b>
+              原局明字缺某个五行仅作单点提示，绝不等于喜用；明字多也不一定真旺（如月/时旺点无根），必须结合旺弱点降级判读。
+            </div>
+          </article>
+
+          <article class="ov-dcard">
+            <span class="ov-stamp">× 他派伪论</span>
+            <div><span class="ov-strike">「财库没开，花钱做场法事补财库」</span></div>
+            <div class="ov-truth">
+              <b>盲派真做工 [R4-01~11]</b>
+              四墓库开闭严格看「锁（六合）与钥匙（刑冲）」及大运流年引动。我们绝不售卖任何法事、符箓或焦虑性改运商品。
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 一点五、免费盲派结构初测（纯浏览器计算，零 API 费用，不泄核心规则） -->
+    <section class="ov-sec ov-sec-warm" id="paipan">
+      <div class="container">
+        <div class="ov-sec-head">
+          <div>
+            <div class="eyebrow">FREE TOOL · 免费盲派结构初测</div>
+            <h2>先测你的四柱结构，看清家里 / 家外与初测提醒</h2>
+          </div>
+          <p>纯本地历法即时计算（问真口径：东经 120° 均时差 + 23:00 子初换日，<strong>绝不上传隐私</strong>）；仅展示结构初测，完整 16 条合法路径与近 3 年详批见下方预约服务。</p>
+        </div>
+
+        <div class="pp-shell">
+          <div class="pp-controls">
+            <div class="pp-ctrl">
+              <label for="pp-date">公历出生日期</label>
+              <input id="pp-date" type="date" value="1990-05-18" />
+            </div>
+            <div class="pp-ctrl">
+              <label for="pp-time">出生时间（北京时间口径）</label>
+              <input id="pp-time" type="time" value="14:35" />
+            </div>
+            <div class="pp-ctrl">
+              <label for="pp-gender">性别（元男 / 元女）</label>
+              <select id="pp-gender">
+                <option value="male" selected>男（元男）</option>
+                <option value="female">女（元女）</option>
+              </select>
+            </div>
+            <button class="btn ov-btn-red" id="pp-run" type="button">立即初测排盘</button>
+          </div>
+          <div class="pp-err" id="pp-err"></div>
+          <div id="pp-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、全球华人报价阶梯 + 币种切换 -->
+    <section class="ov-sec" id="pricing">
+      <div class="container">
+        <div class="ov-sec-head">
+          <div>
+            <div class="eyebrow">PRICING · 全球华语 1v1 书面详批</div>
+            <h2>透明阶梯报价（USD 为结算基准）</h2>
+          </div>
+          <div class="ov-curr-bar" role="group" aria-label="切换参考币种">
+            <button class="ov-curr-btn active" type="button" data-curr="USD">USD</button>
+            <button class="ov-curr-btn" type="button" data-curr="SGD">SGD</button>
+            <button class="ov-curr-btn" type="button" data-curr="AUD">AUD</button>
+            <button class="ov-curr-btn" type="button" data-curr="TWD">TWD</button>
+            <button class="ov-curr-btn" type="button" data-curr="HKD">HKD</button>
+            <button class="ov-curr-btn" type="button" data-curr="RMB">RMB</button>
+          </div>
+        </div>
+
+        <div class="ov-price-grid">
+          <div class="ov-pcard">
+            <span class="ov-ptag">入门体验</span>
+            <h3>单事拆局</h3>
+            <div class="ov-price-num" data-usd="59">$59</div>
+            <div class="ov-price-sub" data-usd-sub="USD · 约合参考价">USD · 24 小时书面交付</div>
+            <ul class="ov-plist">
+              <li>锁定 1 个具体现实卡点（合伙/跳槽/借贷/婚恋/移居）</li>
+              <li>脚本排盘 + 核查该事对应的核心做工线 <code>[Rx-xx]</code></li>
+              <li>明确红黄绿灯倾向与避坑边界</li>
+              <li>交付高清长图 PNG + 文字版摘要</li>
+            </ul>
+            <a class="btn btn-ghost" href="#booking" data-pick-tier="$59 单事拆局">选这一档 →</a>
+          </div>
+
+          <div class="ov-pcard featured">
+            <span class="ov-ptag">主力推荐 · 最受欢迎</span>
+            <h3>全盘详批 + 近 3 年流年</h3>
+            <div class="ov-price-num" data-usd="169">$169</div>
+            <div class="ov-price-sub" data-usd-sub="USD · SAMPLE-OVERSEAS-01 同款">USD · 24 小时书面交付</div>
+            <ul class="ov-plist">
+              <li>原局四柱 + 家里/家外旺弱点 + 16 条合法路径完整核验</li>
+              <li>事业赛道定位、财富守成红线与学业/六亲/健康理性参断</li>
+              <li><strong>2026–2028 近 3 年流年红黄绿灯行动窗</strong></li>
+              <li>交付 X3-A 高清长图 PNG + 可打印 A4 PDF + 第 7 天匿名回访</li>
+            </ul>
+            <a class="btn ov-btn-red" href="#booking" data-pick-tier="$169 主力全盘详批 + 近3年流年">预约主力详批 →</a>
+          </div>
+
+          <div class="ov-pcard">
+            <span class="ov-ptag">高阶决策</span>
+            <h3>双盘合参 / 重大决策</h3>
+            <div class="ov-price-num" data-usd="299">$299</div>
+            <div class="ov-price-sub" data-usd-sub="USD · 适合合伙 / 婚恋 / 跨境">USD · 48 小时深度交付</div>
+            <ul class="ov-plist">
+              <li>双人原局（合伙人或伴侣）交叉合参排盘</li>
+              <li>识别互助补位路径与冲穿内耗摩擦点</li>
+              <li>给出未来关键时间窗与相处/权责书面建议</li>
+              <li>交付双盘结构对照长图 PNG + A4 PDF 摘要</li>
+            </ul>
+            <a class="btn btn-ghost" href="#booking" data-pick-tier="$299 双盘合参 / 重大决策">预约双盘合参 →</a>
+          </div>
+        </div>
+
+        <div class="ov-waitlist">
+          <div>
+            <h4>二阶段储备：盲派实战系统课 / 小班陪跑（$599–$1,299 USD）</h4>
+            <p>坚持「先拿结果再开课」：等首批 1v1 咨询攒满 <strong>30–50 条海外真实匿名好评</strong> 后正式开班，手把手带你看懂自己和家人的原局。预约时可备注「关注课程」登记早鸟提醒。</p>
+          </div>
+          <a class="btn ov-btn-outline" href="#booking" data-pick-tier="登记二阶段 $599–$1,299 课程早鸟">登记早鸟候选</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、$169 详批报告样张展示 -->
+    <section class="ov-sec ov-sec-warm" id="sample">
+      <div class="container">
+        <div class="ov-sec-head">
+          <div>
+            <div class="eyebrow">PROOF · 交付即见真功夫</div>
+            <h2>先看一份 $169 同款详批示范样张</h2>
+          </div>
+          <p>示范盘：<code>庚申 · 庚辰 · 甲寅 · 己巳</code>（男命），全部四柱、藏干、旺弱点与 16 条合法作用路径均由 <code>bazi_tool.mjs</code> 实跑生成。</p>
+        </div>
+
+        <div class="ov-sample-grid">
+          <a class="ov-sample-thumb" href="assets/sample_bazi_169.png" target="_blank" rel="noopener">
+            <img src="assets/sample_bazi_169.png" alt="SAMPLE-OVERSEAS-01 盲派详批示范长图" />
+          </a>
+          <div class="ov-sample-copy">
+            <h3>SAMPLE-OVERSEAS-01｜盲派原局做工与近 3 年详批报告</h3>
+            <p>拒绝“套话百搭模板”。每份报告先用朱砂红笔划掉常见误断，再给出逐条带规则编号 <code>[Rx-xx]</code> 的做工拆解、16 条合法路径核验表与 2026–2028 红黄绿灯行动窗。</p>
+            <div class="ov-sample-feats">
+              <div class="ov-sf"><b>问真口径四柱矩阵</b>家里/家外、魁罡体量与被穿降级一目了然</div>
+              <div class="ov-sf"><b>16 条合法路径核验</b>严禁跨柱斜线生克，可复核、可追溯</div>
+              <div class="ov-sf"><b>近 3 年流年灯号</b>明确绿灯进攻期、黄灯校准期、红灯防御期</div>
+              <div class="ov-sf"><b>中英双语边界声明</b>零恐吓、零迷信，守住理性思考底线</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn ov-btn-red" href="sample-report.html">在线把玩互动示范卡</a>
+              <a class="btn btn-ghost" href="assets/sample_bazi_169.png" target="_blank" rel="noopener">打开高清长图 PNG</a>
+              <a class="btn btn-ghost" href="assets/sample_bazi_169.pdf" target="_blank" rel="noopener">下载 A4 PDF</a>
             </div>
           </div>
-
-          <aside class="atlas-detail-card spotlight-card" id="atlas-detail"></aside>
         </div>
       </div>
     </section>
 
-    <!-- 镇站模块 2：问莫声·张 · 纯前端三表诊脉台 -->
-    <section class="section" id="ask-msz">
+    <!-- 四、2 分钟预约单生成器 + 联系收款占位卡 -->
+    <section class="ov-sec" id="booking">
       <div class="container">
-        <div class="section-head">
+        <div class="ov-sec-head">
           <div>
-            <div class="eyebrow">ASK MOSHENGZHANG · 镇站模块 02</div>
-            <h2 class="section-title">问莫声·张 · 三表初筛诊脉台</h2>
+            <div class="eyebrow">BOOKING · 2 分钟生成预约单</div>
+            <h2>填写出生信息与问题，一键复制发送</h2>
           </div>
-          <p class="section-desc">
-            不用等回复，输入你眼前卡住的事——立刻检索已公开母稿、判断卡与拆局话术库，每条回答必附出处，零 AI 编造。
-          </p>
+          <p>请务必注明出生城市与是否采用夏令时（中国 1986–1991 年 4–9 月出生请留意 <code>[R6-07]</code>），以便我们按真太阳时精准校盘。</p>
         </div>
 
-        <div class="ask-shell spotlight-card">
-          <div class="ask-disclaimer-bar">
-            <span>纯本地即时检索 · 零外部 API · 每一句皆有出处</span>
-          </div>
-
-          <form class="ask-form" id="ask-form">
-            <input
-              class="ask-input"
-              id="ask-input"
-              type="text"
-              placeholder="例如：老同学只出资源叫我出钱合伙、亲戚借钱怕伤感情、想裸辞…"
-              aria-label="输入你遇到的决策问题"
-            />
-            <button class="btn btn-gold" type="submit">先量三把尺</button>
-          </form>
-
-          <div class="prompt-chips" id="prompt-chips" aria-label="高频提问示例"></div>
-          <div class="ask-result" id="ask-result" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 场景互动决策工具箱 -->
-    <section class="section section-alt" id="toolbox">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">INTERACTIVE TOOLBOX · 免费自测</div>
-            <h2 class="section-title">免登录手机点选推演器（001–004）</h2>
-          </div>
-          <div class="filter-bar" role="group" aria-label="筛选工具">
-            <button class="filter-chip active" type="button" data-filter="all">全部工具</button>
-            <button class="filter-chip" type="button" data-filter="money">资金与合伙</button>
-            <button class="filter-chip" type="button" data-filter="choice">职场与边界</button>
-            <button class="filter-chip" type="button" data-filter="info">信息核查</button>
-          </div>
-        </div>
-        <div class="tools-grid" id="tools-grid"></div>
-      </div>
-    </section>
-
-    <!-- 节目档案与手机核查长图库 -->
-    <section class="section" id="archive">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">EPISODES &amp; CHECKCARDS · 沉淀资产</div>
-            <h2 class="section-title">每期长视频，配一套可存手机的核查长图</h2>
-          </div>
-          <p class="section-desc">
-            视频帮你看透失真机制，手机长图陪你在真正要签字、转账、回复消息的那一秒稳住手。
-          </p>
-        </div>
-        <div class="episodes-grid" id="episodes-grid"></div>
-      </div>
-    </section>
-
-    <!-- ¥69 暖宣纸样张展厅 + 2 分钟处境收集生成器 -->
-    <section class="section section-alt" id="service-69">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">PERSONAL DOSSIER · 破局交付</div>
-            <h2 class="section-title">先看真实样张，再决定要不要 ¥69 书面拆局</h2>
-          </div>
-          <p class="section-desc">
-            不搞话术逼单、不做情绪陪聊。免费先给 3 句文字方向提示；确实涉及大额或复杂关系时，再约 24 小时标准书面分析单。
-          </p>
-        </div>
-
-        <div class="service-grid">
-          <!-- 左栏：暖宣纸高反差示范样张 -->
-          <article class="paper-dossier" id="sample-dossier"></article>
-
-          <!-- 右栏：2 分钟处境收集生成器 -->
-          <div class="intake-card spotlight-card">
-            <div class="eyebrow" style="margin-bottom:8px;">2-MIN INTAKE · 零语音陪聊</div>
-            <h3>在线「2 分钟处境收集生成器」</h3>
-            <p class="intake-intro">
-              无需填真名与公司名，脱敏写清 5 个关键点 → 一键复制发给公众号「莫声·张」，先免费回你 3 句核查方向。
-            </p>
-
-            <div class="preset-row" id="intake-presets" aria-label="快捷填入场景"></div>
-
-            <form id="intake-form">
-              <div class="form-field">
-                <label for="in-choice">1. 你正在纠结的具体选择是什么？</label>
-                <textarea id="in-choice" placeholder="1–2 句话说清你卡在哪件事上（脱敏填写）"></textarea>
+        <div class="ov-book-grid">
+          <div class="ov-form-card">
+            <div class="ov-field-row">
+              <div class="ov-field">
+                <label for="f-name">称呼（可用化名）</label>
+                <input id="f-name" type="text" placeholder="例如：Kevin / 林先生" />
               </div>
-              <div class="form-field">
-                <label for="in-cost">2. 涉及多大代价？（金额 / 担保 / 职级 / 周期）</label>
-                <input id="in-cost" type="text" placeholder="例：出资 15 万占股 / 亲戚借 5 万 / 裸辞空窗" />
-              </div>
-              <div class="form-field">
-                <label for="in-pressure">3. 对方或外部目前怎么表态、怎么催你？</label>
-                <input id="in-pressure" type="text" placeholder="例：催我本周先转定金 / 说大家熟不用写合同" />
-              </div>
-              <div class="form-field">
-                <label for="in-bottom">4. 若半年后走成最坏结果，会动摇刚性底钱吗？</label>
-                <select id="in-bottom">
-                  <option value="待核对（需进一步盘账）">待核对（需进一步盘账）</option>
-                  <option value="会动用房贷/生活底钱或涉及借贷担保">会动用房贷/生活底钱或涉及借贷担保</option>
-                  <option value="完全在闲钱范围内，不影响半年刚性开支">完全在闲钱范围内，不影响半年刚性开支</option>
+              <div class="ov-field">
+                <label for="f-gender">性别（排大运顺逆必用）</label>
+                <select id="f-gender">
+                  <option value="男">男（元男）</option>
+                  <option value="女">女（元女）</option>
                 </select>
               </div>
-              <div class="form-field">
-                <label for="in-fear">5. 你此刻最担心的是什么？</label>
-                <input id="in-fear" type="text" placeholder="例：怕拒绝伤老交情，又怕投进去打水漂" />
-              </div>
-              <button class="btn btn-gold" type="submit" style="width:100%;">一键生成脱敏处境单并复制</button>
-            </form>
-
-            <div class="intake-output-box" id="intake-output-box">
-              <pre id="intake-output-text"></pre>
             </div>
 
-            <div class="wechat-bridge">
-              <div style="flex:1;min-width:200px;">
-                <strong>最后一公里｜前往微信公众号「莫声·张」</strong>
-                <p>复制上方处境单直接粘贴发送（或发关键词「合伙 / 边界 / 岔路 / 尺子」领手机核查长图）。</p>
+            <div class="ov-field-row">
+              <div class="ov-field">
+                <label for="f-birth">公历出生日期与准确时间</label>
+                <input id="f-birth" type="text" placeholder="例：1990-05-18 14:35（注明是否夏令时）" />
               </div>
-              <!-- 自适应二维码位：仅当 assets/wechat_qr.png 存在并加载成功时展示 -->
-              <div class="qr-slot" id="qr-slot">
-                <img src="assets/wechat_qr.png" alt="莫声·张 微信二维码" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.remove()" />
-                <span>扫码联系</span>
+              <div class="ov-field">
+                <label for="f-city">出生国家 / 城市与时区</label>
+                <input id="f-city" type="text" placeholder="例：新加坡 / 温哥华 / 上海" />
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 页底轻量：专业体系与阶段演进 -->
-    <section class="section" id="roadmap">
-      <div class="container">
-        <div class="section-head" style="margin-bottom:30px;">
-          <div>
-            <div class="eyebrow">ROADMAP · 长期复利透明看板</div>
-            <h2 class="section-title" style="font-size:clamp(24px,2.8vw,32px);">不做浮夸承诺，按真实积累逐级开放</h2>
-          </div>
-          <p class="section-desc">
-            阶段 A 期间 100% 专注把长视频与真实 ¥69 拆局案例做扎实。以下产品仅在达标或按需邀约时启售。
-          </p>
-        </div>
+            <div class="ov-field-row">
+              <div class="ov-field">
+                <label for="f-tier">预约档位</label>
+                <select id="f-tier">
+                  <option value="$59 单事拆局">$59 USD · 单事拆局</option>
+                  <option value="$169 主力全盘详批 + 近3年流年" selected>$169 USD · 主力全盘详批 + 近3年流年</option>
+                  <option value="$299 双盘合参 / 重大决策">$299 USD · 双盘合参 / 重大决策</option>
+                  <option value="登记二阶段 $599–$1,299 课程早鸟">二阶段储备 · $599–$1,299 课程早鸟</option>
+                </select>
+              </div>
+              <div class="ov-field">
+                <label for="f-lang">偏好报告语言</label>
+                <select id="f-lang">
+                  <option value="简体中文">简体中文</option>
+                  <option value="繁體中文">繁體中文</option>
+                </select>
+              </div>
+            </div>
 
-        <div class="roadmap-grid" id="roadmap-grid"></div>
+            <div class="ov-field">
+              <label for="f-q">最想看清的 1–2 个现实问题</label>
+              <textarea id="f-q" placeholder="例如：未来 2 年适合留在澳洲公司还是出来做独立咨询？近 3 年该守现金还是扩大合作？"></textarea>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn ov-btn-red" id="btn-gen" type="button">生成并复制预约单</button>
+              <button class="btn btn-ghost" id="btn-reset" type="button">清空重填</button>
+            </div>
+            <div class="ov-output" id="book-out"></div>
+          </div>
+
+          <aside class="ov-contact-card">
+            <h3 style="font-family:var(--serif);font-size:21px;color:#062f31;margin-bottom:8px;">联系与收款通道（待填入正式账号）</h3>
+            <p style="font-size:13px;color:#475658;margin-bottom:14px;">正式对外发布前，请将下方占位槽位替换为你本人的海外邮箱、社媒与收款方式。仅支持确认排盘口径后收款，24–48 小时交付。</p>
+
+            <div class="ov-slot"><strong>Email 邮箱</strong><span>[待填：moshengbazi@gmail.com]</span></div>
+            <div class="ov-slot"><strong>WhatsApp</strong><span>[待填：+1 xxx-xxx-xxxx]</span></div>
+            <div class="ov-slot"><strong>海外微信</strong><span>[待填：独立海外微信号]</span></div>
+            <div class="ov-slot"><strong>PayPal</strong><span>[待填：paypal.me/yourid]</span></div>
+            <div class="ov-slot"><strong>Wise</strong><span>[待填：Wise Tag / 转账账户]</span></div>
+
+            <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:#f4ede0;border-left:4px solid #e23d28;font-size:12.8px;color:#2b3739;line-height:1.6;">
+              <strong>隐私承诺：</strong>所有出生资料仅用于一次性排盘与报告撰写，绝不对外公开或转售。第 7 天回访反馈仅在征得同意后做全匿名脱敏记录。
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- 完整合规页脚 -->
-  <footer class="site-footer">
+  <footer class="ov-footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="ov-f-top">
         <div>
-          <div class="footer-brand">莫声·张｜看清依据，再做行动</div>
-          <p style="font-size:13.5px;color:var(--text-muted);" id="footer-schedule">全平台同名搜索「莫声·张」 · 每周二、周五晚 20:00 同步更新</p>
+          <div class="ov-f-brand">莫声·张｜盲派命理研习社（MoSheng Bazi）</div>
+          <p style="font-size:13px;color:rgba(247,242,231,0.72);">全球海外华语区 · 每周二、周五更新深度盲派拆盘</p>
         </div>
-        <div class="footer-channels">
-          <span class="channel-pill">微信公众号（深度长文 + 领卡）</span>
-          <span class="channel-pill">视频号（横屏主片）</span>
-          <span class="channel-pill">抖音（长片 + 清单）</span>
-          <span class="channel-pill">今日头条（长文沉淀）</span>
-          <span class="channel-pill">YouTube（章节版）</span>
+        <div class="ov-f-ch">
+          <span>YouTube（长视频主阵地）</span>
+          <span>X（拆盘长文线程）</span>
+          <span>Instagram（宣纸盘面轮播）</span>
         </div>
       </div>
-      <p class="footer-disclaimer">
-        【专业边界声明】本网站及全部免费互动推演器、三表诊脉台、手机核查长图与《专属三表决策分析单》示范样张，<strong>仅提供个人风险梳理、财务盘账维度与人际沟通表达框架，不构成任何具体商业投资建议、收益承诺、法律合同审核意见、税务意见或临床心理/医疗诊疗结论</strong>。重大出资、股权合作、借贷担保、合同签署或健康问题，请务必在核对一手书面材料后由本人独立决策，并咨询持证执业律师、注册会计师或专业医师。
-      </p>
+      <div class="ov-f-disc">
+        <strong>免责声明：</strong>本网站及所提供的排盘演示、样张与 1v1 书面报告，<strong>仅供传统文化研究与自我思考参考，不构成医疗、法律、财税或投资建议</strong>。重大财务、职业、健康或法律决定，请务必结合现实事实与持证专业顾问意见独立判断。<br />
+        <strong>Disclaimer:</strong> All content, samples, and written Bazi readings on this site are strictly for traditional Chinese cultural study and personal reflection. They do <strong>NOT</strong> constitute medical, legal, tax, or financial investment advice.
+      </div>
     </div>
   </footer>
 
-  <!-- 通用高清长图 Lightbox 灯箱 -->
-  <div class="modal" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <strong id="modal-title">核查卡高清预览</strong>
-        <div style="display:flex;gap:8px;">
-          <a class="btn btn-gold btn-sm" id="modal-download" href="#" download>下载原图</a>
-          <button class="btn btn-subtle btn-sm" id="close-card-modal" type="button">关闭</button>
-        </div>
-      </div>
-      <div class="modal-scroll">
-        <img id="modal-img" src="" alt="核查卡高清长图" />
-      </div>
-    </div>
-  </div>
+  <div class="ov-toast" id="ov-toast" role="status" aria-live="polite"></div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/lunar.js"></script>
+  <script src="assets/bazi-hook.js"></script>
+  <script>
+    const BZ_TABS = {
+      tiyong: {
+        src: '[R1-04][R3-07]',
+        rule: '第一步 · 分清家里与家外',
+        title: '先看谁是「我」，再看资源在哪',
+        body: '日柱与时柱为「家里」，年柱与月柱为「家外」；月支与时支为旺点，年支与日支为弱点。严禁跳过体用直接喊身强身弱，更严禁跨柱斜线生克。'
+      },
+      zuogong: {
+        src: '[R2-02][R3-19][R4-01]',
+        rule: '第二步 · 核验真做工路径',
+        title: '合冲穿刑与墓库开闭，才是效率引擎',
+        body: '用脚本跑出 16 条合法作用路径，看清食伤生财、合官留财或干扰星阻滞点。有墓库看锁（六合）与钥匙（刑冲），湿土辰丑绝不生天干土。'
+      },
+      zhenshen: {
+        src: '[R4-30~36][R6-34]',
+        rule: '第三步 · 找真神定三年节奏',
+        title: '拒绝「缺啥补啥」，只盯关键转折窗',
+        body: '五行明字多不一定真旺，缺水也不必盲目补水。结合真神、干扰星与大运流年引动，清晰标出未来 3 年的绿灯进攻窗、黄灯校准期与红灯防御年。'
+      }
+    };
 
-  <script src="data/site-data.js"></script>
-  <script src="app.js"></script>
+    const bzPanel = document.getElementById('bz-panel');
+    const bzSrc = document.getElementById('bz-src');
+    const bzTabs = document.querySelectorAll('.ov-x-tab');
+    function setBzTab(k) {
+      const d = BZ_TABS[k];
+      bzSrc.textContent = d.src;
+      bzPanel.innerHTML = `<div class="ov-x-rule">${d.rule}</div><h3>${d.title}</h3><p>${d.body}</p>`;
+      bzTabs.forEach((b) => {
+        const active = b.dataset.k === k;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+    bzTabs.forEach((b) => b.addEventListener('click', () => setBzTab(b.dataset.k)));
+    setBzTab('tiyong');
+
+    // 币种切换（参考汇率，USD 为结算基准）
+    const RATES = {
+      USD: { sym: '$', rate: 1, note: 'USD · 结算基准' },
+      SGD: { sym: 'S$', rate: 1.35, note: 'SGD · 参考约合（按 USD 结算）' },
+      AUD: { sym: 'A$', rate: 1.54, note: 'AUD · 参考约合（按 USD 结算）' },
+      TWD: { sym: 'NT$', rate: 32, note: 'TWD · 参考约合（按 USD 结算）' },
+      HKD: { sym: 'HK$', rate: 7.8, note: 'HKD · 参考约合（按 USD 结算）' },
+      RMB: { sym: '¥', rate: 7.25, note: 'RMB · 参考约合（按 USD 结算）' }
+    };
+    const currBtns = document.querySelectorAll('.ov-curr-btn');
+    currBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.curr;
+        const cfg = RATES[c];
+        currBtns.forEach((x) => x.classList.toggle('active', x === btn));
+        document.querySelectorAll('.ov-price-num').forEach((el) => {
+          const usd = Number(el.dataset.usd);
+          const val = Math.round(usd * cfg.rate);
+          el.textContent = `${cfg.sym}${val.toLocaleString('en-US')}`;
+        });
+        document.querySelectorAll('.ov-price-sub').forEach((el) => {
+          el.textContent = cfg.note;
+        });
+      });
+    });
+
+    // 报价卡联动选择档位
+    document.querySelectorAll('[data-pick-tier]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const sel = document.getElementById('f-tier');
+        if (sel) sel.value = a.dataset.pickTier;
+      });
+    });
+
+    // 手机菜单
+    const navToggle = document.getElementById('nav-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    if (navToggle && drawer) {
+      navToggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => drawer.classList.remove('open')));
+    }
+
+    // Toast
+    const toast = document.getElementById('ov-toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2600);
+    }
+
+    // 2 分钟预约单生成与复制
+    const bookOut = document.getElementById('book-out');
+    document.getElementById('btn-gen').addEventListener('click', async () => {
+      const name = document.getElementById('f-name').value.trim() || '（未填化名）';
+      const gender = document.getElementById('f-gender').value;
+      const birth = document.getElementById('f-birth').value.trim() || '（待补充准确公历出生时间与是否夏令时）';
+      const city = document.getElementById('f-city').value.trim() || '（待补充出生城市与时区）';
+      const tier = document.getElementById('f-tier').value;
+      const lang = document.getElementById('f-lang').value;
+      const q = document.getElementById('f-q').value.trim() || '（待补充具体问题）';
+      const txt = [
+        '【莫声·张｜盲派 1v1 详批预约单】',
+        `1. 称呼：${name}`,
+        `2. 性别：${gender}`,
+        `3. 出生公历与时间：${birth}`,
+        `4. 出生国家/城市与时区：${city}`,
+        `5. 预约档位：${tier}`,
+        `6. 偏好语言：${lang}`,
+        `7. 最想看清的问题：${q}`,
+        '（已知悉：本报告仅供传统文化研究与自我思考参考，不构成医疗、法律或投资建议。）'
+      ].join('\n');
+      bookOut.textContent = txt;
+      bookOut.style.display = 'block';
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('已生成并复制预约单，直接粘贴发送即可');
+      } catch {
+        showToast('已生成预约单，请手动选中复制');
+      }
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      ['f-name', 'f-birth', 'f-city', 'f-q'].forEach((id) => { document.getElementById(id).value = ''; });
+      bookOut.style.display = 'none';
+      showToast('已清空表单');
+    });
+  </script>
 </body>
 </html>
