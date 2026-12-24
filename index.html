@@ -920,14 +920,27 @@
           </div>
 
           <aside class="ov-contact-card">
-            <h3 style="font-family:var(--serif);font-size:21px;color:#062f31;margin-bottom:8px;">联系与收款通道（待填入正式账号）</h3>
-            <p style="font-size:13px;color:#475658;margin-bottom:14px;">正式对外发布前，请将下方占位槽位替换为你本人的海外邮箱、社媒与收款方式。仅支持确认排盘口径后收款，24–48 小时交付。</p>
+            <h3 style="font-family:var(--serif);font-size:21px;color:#062f31;margin-bottom:8px;">联系与收款通道（全球华语 1v1 专属）</h3>
+            <p style="font-size:13px;color:#475658;margin-bottom:14px;">生成预约单后，请通过下方任意联系方式发送给我；核对真太阳时排盘口径后再付款，24–48 小时内交付高清报告。</p>
 
-            <div class="ov-slot"><strong>Email 邮箱</strong><span>[待填：moshengbazi@gmail.com]</span></div>
-            <div class="ov-slot"><strong>WhatsApp</strong><span>[待填：+1 xxx-xxx-xxxx]</span></div>
-            <div class="ov-slot"><strong>海外微信</strong><span>[待填：独立海外微信号]</span></div>
-            <div class="ov-slot"><strong>PayPal</strong><span>[待填：paypal.me/yourid]</span></div>
-            <div class="ov-slot"><strong>Wise</strong><span>[待填：Wise Tag / 转账账户]</span></div>
+            <div class="ov-slot">
+              <strong>Email 邮箱</strong>
+              <a href="mailto:zpp473456374@gmail.com" style="color:#0b5b5e;font-family:var(--mono);font-size:12.4px;font-weight:700;text-decoration:underline;">zpp473456374@gmail.com</a>
+            </div>
+            <div class="ov-slot">
+              <strong>海外咨询微信</strong>
+              <span style="display:inline-flex;align-items:center;gap:8px;">
+                <span style="color:#062f31;font-family:var(--mono);font-size:12.8px;font-weight:700;">MSZ1469</span>
+                <button type="button" id="btn-copy-wx" style="border:1px solid #0b5b5e;background:#fffdf8;color:#0b5b5e;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;cursor:pointer;">复制</button>
+              </span>
+            </div>
+            <div class="ov-slot">
+              <strong>PayPal 收款</strong>
+              <span style="text-align:right;">
+                <a href="https://www.paypal.me/MSZ1469" target="_blank" rel="noopener" style="color:#0b5b5e;font-family:var(--mono);font-size:12.6px;font-weight:700;text-decoration:underline;">paypal.me/MSZ1469</a>
+                <span style="display:block;color:#6c7b7d;font-family:var(--mono);font-size:11px;">@MSZ1469 · 结算 USD（确认排盘后付款）</span>
+              </span>
+            </div>
 
             <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:#f4ede0;border-left:4px solid #e23d28;font-size:12.8px;color:#2b3739;line-height:1.6;">
               <strong>隐私承诺：</strong>所有出生资料仅用于一次性排盘与报告撰写，绝不对外公开或转售。第 7 天回访反馈仅在征得同意后做全匿名脱敏记录。
@@ -1091,6 +1104,18 @@
       bookOut.style.display = 'none';
       showToast('已清空表单');
     });
+
+    const copyWxBtn = document.getElementById('btn-copy-wx');
+    if (copyWxBtn) {
+      copyWxBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('MSZ1469');
+          showToast('已复制微信号：MSZ1469');
+        } catch {
+          showToast('请手动复制微信号：MSZ1469');
+        }
+      });
+    }
   </script>
 </body>
 </html>
