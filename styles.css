@@ -1968,8 +1968,11 @@ button, input, textarea, select {
 }
 .brand-seal {
   background: #0b5b5e;
-  border: 1.5px solid #062f31;
-  box-shadow: 0 4px 12px rgba(6, 47, 49, 0.16);
+  border: 1.5px solid #0b5b5e;
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(6, 47, 49, 0.18);
 }
 .brand-name { color: #0b5b5e; }
 .brand-sub { color: #6c7b7d; }
