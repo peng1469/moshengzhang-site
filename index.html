@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>莫声·张｜盲派命理研习社（MoSheng Bazi）— 不谈身强身弱，用盲派做工看清你的局</title>
-  <meta name="description" content="面向全球海外华语区（北美/澳洲/新加坡/欧洲/港澳台）的申七木盲派命理研习社。严守 16 条合法作用路径与脚本排盘，提供 $59 / $169 / $299 USD 高精书面详批报告。零恐吓、不劝法事。" />
+  <meta name="description" content="面向全球海外华语区（北美/澳洲/新加坡/欧洲/港澳台）的莫声张盲派命理研习社。严守 16 条合法作用路径与脚本排盘，提供 $0 免费初测、$9.9 / $19.9 24h 全自动 AI 深度报告与 $169 / $299 高阶 1v1 书面详批。零恐吓、不劝法事。" />
   <link rel="canonical" href="https://peng1469.github.io/moshengzhang-site/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="莫声·张｜盲派命理研习社（MoSheng Bazi）" />
@@ -239,6 +239,22 @@
     }
     .ov-curr-btn.active { background: #0b5b5e; color: #f4c95d; }
     .ov-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .ov-price-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .ov-track-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0b5b5e;
+      letter-spacing: 0.04em;
+      margin: 6px 0 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(11, 91, 94, 0.1);
+      border: 1px solid rgba(11, 91, 94, 0.22);
+    }
+    .ov-track-label.auto { color: #9a4d0a; background: rgba(244, 201, 93, 0.25); border-color: rgba(232, 139, 56, 0.45); }
     .ov-pcard {
       background: #fffdf8;
       border: 1.5px solid #dfd5c2;
@@ -566,7 +582,7 @@
     }
     .pp-cta-bar strong { color: #f4c95d; }
     @media (max-width: 920px) {
-      .ov-hero-inner, .ov-debunk-grid, .ov-price-grid, .ov-sample-grid, .ov-book-grid { grid-template-columns: 1fr; }
+      .ov-hero-inner, .ov-debunk-grid, .ov-price-grid, .ov-price-grid-2, .ov-sample-grid, .ov-book-grid { grid-template-columns: 1fr; }
       .ov-pcard.featured { transform: none; }
       .ov-sample-feats, .ov-field-row, .ov-trust, .pp-controls, .pp-hooks { grid-template-columns: 1fr; }
       .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -598,10 +614,10 @@
       <nav class="nav-links" aria-label="主导航">
         <a href="#debunk">破除伪论</a>
         <a href="#paipan">免费初测</a>
-        <a href="#pricing">全球报价</a>
+        <a href="#pricing">双轨报价</a>
         <a href="#sample">报告样张</a>
-        <a href="#booking">在线预约</a>
-        <a class="btn btn-gold btn-sm" href="sample-report.html">查看 $169 样张</a>
+        <a href="#booking">高阶预约</a>
+        <a class="btn btn-gold btn-sm" href="https://mangpai-bazi.vercel.app" target="_blank" rel="noopener">AI 测算站 →</a>
       </nav>
 
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">菜单</button>
@@ -610,9 +626,10 @@
     <div class="mobile-drawer" id="mobile-drawer">
       <a href="#debunk">一、划掉他派身强身弱伪论</a>
       <a href="#paipan">二、免费盲派结构初测</a>
-      <a href="#pricing">三、全球华人 1v1 报价阶梯</a>
+      <a href="#pricing">三、双轨透明报价（$9.9/$19.9 自动 + $169/$299 1v1）</a>
       <a href="#sample">四、$169 详批报告样张</a>
       <a href="#booking">五、2 分钟预约单生成器</a>
+      <a href="https://mangpai-bazi.vercel.app" target="_blank" rel="noopener">★ 前往 MoSheng Bazi 免费测算站</a>
       <a href="sample-report.html">★ 在线体验互动示范卡</a>
     </div>
   </header>
@@ -624,14 +641,14 @@
       <div class="ov-hero-scrim"></div>
       <div class="container ov-hero-inner">
         <div>
-          <div class="ov-pill"><span class="ov-dot"></span><span>全球海外华语区 · 申七木盲派命理研习社</span></div>
+          <div class="ov-pill"><span class="ov-dot"></span><span>全球海外华语区 · 莫声张盲派命理研习社</span></div>
           <h1 class="ov-title">不谈身强身弱，<br />用<span class="hl">盲派做工</span>看清你的局</h1>
           <p class="ov-lead">
-            专为北美、澳洲、新加坡、欧洲与港澳台华人打造的理性盲派拆盘服务。每一份报告强制经脚本按「真太阳时 + 16 条合法作用路径」核验，标清规则编号 <code>[Rx-xx]</code>，划掉焦虑恐吓与法事套路，只交付结构清晰的书面判断与近 3 年红黄绿灯行动窗。
+            专为北美、澳洲、新加坡、欧洲与港澳台华人打造的理性盲派拆盘平台。既支持 <strong>$0 免费初测 + $9.9 / $19.9 全自动 AI 深度报告（秒出）</strong>，也保留站长 <strong>$169 / $299 高阶 1v1 人工书面详批</strong>。每一份结果严格按「真太阳时 + 16 条合法作用路径」核验，零恐吓、不劝法事。
           </p>
           <div class="ov-cta-row">
-            <a class="btn ov-btn-red" href="#booking">预约 1v1 书面详批 →</a>
-            <a class="btn ov-btn-outline" href="sample-report.html">把玩 $169 互动样张</a>
+            <a class="btn ov-btn-red" href="https://mangpai-bazi.vercel.app" target="_blank" rel="noopener">立即免费初测 · $9.9/$19.9 自动解锁 →</a>
+            <a class="btn ov-btn-outline" href="#pricing">查看双轨报价 / $169 样张</a>
           </div>
           <div class="ov-trust">
             <div><strong>问真口径脚本排盘</strong><span>自动校核夏令时 [R6-07]</span></div>
@@ -643,7 +660,7 @@
         <!-- 右侧悬浮宣纸 3 Tab 盲派核心卡片 -->
         <aside class="ov-xuanzhi" aria-label="盲派三大核心视角">
           <div class="ov-x-top">
-            <span>METHOD · 申七木盲派 99 节体系</span>
+            <span>METHOD · 莫声张盲派 99 节体系</span>
             <span id="bz-src">[R1-04][R3-07]</span>
           </div>
           <div class="ov-x-tabs" role="tablist">
@@ -749,8 +766,8 @@
       <div class="container">
         <div class="ov-sec-head">
           <div>
-            <div class="eyebrow">PRICING · 全球华语 1v1 书面详批</div>
-            <h2>透明阶梯报价（USD 为结算基准）</h2>
+            <div class="eyebrow">PRICING · 双轨透明报价</div>
+            <h2>$0 免费初测 → $9.9/$19.9 自动解锁 → $169/$299 高阶 1v1</h2>
           </div>
           <div class="ov-curr-bar" role="group" aria-label="切换参考币种">
             <button class="ov-curr-btn active" type="button" data-curr="USD">USD</button>
@@ -762,37 +779,55 @@
           </div>
         </div>
 
-        <div class="ov-price-grid">
+        <div class="ov-track-label auto">第一轨 · 24h 全自动 AI 深度解析（无需等待 · 秒出报告）</div>
+        <div class="ov-price-grid-2">
           <div class="ov-pcard">
-            <span class="ov-ptag">入门体验</span>
-            <h3>单事拆局</h3>
-            <div class="ov-price-num" data-usd="59">$59</div>
-            <div class="ov-price-sub" data-usd-sub="USD · 约合参考价">USD · 24 小时书面交付</div>
+            <span class="ov-ptag">标准版 · 单盘走量</span>
+            <h3>单盘 6 模块完整详批</h3>
+            <div class="ov-price-num" data-usd="9.9">$9.9</div>
+            <div class="ov-price-sub" data-usd-sub="USD · 自动发码即时解锁">USD · 自动发码即时解锁</div>
             <ul class="ov-plist">
-              <li>锁定 1 个具体现实卡点（合伙/跳槽/借贷/婚恋/移居）</li>
-              <li>脚本排盘 + 核查该事对应的核心做工线 <code>[Rx-xx]</code></li>
-              <li>明确红黄绿灯倾向与避坑边界</li>
-              <li>交付高清长图 PNG + 文字版摘要</li>
+              <li>基于 99 节莫声张盲派规则总典 + 16 条合法作用路径</li>
+              <li>一次生成完整 6 大模块书面报告（做工/事业/情感/败格/三年/实操）</li>
+              <li>问真口径真太阳时排盘，默认关闭空亡/童子煞干扰</li>
+              <li>一键复制保存报告文本（额度：1 次完整详批）</li>
             </ul>
-            <a class="btn btn-ghost" href="#booking" data-pick-tier="$59 单事拆局">选这一档 →</a>
+            <a class="btn btn-ghost" href="https://mangpai-bazi.vercel.app" target="_blank" rel="noopener">前往测算站免费排盘 →</a>
           </div>
 
           <div class="ov-pcard featured">
-            <span class="ov-ptag">主力推荐 · 最受欢迎</span>
+            <span class="ov-ptag">推荐 · 最受欢迎</span>
+            <h3>进阶版 · 详批 + 5 轮追问</h3>
+            <div class="ov-price-num" data-usd="19.9">$19.9</div>
+            <div class="ov-price-sub" data-usd-sub="USD · 含深度思考推理模型">USD · 含深度思考推理模型</div>
+            <ul class="ov-plist">
+              <li>包含完整 6 大模块盲派 AI 深度报告</li>
+              <li><strong>额外 + 5 轮专属 AI 深度追问</strong>（共 6 次调用额度）</li>
+              <li>解锁「深度思考」推理模型开关，逻辑拆解更透彻</li>
+              <li>可针对合伙、跳槽、婚期与近 3 年流年连续深挖</li>
+            </ul>
+            <a class="btn ov-btn-red" href="https://mangpai-bazi.vercel.app" target="_blank" rel="noopener">前往测算站免费排盘 →</a>
+          </div>
+        </div>
+
+        <div class="ov-track-label">第二轨 · 站长高阶 1v1 人工书面详批（24–48h 深度定制）</div>
+        <div class="ov-price-grid-2">
+          <div class="ov-pcard">
+            <span class="ov-ptag">人工精批 · 个人全盘</span>
             <h3>全盘详批 + 近 3 年流年</h3>
             <div class="ov-price-num" data-usd="169">$169</div>
             <div class="ov-price-sub" data-usd-sub="USD · SAMPLE-OVERSEAS-01 同款">USD · 24 小时书面交付</div>
             <ul class="ov-plist">
-              <li>原局四柱 + 家里/家外旺弱点 + 16 条合法路径完整核验</li>
+              <li>站长逐盘核验四柱、家里/家外旺弱点与 16 条合法路径</li>
               <li>事业赛道定位、财富守成红线与学业/六亲/健康理性参断</li>
               <li><strong>2026–2028 近 3 年流年红黄绿灯行动窗</strong></li>
               <li>交付 X3-A 高清长图 PNG + 可打印 A4 PDF + 第 7 天匿名回访</li>
             </ul>
-            <a class="btn ov-btn-red" href="#booking" data-pick-tier="$169 主力全盘详批 + 近3年流年">预约主力详批 →</a>
+            <a class="btn btn-ghost" href="#booking" data-pick-tier="$169 主力全盘详批 + 近3年流年">预约 $169 高阶详批 →</a>
           </div>
 
           <div class="ov-pcard">
-            <span class="ov-ptag">高阶决策</span>
+            <span class="ov-ptag">高阶决策 · 双盘合参</span>
             <h3>双盘合参 / 重大决策</h3>
             <div class="ov-price-num" data-usd="299">$299</div>
             <div class="ov-price-sub" data-usd-sub="USD · 适合合伙 / 婚恋 / 跨境">USD · 48 小时深度交付</div>
@@ -802,7 +837,7 @@
               <li>给出未来关键时间窗与相处/权责书面建议</li>
               <li>交付双盘结构对照长图 PNG + A4 PDF 摘要</li>
             </ul>
-            <a class="btn btn-ghost" href="#booking" data-pick-tier="$299 双盘合参 / 重大决策">预约双盘合参 →</a>
+            <a class="btn btn-ghost" href="#booking" data-pick-tier="$299 双盘合参 / 重大决策">预约 $299 双盘合参 →</a>
           </div>
         </div>
 
@@ -892,9 +927,8 @@
               <div class="ov-field">
                 <label for="f-tier">预约档位</label>
                 <select id="f-tier">
-                  <option value="$59 单事拆局">$59 USD · 单事拆局</option>
-                  <option value="$169 主力全盘详批 + 近3年流年" selected>$169 USD · 主力全盘详批 + 近3年流年</option>
-                  <option value="$299 双盘合参 / 重大决策">$299 USD · 双盘合参 / 重大决策</option>
+                  <option value="$169 主力全盘详批 + 近3年流年" selected>$169 USD · 主力全盘详批 + 近3年流年（人工精批）</option>
+                  <option value="$299 双盘合参 / 重大决策">$299 USD · 双盘合参 / 重大决策（人工精批）</option>
                   <option value="登记二阶段 $599–$1,299 课程早鸟">二阶段储备 · $599–$1,299 课程早鸟</option>
                 </select>
               </div>
@@ -920,7 +954,10 @@
           </div>
 
           <aside class="ov-contact-card">
-            <h3 style="font-family:var(--serif);font-size:21px;color:#062f31;margin-bottom:8px;">联系与收款通道（全球华语 1v1 专属）</h3>
+            <h3 style="font-family:var(--serif);font-size:21px;color:#062f31;margin-bottom:8px;">联系与收款通道（高阶 1v1 专属）</h3>
+            <div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;background:rgba(244,201,93,0.22);border:1px solid rgba(232,139,56,0.45);font-size:12.8px;color:#162022;line-height:1.55;">
+              若只需单盘快速深度报告，无需等待人工，直接前往 <a href="https://mangpai-bazi.vercel.app" target="_blank" rel="noopener" style="color:#0b5b5e;font-weight:800;text-decoration:underline;">mangpai-bazi.vercel.app</a> 免费初测并 <strong>$9.9 / $19.9</strong> 秒解锁。
+            </div>
             <p style="font-size:13px;color:#475658;margin-bottom:14px;">生成预约单后，请通过下方任意联系方式发送给我；核对真太阳时排盘口径后再付款，24–48 小时内交付高清报告。</p>
 
             <div class="ov-slot">
@@ -961,7 +998,7 @@
         <div class="ov-f-ch">
           <span>YouTube（长视频主阵地）</span>
           <span>X（拆盘长文线程）</span>
-          <span>Instagram（宣纸盘面轮播）</span>
+          <span>MoSheng Bazi 免费测算站</span>
         </div>
       </div>
       <div class="ov-f-disc">
@@ -1030,8 +1067,11 @@
         currBtns.forEach((x) => x.classList.toggle('active', x === btn));
         document.querySelectorAll('.ov-price-num').forEach((el) => {
           const usd = Number(el.dataset.usd);
-          const val = Math.round(usd * cfg.rate);
-          el.textContent = `${cfg.sym}${val.toLocaleString('en-US')}`;
+          const raw = usd * cfg.rate;
+          const isSmallDecimal = c === 'USD' && usd % 1 !== 0;
+          el.textContent = isSmallDecimal
+            ? `${cfg.sym}${usd.toFixed(1)}`
+            : `${cfg.sym}${Math.round(raw).toLocaleString('en-US')}`;
         });
         document.querySelectorAll('.ov-price-sub').forEach((el) => {
           el.textContent = cfg.note;

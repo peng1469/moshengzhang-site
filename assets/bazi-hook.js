@@ -283,8 +283,11 @@
         <div class="pp-elrow">五行明字分布：${elHtml} <small>（仅作单点参考 [R0-05]）</small></div>
         <div class="pp-hooks">${hookHtml}</div>
         <div class="pp-cta-bar">
-          <span>已锁定 <strong>16 条合法作用路径 [R1-04]</strong> · 完整体用做工与 2026–2028 红黄绿灯详批见下方服务</span>
-          <button class="btn ov-btn-red btn-sm" id="pp-to-booking-inner" type="button">一键带入下方预约单 ↓</button>
+          <span>已锁定 <strong>16 条合法作用路径 [R1-04]</strong> · 想要秒出报告或高阶人工详批：</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn ov-btn-red btn-sm" href="https://mangpai-bazi.vercel.app" target="_blank" rel="noopener">$9.9/$19.9 秒解锁 →</a>
+            <button class="btn ov-btn-outline btn-sm" id="pp-to-booking-inner" type="button">预约 $169/$299 1v1 ↓</button>
+          </div>
         </div>
       `;
 
